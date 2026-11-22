@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
+import { createHash } from 'node:crypto';
 import { algorithmsLessons, loadCourses, PANDAS, CORMEN, renderMarkdown, splitPandas } from '../scripts/content.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -55,4 +57,21 @@ test('portable output embeds the exact original notebook and has no runtime depe
   assert.ok(html.includes(notebook.toString('base64')));
   assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+href="https?:/);
   assert.ok(html.startsWith('<!doctype html>'));
+  const script = /<script>([\s\S]*)<\/script>/.exec(html)?.[1];
+  assert.ok(script);
+  assert.doesNotThrow(() => new Script(script));
+  assert.match(html, /data:font\/woff2;base64,/);
+});
+
+test('shared Dashivo design files remain byte-identical to the original reference', async () => {
+  const expected = {
+    'styles.css': 'ec5bde3bb7b62fab374086b77d3c7b13c1a58524132c01371a25ab45a4702899',
+    'themes.css': '20f3de947b1ab395091d78abd867af77d99fe74a90581fe7f92cb0ce0194adf2',
+    'themes.js': '866471fa2ea4ae01a6decaa93ca39e83d7b7dff7dfb48afe34f14f06b40a9c8c',
+    'shell.css': 'abcbcf50a940670af5478891e9dc696d51330475a243cd0228cc250eb7f6ebc3',
+  };
+  for (const [file, hash] of Object.entries(expected)) {
+    const bytes = await readFile(new URL(`src/dashivo/${file}`, root));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, file);
+  }
 });
