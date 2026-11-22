@@ -1,0 +1,807 @@
+{
+  "title": "Cormen — Fundamentele algoritmilor",
+  "language": "ro",
+  "count": 100,
+  "lessons": [
+    {
+      "id": 1,
+      "part": "Fundamentele algoritmilor",
+      "title": "Ce este un algoritm?",
+      "theory": "Un algoritm este o succesiune finită de instrucțiuni precise care transformă date de intrare într-un rezultat. Trebuie să fie neambiguu, să se termine și să rezolve problema specificată.",
+      "example": "max([3500, 7200, 4100, 9500])",
+      "application": "O analiză de date începe prin definirea exactă a intrărilor, a operațiilor și a rezultatului."
+    },
+    {
+      "id": 2,
+      "part": "Fundamentele algoritmilor",
+      "title": "Algoritm versus program",
+      "theory": "Algoritmul reprezintă metoda logică, programul este implementarea într-un limbaj, iar structura de date determină organizarea informației. Aceeași metodă poate fi implementată în Python, Java sau C++.",
+      "example": "Algoritm: găsește maximul; program: codul Python care îl calculează.",
+      "application": "Nu confunda cunoașterea sintaxei Pandas cu înțelegerea problemei și a complexității ei."
+    },
+    {
+      "id": 3,
+      "part": "Fundamentele algoritmilor",
+      "title": "Corectitudinea algoritmilor",
+      "theory": "Corectitudinea înseamnă obținerea rezultatului cerut pentru toate intrările valide. Specificația trebuie să precizeze cazuri-limită, cum ar fi lista goală. Testarea oferă dovezi empirice, demonstrația justifică generalitatea.",
+      "example": "max([]) produce o eroare: ce rezultat ar trebui să fie definit pentru intrarea goală?",
+      "application": "Validează ipotezele și tratează explicit datele lipsă, tipurile greșite și intrările goale."
+    },
+    {
+      "id": 4,
+      "part": "Fundamentele algoritmilor",
+      "title": "Invariantele buclelor",
+      "theory": "O invariantă este o proprietate păstrată la fiecare iterație. Demonstrezi inițializarea, menținerea și consecința la terminare. La găsirea maximului, după k pași variabila maxim este maximul primelor k elemente.",
+      "example": "Parcurge valorile și actualizează maxim numai dacă valoarea curentă este mai mare.",
+      "application": "Invariantele sunt utile pentru a verifica transformări iterative și algoritmi de procesare."
+    },
+    {
+      "id": 5,
+      "part": "Fundamentele algoritmilor",
+      "title": "De ce analizăm performanța?",
+      "theory": "Algoritmi corecți pot avea costuri foarte diferite. Comparațiile tuturor perechilor cresc pătratic, pe când o abordare cu set poate detecta duplicate în timp așteptat liniar.",
+      "example": "Două bucle imbricate față de un set care înregistrează valori văzute.",
+      "application": "Pentru milioane de rânduri, alegerea algoritmului contează adesea mai mult decât micro-optimizarea codului."
+    },
+    {
+      "id": 6,
+      "part": "Fundamentele algoritmilor",
+      "title": "Complexitatea temporală",
+      "theory": "Timpul se descrie ca funcție de mărimea intrării n. O buclă simplă este adesea O(n); două bucle complete imbricate O(n²). Big O nu reprezintă secunde măsurate.",
+      "example": "for x in date: ...  → O(n); for x in date: for y in date: ... → O(n²).",
+      "application": "Estimează mai întâi numărul de operații dominante."
+    },
+    {
+      "id": 7,
+      "part": "Fundamentele algoritmilor",
+      "title": "Notația Big O",
+      "theory": "O(g(n)) exprimă o limită superioară asimptotică: există constante c și n0 astfel încât f(n) ≤ c·g(n) pentru n≥n0. Pentru 3n²+5n+10, limita relevantă este O(n²).",
+      "example": "3*n*n + 5*n + 10 crește asimptotic ca n².",
+      "application": "Folosim Big O pentru scalabilitate, fără a ignora constantele practice."
+    },
+    {
+      "id": 8,
+      "part": "Fundamentele algoritmilor",
+      "title": "Big Omega și Big Theta",
+      "theory": "Ω(g(n)) este o limită inferioară asimptotică; Θ(g(n)) oferă ambele limite, inferioară și superioară. Aceste notații nu sunt sinonime universale pentru best case și worst case.",
+      "example": "5n+10 = Θ(n).",
+      "application": "Precizează separat ce caz analizezi: favorabil, mediu, nefavorabil sau așteptat."
+    },
+    {
+      "id": 9,
+      "part": "Fundamentele algoritmilor",
+      "title": "Ierarhia complexităților",
+      "theory": "Costurile uzuale includ O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ) și O(n!). Algoritmii exponențiali devin rapid impracticabili pentru intrări mari, dar constantele pot conta pe intrări mici.",
+      "example": "Căutare binară: O(log n); parcurgere: O(n); perechi: O(n²).",
+      "application": "Nu alege algoritmul numai după notație: măsoară și performanța reală."
+    },
+    {
+      "id": 10,
+      "part": "Fundamentele algoritmilor",
+      "title": "Insertion Sort",
+      "theory": "Construiește un prefix sortat și introduce fiecare element nou în poziția corectă. Este stabil și folosește memorie auxiliară constantă. Favorabil Θ(n), nefavorabil Θ(n²).",
+      "example": "[8,3,6,2] → [3,8,6,2] → [3,6,8,2] → [2,3,6,8].",
+      "application": "Util pentru colecții mici ori aproape sortate."
+    },
+    {
+      "id": 11,
+      "part": "Fundamentele algoritmilor",
+      "title": "Divide and Conquer",
+      "theory": "Strategia are trei pași: împarte problema, rezolvă subproblemele și combină rezultatele. Poate reduce radical numărul de operații atunci când subproblemele sunt echilibrate.",
+      "example": "Merge Sort împarte lista în jumătăți și apoi interclasează rezultate sortate.",
+      "application": "Caută structuri repetitive înainte de a construi o soluție monolitică."
+    },
+    {
+      "id": 12,
+      "part": "Fundamentele algoritmilor",
+      "title": "Merge Sort",
+      "theory": "Împarte recursiv lista în două, sortează jumătățile și le interclasează. Recurența T(n)=2T(n/2)+Θ(n) conduce la Θ(n log n). O implementare standard folosește O(n) memorie auxiliară.",
+      "example": "[8,3,6,2] → [3,8] + [2,6] → [2,3,6,8].",
+      "application": "Este stabil dacă, la egalitate, selectezi mai întâi elementul din stânga."
+    },
+    {
+      "id": 13,
+      "part": "Fundamentele algoritmilor",
+      "title": "Recursivitatea",
+      "theory": "O funcție rezolvă problema apelându-se pentru instanțe mai mici. Are nevoie de un caz de bază și de progres către acesta. În Python, adâncimea recursiei este limitată.",
+      "example": "factorial(n) = 1 dacă n=0, altfel n·factorial(n-1).",
+      "application": "Potrivită pentru arbori, divide-and-conquer și definiții inductive."
+    },
+    {
+      "id": 14,
+      "part": "Fundamentele algoritmilor",
+      "title": "Relațiile de recurență",
+      "theory": "Costul unui algoritm recursiv poate fi exprimat prin costul subproblemelor. Pentru căutare binară T(n)=T(n/2)+Θ(1), deci Θ(log n). Pentru Merge Sort T(n)=2T(n/2)+Θ(n).",
+      "example": "Înjumătățirea repetată a unei liste necesită aproximativ log₂(n) niveluri.",
+      "application": "Recurența face legătura dintre structura codului și costul său."
+    },
+    {
+      "id": 15,
+      "part": "Fundamentele algoritmilor",
+      "title": "Teorema Master",
+      "theory": "Pentru recurențe de forma T(n)=aT(n/b)+f(n), compară costul extern f(n) cu n^(log_b a). Aplicabilitatea depinde de ipotezele precise ale cazului utilizat.",
+      "example": "Merge Sort: a=2, b=2, f(n)=n → Θ(n log n).",
+      "application": "Nu aplica mecanic teorema unor recurențe care nu respectă forma ori condițiile cerute."
+    },
+    {
+      "id": 16,
+      "part": "Fundamentele algoritmilor",
+      "title": "Algoritmi randomizați",
+      "theory": "Algoritmii pot folosi aleatoriu pentru a evita intrări nefavorabile și a îmbunătăți timpul așteptat. Randomized Quicksort are timp așteptat Θ(n log n), însă execuții individuale pot fi pătratice.",
+      "example": "Alege pivotul printr-un generator aleatoriu.",
+      "application": "Fixează seed-ul experimentelor reproductibile; distinge distribuția datelor de randomizarea internă."
+    },
+    {
+      "id": 17,
+      "part": "Sortare și selecție",
+      "title": "Ce este un heap?",
+      "theory": "Un max-heap este un arbore binar aproape complet în care părintele are o valoare cel puțin egală cu a copiilor. Rădăcina conține maximul; restul nu este complet sortat.",
+      "example": "Heap: [90,70,60,30,50,20,10].",
+      "application": "Acces maxim O(1); inserare și extragere O(log n)."
+    },
+    {
+      "id": 18,
+      "part": "Sortare și selecție",
+      "title": "Heapify",
+      "theory": "Repară proprietatea de heap deplasând în jos un nod atunci când este mai mic decât un copil. Un apel costă O(log n), dar construirea bottom-up a întregului heap costă Θ(n).",
+      "example": "Schimbă părintele cu copilul mai mare și repetă până când proprietatea este satisfăcută.",
+      "application": "Costul total poate fi mai mic decât numărul de operații înmulțit cu costul lor maxim individual."
+    },
+    {
+      "id": 19,
+      "part": "Sortare și selecție",
+      "title": "Heap Sort",
+      "theory": "Construiește un max-heap, mută maximul la final, micșorează heap-ul și reface proprietatea. Sortează in-place în Θ(n log n), dar nu este stabil în varianta uzuală.",
+      "example": "După extragerea fiecărui maxim, suffixul tabloului devine sortat.",
+      "application": "Folosește-l când ai nevoie de garanția n log n și puțină memorie auxiliară."
+    },
+    {
+      "id": 20,
+      "part": "Sortare și selecție",
+      "title": "Priority Queue",
+      "theory": "O coadă cu priorități extrage elementul cu prioritatea cea mai ridicată (sau cea mai mică cheie). Un heap oferă o implementare eficientă.",
+      "example": "import heapq; q=[]; heapq.heappush(q,(1,\"urgent\")); heapq.heappop(q).",
+      "application": "Apare în scheduling, Dijkstra și simulări de evenimente."
+    },
+    {
+      "id": 21,
+      "part": "Sortare și selecție",
+      "title": "Quicksort",
+      "theory": "Alege un pivot, partiționează valorile și sortează recursiv cele două regiuni. În varianta randomizată timpul așteptat este Θ(n log n); cazul nefavorabil poate fi Θ(n²).",
+      "example": "[7,2,9,4,1], pivot 4 → [2,1] | 4 | [7,9].",
+      "application": "Performanța practică este bună, dar depinde de strategia de partiționare."
+    },
+    {
+      "id": 22,
+      "part": "Sortare și selecție",
+      "title": "Partiționarea",
+      "theory": "Mută elementele în raport cu pivotul fără a sorta complet fiecare parte. Partițiile echilibrate micșorează înălțimea recursiei; partițiile dezechilibrate pot degrada performanța.",
+      "example": "Pivotul 5 separă valori ≤5 de valori >5, după convenția implementării.",
+      "application": "Analizează cât de uniform se reduce dimensiunea subproblemelor."
+    },
+    {
+      "id": 23,
+      "part": "Sortare și selecție",
+      "title": "Quicksort randomizat",
+      "theory": "Selectează pivotul aleatoriu pentru a elimina dependența rigidă de ordinea inițială. Oferă timp așteptat Θ(n log n), nu garanție pentru fiecare execuție.",
+      "example": "Pivot ales aleator la fiecare apel de partiționare.",
+      "application": "Randomizarea este utilă și în sampling și algoritmi stocastici."
+    },
+    {
+      "id": 24,
+      "part": "Sortare și selecție",
+      "title": "Limita sortării prin comparații",
+      "theory": "Există n! permutări distincte, iar arborele de decizie bazat pe comparații trebuie să le distingă. De aici rezultă limita inferioară Ω(n log n) pentru sortarea prin comparații.",
+      "example": "Înălțimea arborelui decizional este cel puțin log₂(n!).",
+      "application": "Sortările neliniare exploatează informații suplimentare despre chei."
+    },
+    {
+      "id": 25,
+      "part": "Sortare și selecție",
+      "title": "Counting Sort",
+      "theory": "Numără frecvențele cheilor întregi dintr-un domeniu limitat. O versiune stabilă folosește frecvențe cumulative și un array auxiliar. Cost Θ(n+k).",
+      "example": "[3,1,2,1,3] → frecvențe 1:2, 2:1, 3:2.",
+      "application": "Potrivit pentru domenii compacte de valori discrete."
+    },
+    {
+      "id": 26,
+      "part": "Sortare și selecție",
+      "title": "Radix Sort",
+      "theory": "Sortează succesiv după pozițiile cifrelor sau caracterelor folosind o metodă stabilă. Costul poate fi Θ(d(n+k)) pentru d poziții și bază k.",
+      "example": "Sortarea LSD: unități → zeci → sute.",
+      "application": "Exploatează chei structurate și de lungime controlată."
+    },
+    {
+      "id": 27,
+      "part": "Sortare și selecție",
+      "title": "Bucket Sort",
+      "theory": "Distribuie elementele în intervale, sortează fiecare bucket și concatenează rezultatele. Costul așteptat poate fi liniar pentru distribuții potrivite, dar depinde puternic de date.",
+      "example": "Distribuie numere din [0,1) în 10 intervale.",
+      "application": "Util dacă distribuția datelor permite distribuirea uniformă."
+    },
+    {
+      "id": 28,
+      "part": "Sortare și selecție",
+      "title": "Problema selecției",
+      "theory": "Uneori trebuie găsit doar minimul, maximul, mediana sau al k-lea element, fără sortarea întregii colecții.",
+      "example": "Mediana dintr-un milion de scoruri.",
+      "application": "Evită calculul rezultatului complet când ai nevoie doar de un ordin statistic."
+    },
+    {
+      "id": 29,
+      "part": "Sortare și selecție",
+      "title": "Quickselect",
+      "theory": "Partiționează după pivot și continuă numai în segmentul în care se află elementul de rang k. Varianta randomizată are timp așteptat Θ(n), cu caz nefavorabil Θ(n²).",
+      "example": "Caută al 100-lea cel mai mic element fără sortarea completă.",
+      "application": "Util pentru percentile și praguri."
+    },
+    {
+      "id": 30,
+      "part": "Sortare și selecție",
+      "title": "Mediana medianelor",
+      "theory": "Alege determinist un pivot suficient de bun prin medianele unor grupuri, garantând o selecție în Θ(n) chiar în cazul nefavorabil.",
+      "example": "Grupează elementele câte cinci și alege pivotul din medianele grupurilor.",
+      "application": "Garanția teoretică poate veni cu costuri constante mai mari."
+    },
+    {
+      "id": 31,
+      "part": "Structuri de date",
+      "title": "Importanța structurilor de date",
+      "theory": "Modul de stocare a informațiilor determină costul căutării, inserării, ștergerii și ordonării. O listă nesortată și un dicționar pot servi același scop cu performanțe diferite.",
+      "example": "Căutarea unui utilizator după ID: parcurgere sau dict.",
+      "application": "Alege structura după operațiile dominante."
+    },
+    {
+      "id": 32,
+      "part": "Structuri de date",
+      "title": "Arrays și Linked Lists",
+      "theory": "Un array permite acces direct O(1); o listă înlănțuită necesită O(n) pentru acces pozițional, dar permite modificări locale eficiente când nodul este cunoscut. Listele Python sunt array-uri dinamice.",
+      "example": "list Python ≠ linked list.",
+      "application": "Localitatea în memorie și indexarea contează în procesarea numerică."
+    },
+    {
+      "id": 33,
+      "part": "Structuri de date",
+      "title": "Stack și Queue",
+      "theory": "Stack: LIFO; Queue: FIFO. Stiva ajută la recursie și DFS, coada la BFS și procesare în ordinea sosirii.",
+      "example": "from collections import deque; q=deque(); q.append(1); q.popleft().",
+      "application": "Alegerea disciplinei de extragere schimbă algoritmul."
+    },
+    {
+      "id": 34,
+      "part": "Structuri de date",
+      "title": "Hash Tables",
+      "theory": "Asociază chei cu valori prin hashing; dicționarele și seturile Python folosesc hashing. Căutarea, inserarea și ștergerea sunt de regulă O(1) în medie.",
+      "example": "angajati={101:\"Ana\",102:\"Mihai\"}; angajati[101].",
+      "application": "Potrivite pentru deduplicare, grupare și maparea ID-urilor."
+    },
+    {
+      "id": 35,
+      "part": "Structuri de date",
+      "title": "Coliziuni hash",
+      "theory": "Două chei diferite pot avea aceeași poziție hash. Tehnicile de rezolvare includ chaining și open addressing. Calitatea distribuției și factorul de încărcare influențează viteza.",
+      "example": "h(x)=x%10: 12 și 22 au același hash.",
+      "application": "Nu presupune că hashing-ul elimină toate comparațiile."
+    },
+    {
+      "id": 36,
+      "part": "Structuri de date",
+      "title": "Open Addressing",
+      "theory": "La coliziune caută alt slot în tabelă: linear probing, quadratic probing sau double hashing. Performanța scade pe măsură ce tabela se umple.",
+      "example": "Dacă poziția 4 este ocupată, încearcă următoarea conform secvenței de sondare.",
+      "application": "Arată relația dintre memorie, cache și performanță."
+    },
+    {
+      "id": 37,
+      "part": "Structuri de date",
+      "title": "Hashing și probabilitate",
+      "theory": "Universal hashing selectează o funcție dintr-o familie matematică pentru a controla probabilitatea coliziunilor. Un hash nu păstrează în mod natural ordinea cheilor.",
+      "example": "Pentru interogări de tip „următoarea cheie”, preferă un arbore ordonat.",
+      "application": "Gândește în termeni de cost așteptat și ipoteze."
+    },
+    {
+      "id": 38,
+      "part": "Structuri de date",
+      "title": "Binary Search Tree",
+      "theory": "Într-un BST, cheile din stânga sunt mai mici, iar cele din dreapta mai mari. Costurile sunt O(h), unde h este înălțimea: O(log n) dacă e echilibrat, O(n) dacă degenerate.",
+      "example": "Rădăcină 8, copil stâng 3, copil drept 12.",
+      "application": "Oferă căutări și navigare ordonată."
+    },
+    {
+      "id": 39,
+      "part": "Structuri de date",
+      "title": "Traversarea arborilor",
+      "theory": "Inorder vizitează stânga-nod-dreapta și produce ordine crescătoare în BST. Preorder: nod-stânga-dreapta. Postorder: stânga-dreapta-nod.",
+      "example": "Pentru 8 cu copii 3 și 12: inorder = 3,8,12.",
+      "application": "Folosește traversări pentru expresii, parsare și ierarhii."
+    },
+    {
+      "id": 40,
+      "part": "Structuri de date",
+      "title": "Operațiile unui BST",
+      "theory": "Search, Insert și Delete operează de-a lungul unui drum de lungime O(h). Ștergerea unui nod cu doi copii poate utiliza succesorul inorder.",
+      "example": "La ștergerea rădăcinii cu doi copii, reorganizează legăturile fără a pierde ordinea.",
+      "application": "Înălțimea arborelui domină eficiența."
+    },
+    {
+      "id": 41,
+      "part": "Structuri de date",
+      "title": "Arborii echilibrați",
+      "theory": "Arborii autoechilibrați mențin înălțimea O(log n), evitând degenerarea în lanț la inserări nefavorabile. Exemple: AVL și Red-Black.",
+      "example": "Inserările 1,2,3,4,5 dezechilibrează un BST simplu.",
+      "application": "Plătești un mic cost de reechilibrare pentru căutări garantate rapide."
+    },
+    {
+      "id": 42,
+      "part": "Structuri de date",
+      "title": "Red-Black Trees",
+      "theory": "Folosesc culori și invariante structurale pentru a limita înălțimea la O(log n). Operațiile de căutare, inserare și ștergere sunt O(log n) în cazul nefavorabil.",
+      "example": "Nu pot exista doi noduri roșii consecutive pe o relație părinte–copil.",
+      "application": "Exemplu clasic de garanție obținută prin menținerea invariantelor."
+    },
+    {
+      "id": 43,
+      "part": "Structuri de date",
+      "title": "Rotațiile arborilor",
+      "theory": "Rotațiile la stânga sau dreapta modifică local legăturile, păstrând ordinea inorder. O rotație are cost O(1).",
+      "example": "Un copil poate fi promovat la poziția părintelui în urma unei rotații.",
+      "application": "Sunt operații de bază pentru reechilibrare."
+    },
+    {
+      "id": 44,
+      "part": "Structuri de date",
+      "title": "Structuri de date în Python",
+      "theory": "list: array dinamic; dict/set: hashing; deque: coadă eficientă; Counter: frecvențe; heapq: min-heap. NumPy și Pandas adaugă structuri pentru date numerice și tabelare.",
+      "example": "from collections import Counter, deque; import heapq.",
+      "application": "Înțelege costul operațiilor bibliotecii folosite."
+    },
+    {
+      "id": 45,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Dynamic Programming",
+      "theory": "Programarea dinamică reutilizează soluțiile subproblemelor care se suprapun. Se bazează adesea pe structură optimă și o relație de recurență.",
+      "example": "Fibonacci recursiv repetă fib(4), fib(3) etc.; stocarea evită recalculele.",
+      "application": "Esențială pentru optimizare și secvențe."
+    },
+    {
+      "id": 46,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Optimal Substructure",
+      "theory": "O soluție optimă se poate construi din soluții optime ale subproblemelor. Această proprietate trebuie demonstrată, nu doar presupusă.",
+      "example": "Un subdrum al unui drum minim potrivit trebuie să fie minim între capetele sale.",
+      "application": "Definește cu grijă starea DP."
+    },
+    {
+      "id": 47,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Overlapping Subproblems",
+      "theory": "Aceleași subprobleme apar repetat. Reutilizarea rezultatelor reduce munca redundantă.",
+      "example": "F(n)=F(n−1)+F(n−2), iar F(n−2) reapare în mai multe ramuri.",
+      "application": "Identifică subproblemele distincte înainte să estimezi complexitatea."
+    },
+    {
+      "id": 48,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Memoization",
+      "theory": "Abordarea top-down stochează rezultatele apelurilor recursive. În Python, functools.lru_cache oferă cache de funcții.",
+      "example": "@lru_cache(maxsize=None) înainte de fib(n).",
+      "application": "Preferabilă dacă se explorează doar o parte din spațiul de stări."
+    },
+    {
+      "id": 49,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Tabulation",
+      "theory": "Abordarea bottom-up rezolvă mai întâi stările mici, apoi pe cele mari. Poate elimina recursia și reduce memoria când contează doar câteva valori anterioare.",
+      "example": "Fibonacci iterativ ține doar a și b.",
+      "application": "Controlezi ordinea evaluării și memoria."
+    },
+    {
+      "id": 50,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Rod Cutting",
+      "theory": "Maximizezi venitul tăind o bară în bucăți cu prețuri diferite. Recurența: r(n)=max_{1≤i≤n}(p_i+r(n−i)), r(0)=0.",
+      "example": "Compară toate opțiunile pentru prima tăietură.",
+      "application": "Model de optimizare prin decizii secvențiale."
+    },
+    {
+      "id": 51,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Longest Common Subsequence",
+      "theory": "LCS găsește cea mai lungă subsecvență comună, păstrând ordinea dar nu și contiguitatea. DP standard are O(mn) timp.",
+      "example": "ABCBDAB și BDCABA au o subsecvență comună BCBA.",
+      "application": "Folosit la diff, bioinformatică și potrivire de secvențe."
+    },
+    {
+      "id": 52,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Matrix Chain Multiplication",
+      "theory": "Asociativitatea înmulțirii permite ordini diferite ale calculului, cu costuri foarte diferite. DP găsește ordinea optimă a parantezelor.",
+      "example": "Matrici 10×100,100×5,5×50: (AB)C costă 7500, A(BC) costă 75000 înmulțiri scalare.",
+      "application": "Optimizarea ordinii operațiilor este relevantă în numeric computing."
+    },
+    {
+      "id": 53,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Greedy Algorithms",
+      "theory": "Aleg la fiecare pas o decizie locală. Optimalitatea globală necesită o demonstrație (alegere greedy și substructură optimă).",
+      "example": "Selectarea activității care se termină cel mai devreme.",
+      "application": "Nu aplica greedy numai pentru că pare intuitiv."
+    },
+    {
+      "id": 54,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Activity Selection",
+      "theory": "Maximizează numărul activităților compatibile selectând repetat activitatea cu terminarea cea mai timpurie. După sortare O(n log n), selecția propriu-zisă O(n).",
+      "example": "Programează întâlniri care nu se suprapun.",
+      "application": "Exemplu simplu de alegere greedy demonstrabil optimă."
+    },
+    {
+      "id": 55,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Huffman Coding",
+      "theory": "Construiește coduri prefix de lungime variabilă, acordând coduri mai scurte simbolurilor frecvente. Un min-heap combină repetat cele mai mici două frecvențe.",
+      "example": "Simbol frecvent → cod scurt; simbol rar → cod lung.",
+      "application": "Aplicație de compresie fără pierderi și greedy."
+    },
+    {
+      "id": 56,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Când Greedy nu funcționează",
+      "theory": "Alegerea locală cea mai mare nu produce mereu soluția optimă. Pentru monedele 1,3,4 și suma 6, greedy oferă 4+1+1, dar optimul este 3+3.",
+      "example": "3 monede versus 2 monede.",
+      "application": "Folosește DP când alegerile locale pot bloca soluția globală."
+    },
+    {
+      "id": 57,
+      "part": "Tehnici avansate de proiectare",
+      "title": "Amortized Analysis",
+      "theory": "Analizează o secvență de operații. Redimensionarea unui array dinamic poate costa O(n), dar inserarea este amortizat O(1) dacă se dublează capacitatea.",
+      "example": "Copierile succesive însumează O(n) pe n inserări.",
+      "application": "Explică performanța listelor dinamice și a altor structuri adaptive."
+    },
+    {
+      "id": 58,
+      "part": "Structuri de date avansate",
+      "title": "Augmenting Data Structures",
+      "theory": "Adaugă metadate unei structuri existente, menținându-le eficient la modificări.",
+      "example": "Un arbore poate stoca numărul de noduri din fiecare subarbore.",
+      "application": "O augmentare inteligentă poate susține noi interogări cu același ordin de complexitate."
+    },
+    {
+      "id": 59,
+      "part": "Structuri de date avansate",
+      "title": "Order-Statistic Trees",
+      "theory": "Arbori echilibrați augmentați cu dimensiunile subarborilor. Select(k) și Rank(x) rulează în O(log n).",
+      "example": "Află rapid jucătorul clasat pe poziția 100.",
+      "application": "Utile pentru ranguri actualizate dinamic."
+    },
+    {
+      "id": 60,
+      "part": "Structuri de date avansate",
+      "title": "Interval Trees",
+      "theory": "Stochează intervale și maxime de capăt drept în subarbori pentru detectarea suprapunerilor. Un interval suprapus poate fi găsit în O(log n) pe un arbore echilibrat.",
+      "example": "Rezervarea [10,13] se suprapune cu [9,11].",
+      "application": "Aplicabile în rezervări și scheduling."
+    },
+    {
+      "id": 61,
+      "part": "Structuri de date avansate",
+      "title": "B-Trees",
+      "theory": "Arbori echilibrați cu multe chei per nod, proiectați pentru acces eficient în blocuri. Variantele B+ sunt frecvente în indici de baze de date.",
+      "example": "Un nod poate organiza sute de chei într-un bloc.",
+      "application": "Costul I/O este critic pentru baze de date mari."
+    },
+    {
+      "id": 62,
+      "part": "Structuri de date avansate",
+      "title": "Costul accesului la memorie",
+      "theory": "Cache, RAM și stocarea persistentă au costuri foarte diferite. Un acces secvențial poate fi mai eficient decât accesul aleator.",
+      "example": "Doi algoritmi cu același Big O pot avea timp real diferit.",
+      "application": "Explică avantajul vectorizării și al datelor contigue."
+    },
+    {
+      "id": 63,
+      "part": "Structuri de date avansate",
+      "title": "Disjoint Sets",
+      "theory": "Union-Find menține mulțimi disjuncte. Find găsește reprezentantul; Union unește componente.",
+      "example": "Verifică dacă două calculatoare aparțin aceleiași componente conectate.",
+      "application": "Fundamental pentru Kruskal și conectivitate dinamică."
+    },
+    {
+      "id": 64,
+      "part": "Structuri de date avansate",
+      "title": "Path Compression și Union by Rank",
+      "theory": "Scurtarea drumurilor și alipirea după rang sau mărime oferă un timp amortizat O(α(n)), foarte apropiat de constant pentru intrări practice.",
+      "example": "La Find, nodurile din drum devin copii direcți ai rădăcinii.",
+      "application": "O optimizare locală poate accelera întregul sistem."
+    },
+    {
+      "id": 65,
+      "part": "Structuri de date avansate",
+      "title": "Alegerea structurii potrivite",
+      "theory": "Array pentru index, hash pentru chei, heap pentru priorități, arbore echilibrat pentru ordine, Union-Find pentru conectivitate.",
+      "example": "Cerința operațională decide structura.",
+      "application": "Măsoară costurile cele mai frecvente, nu doar conveniența sintaxei."
+    },
+    {
+      "id": 66,
+      "part": "Algoritmi pe grafuri",
+      "title": "Ce este un graf?",
+      "theory": "Un graf G=(V,E) reprezintă noduri și legături. Poate fi orientat, neorientat, ponderat sau neponderat.",
+      "example": "Orașe=noduri, drumuri=muchii.",
+      "application": "Modelează rețele sociale, dependențe și transport."
+    },
+    {
+      "id": 67,
+      "part": "Algoritmi pe grafuri",
+      "title": "Breadth-First Search",
+      "theory": "BFS explorează în lățime cu o coadă. Găsește distanțe minime în număr de muchii într-un graf neponderat. O(V+E) cu liste de adiacență.",
+      "example": "Din A vizitează mai întâi vecinii imediați.",
+      "application": "Folosit pentru distanțe în rețele și explorare."
+    },
+    {
+      "id": 68,
+      "part": "Algoritmi pe grafuri",
+      "title": "Depth-First Search",
+      "theory": "DFS explorează în adâncime cu recursie sau stivă explicită. Timp O(V+E) cu liste de adiacență.",
+      "example": "Merge pe un drum până nu mai poate, apoi revine.",
+      "application": "Bază pentru detectarea ciclurilor și componente."
+    },
+    {
+      "id": 69,
+      "part": "Algoritmi pe grafuri",
+      "title": "Proprietățile DFS",
+      "theory": "Muchiile pot fi clasificate ca tree, back, forward, cross. Timpii de descoperire și finalizare ajută la analiza grafului.",
+      "example": "O back edge în DFS al unui graf orientat implică un ciclu.",
+      "application": "Metadatele traversării sunt utile dincolo de ordinea vizitării."
+    },
+    {
+      "id": 70,
+      "part": "Algoritmi pe grafuri",
+      "title": "Topological Sort",
+      "theory": "Ordonează nodurile unui graf orientat aciclic astfel încât toate dependențele să fie respectate. O(V+E).",
+      "example": "Colectare → Curățare → Modelare → Evaluare.",
+      "application": "Fundamentală pentru pipeline-uri ETL și workflow-uri."
+    },
+    {
+      "id": 71,
+      "part": "Algoritmi pe grafuri",
+      "title": "Strongly Connected Components",
+      "theory": "Într-o componentă tare conexă, fiecare nod poate ajunge la orice alt nod din componentă. Algoritmi precum Kosaraju/Tarjan au O(V+E).",
+      "example": "A→B→C→A formează o componentă tare conexă.",
+      "application": "Identifică dependențe circulare."
+    },
+    {
+      "id": 72,
+      "part": "Algoritmi pe grafuri",
+      "title": "Minimum Spanning Tree",
+      "theory": "MST conectează toate nodurile unui graf neorientat conex cu cost total minim; are V−1 muchii.",
+      "example": "Conectează clădiri cu minimul de cablu.",
+      "application": "Nu este același lucru cu toate drumurile minime."
+    },
+    {
+      "id": 73,
+      "part": "Algoritmi pe grafuri",
+      "title": "Proprietatea tăieturii",
+      "theory": "O muchie minimă care traversează o tăietură adecvată poate fi selectată în siguranță pentru un MST.",
+      "example": "Împarte nodurile în două seturi și compară muchiile între ele.",
+      "application": "Fundamentul corectitudinii strategiilor greedy pentru MST."
+    },
+    {
+      "id": 74,
+      "part": "Algoritmi pe grafuri",
+      "title": "Algoritmul Kruskal",
+      "theory": "Sortează muchiile crescător și adaugă doar muchii care nu creează cicluri; Union-Find detectează componentele. Complexitate O(E log E).",
+      "example": "Selectează muchiile ieftine între componente diferite.",
+      "application": "Îmbină greedy, sortare și Union-Find."
+    },
+    {
+      "id": 75,
+      "part": "Algoritmi pe grafuri",
+      "title": "Algoritmul Prim",
+      "theory": "Extinde un arbore conectat prin cea mai ieftină muchie către un nod neexplorat. Cu heap binar O(E log V) în formularea uzuală.",
+      "example": "Începe dintr-un nod și adaugă vecini ieftini.",
+      "application": "Alternativă MST utilă pentru anumite reprezentări."
+    },
+    {
+      "id": 76,
+      "part": "Algoritmi pe grafuri",
+      "title": "Shortest Path Problems",
+      "theory": "Drum minim de la o sursă, între două noduri sau între toate perechile. Proprietățile ponderilor decid algoritmul.",
+      "example": "BFS pentru neponderate; Dijkstra pentru ponderi nenegative.",
+      "application": "Costul poate reprezenta timp, distanță sau bani."
+    },
+    {
+      "id": 77,
+      "part": "Algoritmi pe grafuri",
+      "title": "Algoritmul Dijkstra",
+      "theory": "Alege repetat nodul cu distanța provizorie minimă și relaxează muchiile. Necesită ponderi nenegative. Cu heap O((V+E)log V).",
+      "example": "d[v] = min(d[v], d[u]+w(u,v)).",
+      "application": "Esențial pentru rutare și optimizarea traseelor."
+    },
+    {
+      "id": 78,
+      "part": "Algoritmi pe grafuri",
+      "title": "Algoritmul Bellman-Ford",
+      "theory": "Relaxează muchiile de până la V−1 ori și detectează cicluri negative accesibile. Complexitate O(VE).",
+      "example": "Suportă muchii cu cost negativ.",
+      "application": "Util atunci când Dijkstra nu se poate aplica."
+    },
+    {
+      "id": 79,
+      "part": "Algoritmi pe grafuri",
+      "title": "Drumuri minime în DAG",
+      "theory": "Sortează topologic un graf aciclic orientat și relaxează muchiile în acea ordine. O(V+E), inclusiv cu ponderi negative.",
+      "example": "Procesarea etapelor unui flux fără cicluri.",
+      "application": "Foarte eficient pentru grafuri de dependență."
+    },
+    {
+      "id": 80,
+      "part": "Algoritmi pe grafuri",
+      "title": "Floyd-Warshall",
+      "theory": "DP pentru toate perechile: d[i][j] = min(d[i][j], d[i][k]+d[k][j]). Timp Θ(V³), memorie Θ(V²).",
+      "example": "Îmbunătățește distanța i→j prin nodul intermediar k.",
+      "application": "Potrivit pentru grafuri mici/medii și toate perechile."
+    },
+    {
+      "id": 81,
+      "part": "Algoritmi pe grafuri",
+      "title": "Maximum Flow",
+      "theory": "Trimite flux maxim de la sursă la destinație respectând capacitățile și conservarea. Teorema max-flow min-cut leagă fluxul maxim de tăietura minimă.",
+      "example": "Conducte, rețele, distribuție.",
+      "application": "Model matematic de alocare a capacităților."
+    },
+    {
+      "id": 82,
+      "part": "Algoritmi pe grafuri",
+      "title": "Bipartite Matching",
+      "theory": "Maximizează perechile fără noduri comune între două mulțimi. Poate fi redus la o problemă de flux maxim.",
+      "example": "Asociază angajați cu proiecte compatibile.",
+      "application": "Util în alocare și recomandări."
+    },
+    {
+      "id": 83,
+      "part": "Subiecte avansate",
+      "title": "Parallel Algorithms",
+      "theory": "Distribuie operațiile între procesoare, ținând cont de sincronizare, comunicare și dependențe.",
+      "example": "Calculează sume parțiale pe mai multe nuclee și combină-le.",
+      "application": "Relevant pentru procesarea datelor și antrenarea ML."
+    },
+    {
+      "id": 84,
+      "part": "Subiecte avansate",
+      "title": "Work, Span și Speedup",
+      "theory": "Work este volumul total de lucru, span este drumul critic. Pe P procesoare, T_P ≥ max(T_1/P,T_∞).",
+      "example": "O etapă strict secvențială limitează accelerarea.",
+      "application": "Paralelizarea nu produce scalare nelimitată."
+    },
+    {
+      "id": 85,
+      "part": "Subiecte avansate",
+      "title": "Online Algorithms",
+      "theory": "Primesc date treptat și decid fără să cunoască viitorul complet.",
+      "example": "Acceptă sau respinge cereri de rezervare pe măsură ce sosesc.",
+      "application": "Relevant pentru streaming și decizii în timp real."
+    },
+    {
+      "id": 86,
+      "part": "Subiecte avansate",
+      "title": "Competitive Analysis",
+      "theory": "Compară costul unui algoritm online cu optimul offline, care cunoaște întreaga secvență.",
+      "example": "Ski rental: închiriere zilnică sau cumpărare, fără să știi durata.",
+      "application": "Oferă garanții pentru decizii sub incertitudine."
+    },
+    {
+      "id": 87,
+      "part": "Subiecte avansate",
+      "title": "Operații pe matrice",
+      "theory": "Matricele sunt esențiale pentru calcule numerice. Înmulțirea matricială standard pătratică în dimensiunea fiecărei axe are cost cubic pentru două matrici n×n.",
+      "example": "NumPy: C = A @ B, spre deosebire de A * B element-wise.",
+      "application": "Fundament matematic pentru regresie și rețele neuronale."
+    },
+    {
+      "id": 88,
+      "part": "Subiecte avansate",
+      "title": "Algoritmul Strassen",
+      "theory": "Împarte matricele și folosește 7 înmulțiri recursive în loc de 8. Recurența T(n)=7T(n/2)+O(n²), deci aproximativ O(n^2.807).",
+      "example": "Reformulează produse de blocuri pentru mai puține înmulțiri.",
+      "application": "Arată cum o identitate algebrică schimbă complexitatea."
+    },
+    {
+      "id": 89,
+      "part": "Subiecte avansate",
+      "title": "Linear Programming",
+      "theory": "Optimizează o funcție liniară respectând constrângeri liniare; simplex și metode interior-point sunt exemple de abordări.",
+      "example": "Maximizează 40x+30y sub limite de resurse.",
+      "application": "Aplicabilă în planificarea producției și logistică."
+    },
+    {
+      "id": 90,
+      "part": "Subiecte avansate",
+      "title": "Fast Fourier Transform",
+      "theory": "FFT calculează eficient transformata Fourier discretă, cu O(n log n) în variante uzuale, față de O(n²) direct.",
+      "example": "Analizează frecvențele unui semnal.",
+      "application": "Utilă în semnale, imagini și calcul polinomial."
+    },
+    {
+      "id": 91,
+      "part": "Subiecte avansate",
+      "title": "Algoritmi din teoria numerelor",
+      "theory": "Aritmetica modulară, Euclid și exponentierea modulară oferă operații eficiente pe numere întregi.",
+      "example": "gcd(a,b)=gcd(b,a mod b).",
+      "application": "Bază pentru hashing și criptografie."
+    },
+    {
+      "id": 92,
+      "part": "Subiecte avansate",
+      "title": "Numere prime și criptografie",
+      "theory": "RSA și alte construcții folosesc teoria numerelor și calcule modulare rapide. Implementările reale cer biblioteci auditate și scheme sigure.",
+      "example": "a^b mod m se calculează fără a construi numărul uriaș a^b.",
+      "application": "Înțelege matematica, dar nu inventa criptografie pentru producție."
+    },
+    {
+      "id": 93,
+      "part": "Subiecte avansate",
+      "title": "String Matching",
+      "theory": "Caută aparițiile unui șablon în text. Varianta naivă poate necesita O((n−m+1)m) comparații.",
+      "example": "Caută ABC în ABABCABABC.",
+      "application": "Aplicabil în loguri, documente și text mining."
+    },
+    {
+      "id": 94,
+      "part": "Subiecte avansate",
+      "title": "Knuth-Morris-Pratt",
+      "theory": "KMP folosește prefixe/sufixe pentru a evita comparații repetate; complexitate O(n+m).",
+      "example": "La o nepotrivire, refolosește cea mai lungă potrivire parțială posibilă.",
+      "application": "Principiu de reutilizare a informației deja calculate."
+    },
+    {
+      "id": 95,
+      "part": "Subiecte avansate",
+      "title": "Rabin-Karp și Suffix Arrays",
+      "theory": "Rabin-Karp folosește hash-uri ale ferestrelor; coliziunile pot necesita verificare. Suffix arrays ordonează pozițiile sufixelor pentru interogări eficiente.",
+      "example": "Compară hash-ul unui șablon cu hash-urile ferestrelor.",
+      "application": "Indexare și căutare text la scară mare."
+    },
+    {
+      "id": 96,
+      "part": "Subiecte avansate",
+      "title": "Machine Learning Algorithms",
+      "theory": "Modelele învață funcții parametrizate din exemple. Se urmărește minimizarea unei pierderi și generalizarea pe date noi.",
+      "example": "ŷ=f(X;θ), unde θ sunt parametrii antrenați.",
+      "application": "Leagă teoria algoritmilor de procesul de modelare ML."
+    },
+    {
+      "id": 97,
+      "part": "Subiecte avansate",
+      "title": "Optimizarea modelelor",
+      "theory": "Gradient Descent actualizează parametrii în direcția opusă gradientului: θ_nou=θ_vechi−η∇L(θ).",
+      "example": "MSE=(1/n)∑(y_i−ŷ_i)².",
+      "application": "Rata de învățare afectează convergența."
+    },
+    {
+      "id": 98,
+      "part": "Subiecte avansate",
+      "title": "Clasele P și NP",
+      "theory": "P: probleme decizionale rezolvabile în timp polinomial. NP: soluții afirmative verificabile în timp polinomial. Nu se știe dacă P=NP.",
+      "example": "Verificarea unei soluții poate fi mai simplă decât găsirea ei.",
+      "application": "Înțelege limitele teoretice ale eficienței."
+    },
+    {
+      "id": 99,
+      "part": "Subiecte avansate",
+      "title": "NP-Completeness",
+      "theory": "O problemă este NP-completă dacă este în NP și toate problemele din NP se reduc polinomial la ea. Exemple: SAT, Vertex Cover decizional.",
+      "example": "Arată apartenența la NP și o reducere dintr-o problemă NP-completă.",
+      "application": "Recunoaște problemele pentru care pot fi necesare euristici."
+    },
+    {
+      "id": 100,
+      "part": "Subiecte avansate",
+      "title": "Approximation Algorithms",
+      "theory": "Oferă soluții apropiate de optim cu garanții demonstrabile. Pentru Minimum Vertex Cover există un algoritm de aproximare cu factor 2.",
+      "example": "Soluția poate avea cel mult de două ori costul optim.",
+      "application": "Compromis practic între timp și calitatea soluției."
+    }
+  ]
+}
