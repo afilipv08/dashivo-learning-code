@@ -1,0 +1,145 @@
+const App = {
+  route: { course: null, lesson: null }, query: '', themePop: null,
+  boot() {
+    Theme.init();
+    try { document.body.classList.toggle('side-hidden', localStorage.getItem('dashivo-side-hidden') === 'true'); } catch {}
+    this.readHash();
+    this.shell();
+    this.render();
+    window.addEventListener('hashchange', () => { this.query = ''; this.readHash(); this.shell(); this.render(); });
+    document.addEventListener('click', e => {
+      if (this.themePop && !e.target.closest('.theme-wrap')) this.themePop.classList.remove('on');
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('search').focus(); }
+      if (e.key === 'Escape') { this.closeSide(); this.themePop?.classList.remove('on'); }
+    });
+    document.getElementById('back').addEventListener('click', () => this.closeSide());
+  },
+  readHash() {
+    const match = /^#\/([^/]+)(?:\/([^/]+))?$/.exec(location.hash);
+    this.route = { course: match?.[1] || null, lesson: match?.[2] || null };
+  },
+  go(course = null, lesson = null) {
+    this.route = { course, lesson }; this.query = '';
+    const hash = course ? `#/${course}${lesson ? '/' + lesson : ''}` : '#/';
+    try { history.replaceState(null, '', hash); } catch {}
+    this.closeSide(); this.shell(); this.render(); window.scrollTo(0, 0);
+    document.getElementById('view').focus({ preventScroll: true });
+  },
+  link(label, course, lesson, attrs = {}) {
+    return h('a', { href: course ? `#/${course}${lesson ? '/' + lesson : ''}` : '#/', ...attrs,
+      onclick: e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); this.go(course, lesson); } }, label);
+  },
+  closeSide() {
+    document.body.classList.remove('side-open');
+    document.getElementById('side').classList.remove('on');
+    document.getElementById('back').classList.remove('on');
+    document.getElementById('side-toggle')?.setAttribute('aria-expanded', String(innerWidth > 960 && !document.body.classList.contains('side-hidden')));
+  },
+  toggleSide() {
+    if (innerWidth <= 960) {
+      const open = document.body.classList.toggle('side-open');
+      document.getElementById('side').classList.toggle('on', open);
+      document.getElementById('back').classList.toggle('on', open);
+    } else {
+      document.body.classList.toggle('side-hidden');
+      try { localStorage.setItem('dashivo-side-hidden', String(document.body.classList.contains('side-hidden'))); } catch {}
+    }
+    document.getElementById('side-toggle').setAttribute('aria-expanded', String(innerWidth <= 960 ? document.body.classList.contains('side-open') : !document.body.classList.contains('side-hidden')));
+  },
+  shell() {
+    const nav = h('nav', { class: 'nav', 'aria-label': 'Cursuri' }, h('div', { class: 'nav-g' }, 'ÎNVĂȚARE'));
+    const home = this.link([icon('library'), 'Bibliotecă'], null, null, { class: !this.route.course ? 'on' : '' });
+    if (!this.route.course) home.setAttribute('aria-current', 'page');
+    nav.append(home);
+    COURSES.forEach(course => {
+      const active = this.route.course === course.id;
+      nav.append(this.link([icon(course.id === 'pandas' ? 'book' : 'code'), h('span', null, course.title), h('span', { class: 'cnt' }, course.count)], course.id, null,
+        { class: active ? 'on' : '', ...(active ? { 'aria-current': 'page' } : {}) }));
+    });
+    document.getElementById('side').replaceChildren(
+      h('button', { class: 'ico-btn side-close', 'aria-label': 'Închide meniul', onclick: () => this.closeSide() }, icon('close')),
+      h('div', { class: 'brand' }, h('div', { class: 'brand-logo' }, brandImg()), h('div', { class: 'brand-app' }, 'LEARNING CODE')),
+      nav, h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'DRIVE PROGRESS · v1.0'));
+    const search = h('input', { id: 'search', type: 'search', placeholder: 'Caută în toate lecțiile…', autocomplete: 'off', maxlength: '250', value: this.query,
+      oninput: e => { this.query = e.target.value; this.renderView(); } });
+    const course = COURSES.find(c => c.id === this.route.course);
+    this.themePop = h('div', { class: 'pop', id: 'theme-pop' });
+    const themeButton = h('button', { class: 'ico-btn theme-btn', title: 'Alege designul', 'aria-label': 'Alege designul', onclick: () => {
+      themeMenu(this.themePop);
+      this.themePop.querySelectorAll('.ti').forEach(el => {
+        el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+      });
+    } }, icon('palette'));
+    document.getElementById('top').replaceChildren(
+      h('button', { class: 'ico-btn burger', id: 'side-toggle', 'aria-label': 'Arată sau ascunde meniul', 'aria-controls': 'side', 'aria-expanded': String(innerWidth > 960 && !document.body.classList.contains('side-hidden')), onclick: () => this.toggleSide() }, icon('menu')),
+      h('div', { class: 'ttl' }, h('h1', null, course?.title || 'Bibliotecă'), h('p', null, 'Pandas și Introduction to Algorithms')),
+      h('label', { class: 'search top-search' }, icon('search'), h('span', { class: 'search-label' }, 'Caută în toate lecțiile'), search),
+      h('div', { class: 'theme-wrap' }, themeButton, this.themePop));
+  },
+  render() { this.renderView(); },
+  renderView() {
+    const view = document.getElementById('view');
+    if (this.query.trim()) { view.replaceChildren(this.searchView()); return; }
+    if (!this.route.course) { document.title = 'Dashivo Learning Code'; view.replaceChildren(this.homeView()); return; }
+    const course = COURSES.find(c => c.id === this.route.course);
+    if (!course) { view.replaceChildren(this.notFound()); return; }
+    const lesson = this.route.lesson ? course.lessons.find(l => l.id === this.route.lesson) : null;
+    if (this.route.lesson && !lesson) { view.replaceChildren(this.notFound()); return; }
+    document.title = `${lesson?.title || course.title} · Dashivo`;
+    view.replaceChildren(lesson ? this.lessonView(course, lesson) : this.courseView(course));
+  },
+  downloadButton() {
+    return h('button', { class: 'btn', onclick: () => {
+      const bytes = Uint8Array.from(atob(NOTEBOOK_BASE64), c => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/x-ipynb+json' }));
+      const a = h('a', { href: url, download: 'Curs_Complet_Pandas_Data_Science_16_Capitole.ipynb' });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } }, icon('download', 15), 'Descarcă notebook Pandas');
+  },
+  homeView() {
+    const root = h('div');
+    const stats = [['Cursuri', '2', 'Un singur spațiu de studiu'], ['Pandas', '16', 'Capitole cu teorie și practică'], ['Algoritmi', '100', 'Lecții în limba română']];
+    root.append(h('div', { class: 'kpis learning-kpis' }, stats.map(([label, value, sub]) => h('div', { class: 'card kpi' }, h('div', { class: 'l' }, label), h('div', { class: 'v' }, value), h('div', { class: 's' }, sub)))));
+    root.append(h('h2', { class: 'section-title' }, 'Cursurile tale'));
+    root.append(h('div', { class: 'grid' }, COURSES.map(c => h('section', { class: 'card c6 course-card' },
+      h('div', { class: 'course-icon' }, icon(c.id === 'pandas' ? 'book' : 'code', 24)),
+      h('div', { class: 'course-copy' }, h('h2', null, c.title), h('span', { class: 'muted' }, c.subtitle), h('p', null, c.description)),
+      h('div', { class: 'up' }, `${c.count} ${c.unit} · În română`),
+      h('div', { class: 'course-actions' }, this.link(['Deschide cursul', icon('right', 15)], c.id, null, { class: 'btn pri' }))))));
+    root.append(h('section', { class: 'card mt' }, h('div', { class: 'card-h' }, h('div', null, h('h3', null, 'Materiale pentru practică'), h('p', null, 'Notebook-ul original se execută local în Jupyter sau VS Code.'))), this.downloadButton()));
+    return root;
+  },
+  breadcrumbs(course, lesson) {
+    return h('nav', { class: 'crumbs', 'aria-label': 'Localizare' }, this.link('Bibliotecă'), '/', this.link(course.title, course.id), lesson ? ['/', h('span', null, lesson.title)] : null);
+  },
+  lessonRows(course, lessons = course.lessons) {
+    return h('div', { class: 'card' }, lessons.map((l, i) => h('div', { class: 'lesson-row' }, h('span', { class: 'lesson-number' }, String(i + 1).padStart(2, '0')), this.link([l.title, h('small', null, l.part)], course.id, l.id), icon('right', 14))));
+  },
+  courseView(course) {
+    return h('div', null, this.breadcrumbs(course), h('div', { class: 'course-head' }, h('div', null, h('h2', null, course.title), h('p', null, `${course.count} ${course.unit} · ${course.subtitle}`)), course.id === 'pandas' ? this.downloadButton() : null), this.lessonRows(course));
+  },
+  lessonView(course, lesson) {
+    const index = course.lessons.indexOf(lesson);
+    const article = h('article', { class: 'card prose', 'aria-label': lesson.title });
+    article.innerHTML = lesson.html;
+    const toc = h('nav', { class: 'card lesson-toc', 'aria-label': 'Cuprinsul cursului' }, h('div', { class: 'up' }, 'Cuprins'), course.lessons.map(l => this.link(l.title, course.id, l.id, l.id === lesson.id ? { 'aria-current': 'page' } : {})));
+    const previous = course.lessons[index - 1], next = course.lessons[index + 1];
+    const controls = h('nav', { class: 'reader-nav', 'aria-label': 'Lecții adiacente' }, previous ? this.link([icon('left', 15), 'Precedenta'], course.id, previous.id, { class: 'btn' }) : this.link('Cuprins', course.id, null, { class: 'btn' }), next ? this.link(['Următoarea', icon('right', 15)], course.id, next.id, { class: 'btn pri' }) : this.link('Înapoi la curs', course.id, null, { class: 'btn pri' }));
+    return h('div', null, this.breadcrumbs(course, lesson), h('div', { class: 'reader-layout' }, toc, h('div', { class: 'reading' }, article, controls)));
+  },
+  searchView() {
+    const words = normalize(this.query).split(/\s+/).filter(Boolean);
+    const groups = COURSES.map(course => ({ course, lessons: course.lessons.filter(lesson => words.every(word => normalize(`${course.title} ${lesson.title} ${lesson.part} ${lesson.text}`).includes(word))) }));
+    const count = groups.reduce((n, g) => n + g.lessons.length, 0);
+    const root = h('section', null, h('div', { class: 'course-head' }, h('div', null, h('h2', null, 'Rezultatele căutării'), h('p', { role: 'status', 'aria-live': 'polite' }, `${count} rezultate pentru „${this.query}”`)), h('button', { class: 'btn', onclick: () => { this.query = ''; document.getElementById('search').value = ''; this.renderView(); document.getElementById('search').focus(); } }, 'Șterge căutarea')));
+    if (!count) root.append(h('div', { class: 'card empty-state' }, icon('search', 32), h('h3', null, 'Nu am găsit lecții'), h('p', null, 'Încearcă alt termen. Căutarea funcționează și fără diacritice.')));
+    groups.filter(g => g.lessons.length).forEach(g => root.append(h('h3', { class: 'section-title' }, `${g.course.title} (${g.lessons.length})`), this.lessonRows(g.course, g.lessons)));
+    return root;
+  },
+  notFound() {
+    return h('section', { class: 'card empty-state' }, h('h2', null, 'Pagina nu a fost găsită'), h('p', null, 'Alege un curs din bibliotecă.'), this.link('Deschide biblioteca', null, null, { class: 'btn pri' }));
+  },
+};
