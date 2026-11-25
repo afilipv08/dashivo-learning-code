@@ -10,4 +10,9 @@ parent: dashvio-architecture
 Transformă materialele originale în lecții de citit, nu în cod executabil. Markdown-ul este randat cu `marked` și sanitizat cu `sanitize-html`; câmpurile Cormen sunt escapate. Numărul capitolelor și lecțiilor este verificat la generare; sursele incomplete sau ID-urile Cormen duplicate opresc construcția.
 
 ## Boundary
-Are acces la sursele educaționale, activele vizuale și dependențele de construcție. Nu modifică fișierele originale. Include CSS, JS, logo-uri, fonturi și notebook în ieșire, pentru rulare offline. Serializarea JSON protejează închiderea accidentală a tagului script. Contractul cu cititorul este descris în `dashvio-architecture`.
+Constructorul are acces la sursele educaționale, activele vizuale și dependențele de construcție; nu rescrie sursele în timpul generării platformei. Include CSS, JS, logo-uri, fonturi și notebook în ieșire, pentru rulare offline. Serializarea JSON protejează închiderea accidentală a tagului script. Contractul cu cititorul și sursele canonice sunt descrise în `dashvio-architecture`.
+
+## Revizii editoriale
+Sincronizatorul actualizează numai exporturile din sursele canonice. Notebook-ul păstrează explicațiile în celule Markdown și codul Python în celule executabile; blocurile bash rămân instrucțiuni Markdown. Rezultatele anterioare sunt eliminate pentru a nu prezenta ieșiri care nu mai corespund codului.
+
+Validatorul Python separă exemplele de algoritmi între procese și verifică Pandas ca flux secvențial, cu ieșirile de fișiere într-un director temporar. Nu este un sandbox pentru cod ostil: se execută doar exemplele educaționale controlate din repository.

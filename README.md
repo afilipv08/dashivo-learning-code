@@ -23,7 +23,7 @@ Apoi deschide `http://127.0.0.1:4173`. Oprește serverul cu `Ctrl+C`. Serverul a
 ## Cursuri
 
 - **Pandas**: introducere/configurarea mediului și toate cele 16 capitole, inclusiv exemple, exerciții rezolvate, proiect final și fișa de recapitulare.
-- **Introduction to Algorithms**: toate cele 100 de lecții existente, cu teorie, exemplu și aplicație.
+- **Introduction to Algorithms**: 100 de lecții rescrise pentru nivel Python de bază, cu mecanismul explicat, exemplu Python independent, verificări, aplicații și limite.
 
 Folosește cuprinsul, butoanele Precedenta/Următoarea sau căutarea globală. Căutarea verifică textul integral din ambele cursuri și acceptă termeni fără diacritice. `Cmd+K` / `Ctrl+K` pune cursorul în căutare. `Escape` închide meniul pe telefon.
 
@@ -44,18 +44,32 @@ După modificarea surselor, regenerează pagina și verifică rezultatul:
 
 ```bash
 npm ci
+npm run sync:materials
 npm run build
 npm test
 npx playwright install chromium
 npm run test:e2e
 ```
 
-Node.js 22+ și Python 3 sunt necesare numai pentru construire/testare sau serverul local opțional. Include `index.html` regenerat în commit. Modificările Markdown nu rescriu automat notebook-ul: dacă actualizezi conținutul Pandas, menține manual ambele surse în acord.
+Node.js 22+ și Python 3 sunt necesare numai pentru construire/testare sau serverul local opțional. Include `index.html` regenerat în commit. `sync:materials` exportă lecțiile Cormen din JSON în Markdown și website-ul standalone, apoi reconstruiește notebook-ul din Markdown-ul Pandas. Nu edita independent exporturile: modifică sursa canonică și rulează sincronizarea. Notebook-ul generat nu păstrează rezultate de execuție vechi.
+
+### Verificarea exemplelor Python
+
+Pentru algoritmi este suficientă biblioteca standard. Pentru Pandas, creează un mediu dedicat și instalează dependențele cursului:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-learning.txt
+python scripts/validate_examples.py --course all
+```
+
+Validatorul execută fiecare exemplu de algoritmi într-un proces separat. Pentru Pandas, verifică egalitatea textului și codului din Markdown/notebook și execută celulele în ordine, într-un director temporar; exporturile de verificare nu suprascriu CSV-urile proiectului. Verificările `assert` controlează exemple concrete, nu demonstrează corectitudinea pentru orice intrare.
 
 ## GitHub și confidențialitate
 
 Repository-ul ales este **privat**: `afilipv08/dashvio`. Nu este configurat hosting sau GitHub Pages. Un repository privat nu este un mecanism de protecție pentru copii ale fișierului HTML: oricine primește fișierul poate citi conținutul inclus.
 
-Materialele sunt reutilizate din proiectul local, fără verificare editorială sau executarea exemplelor Python. Lecțiile Cormen sunt sintezele existente, nu manualul complet. Respectă drepturile asupra conținutului și logo-urilor dacă decizi ulterior să distribui sau să publici platforma.
+Materialele pornesc din proiectul local și sunt revizuite conform standardului pedagogic din `goal-and-requirements.md`. Exemplele sunt verificabile cu validatorul de mai sus; trecerea lor nu garantează lipsa oricărei erori editoriale. Lecțiile Cormen sunt sinteze originale, nu manualul complet. Respectă drepturile asupra conținutului și logo-urilor dacă decizi ulterior să distribui sau să publici platforma.
 
 Fonturile Inter și Montserrat sunt incluse sub licențele OFL din [`licenses/`](licenses/). Dependențele de construcție sunt fixate în `package-lock.json`; pagina finală nu accesează CDN-uri sau alte servicii.
