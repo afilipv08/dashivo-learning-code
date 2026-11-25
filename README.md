@@ -29,6 +29,17 @@ Folosește cuprinsul, butoanele Precedenta/Următoarea sau căutarea globală. C
 
 Butonul paletă schimbă între **Dashivo Red**, **Midnight Orange** și **Cream Pastel**. Tema și vizibilitatea meniului sunt memorate local dacă browserul permite; nu sunt sincronizate prin GitHub. Logo-urile și fișierele comune sunt originale, nu reinterpretate; vezi [`src/dashivo/README.md`](src/dashivo/README.md).
 
+## Path — roluri și Career Path
+
+Secțiunea **Path** din meniu este separată de cele două cursuri și conține:
+
+- **Data Science Engineer**: Data Science aplicat — analiză, statistică, experimente și ML, plus baze de producție.
+- **Data Engineer**: pipeline-uri, modelarea datelor, stocare, orchestrare și fiabilitate.
+
+Fiecare pagină explică rolul, competențele și colaborarea, apoi oferă șapte etape de învățare cu exerciții și criterii concrete de progres. Conținutul este inclus în căutarea globală și funcționează offline. Linkurile către Pandas și Algoritmi rămân în platformă.
+
+Sursele atribuite includ roadmap.sh, Google Machine Learning Crash Course, programele DataTalksClub Zoomcamp și descrierile rolurilor Google Cloud. Deschiderea surselor externe necesită internet. Ordinea propusă este o sinteză, nu un traseu universal sau o garanție de angajare; certificările sunt opționale, iar unele servicii externe pot costa.
+
 ## Practică Pandas
 
 Butonul **Descarcă notebook Pandas** salvează notebook-ul original `.ipynb`. Deschide-l în Jupyter sau VS Code și urmează instrucțiunile de instalare Python din curs. Platforma nu execută cod Python în browser și nu necesită conturi.
@@ -38,7 +49,8 @@ Butonul **Descarcă notebook Pandas** salvează notebook-ul original `.ipynb`. D
 Sursele rămân în folderele originale:
 
 - `01_Pandas_Data_Science/`: Markdown, notebook și CSV-uri de practică;
-- `02_Introduction to Algorithms_Thomas H. Cormen/`: website-ul original, JSON și Markdown.
+- `02_Introduction to Algorithms_Thomas H. Cormen/`: website-ul standalone, JSON canonic și Markdown exportat;
+- `content/paths/`: manifestul celor două roluri și ghidurile Markdown canonice. Pentru Path, `npm run build` citește direct aceste fișiere; nu este necesar un export separat.
 
 După modificarea surselor, regenerează pagina și verifică rezultatul:
 

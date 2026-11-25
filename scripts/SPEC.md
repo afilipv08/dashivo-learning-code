@@ -7,7 +7,7 @@ parent: dashvio-architecture
 ---
 
 ## Responsibility
-Transformă materialele originale în lecții de citit, nu în cod executabil. Markdown-ul este randat cu `marked` și sanitizat cu `sanitize-html`; câmpurile Cormen sunt escapate. Numărul capitolelor și lecțiilor este verificat la generare; sursele incomplete sau ID-urile Cormen duplicate opresc construcția.
+Transformă materialele originale în lecții de citit, nu în cod executabil. Markdown-ul este randat cu `marked` și sanitizat cu `sanitize-html`; câmpurile Cormen sunt escapate. Numărul capitolelor și lecțiilor este verificat la generare; sursele incomplete sau ID-urile Cormen duplicate opresc construcția. Traseele Path sunt citite din manifestul local și Markdown, sanitizate identic; ID-urile și documentele celor două roluri sunt validate înaintea includerii.
 
 ## Boundary
 Constructorul are acces la sursele educaționale, activele vizuale și dependențele de construcție; nu rescrie sursele în timpul generării platformei. Include CSS, JS, logo-uri, fonturi și notebook în ieșire, pentru rulare offline. Serializarea JSON protejează închiderea accidentală a tagului script. Contractul cu cititorul și sursele canonice sunt descrise în `dashvio-architecture`.

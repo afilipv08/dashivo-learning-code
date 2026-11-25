@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
-import { algorithmsLessons, escapeHtml, loadCourses, PANDAS, CORMEN, renderMarkdown, splitPandas } from '../scripts/content.mjs';
+import { algorithmsLessons, escapeHtml, loadCourses, loadPaths, PANDAS, CORMEN, renderMarkdown, splitPandas } from '../scripts/content.mjs';
 
 const root = new URL('../', import.meta.url);
 
@@ -90,6 +90,26 @@ test('Pandas notebook code and explanations match the Markdown source', async ()
   const notebookProse = notebook.cells.filter(c => c.cell_type === 'markdown').map(c => c.source.join('')).join('').split(/\s+/).filter(Boolean);
   assert.deepEqual(notebookProse, prose);
   assert.ok(notebook.cells.filter(c => c.cell_type === 'code').every(c => c.execution_count === null && c.outputs.length === 0));
+});
+
+test('Path contains exactly two complete, attributed career guides', async () => {
+  const paths = await loadPaths(root);
+  assert.deepEqual(paths.map(p => [p.id, p.title]), [['data-science-engineer', 'Data Science Engineer'], ['data-engineer', 'Data Engineer']]);
+  for (const path of paths) {
+    const markdown = await readFile(new URL(`content/paths/${path.document}`, root), 'utf8');
+    assert.ok(markdown.startsWith(`# ${path.title}\n`));
+    for (const section of ['Ce face', 'Ce trebuie să știe', 'Cum colaborează', 'Career Path', 'Surse și limite']) assert.ok(markdown.includes(`## ${section}\n`));
+    assert.equal([...markdown.matchAll(/^### /gm)].length, 7);
+    assert.equal([...markdown.matchAll(/\*\*Treci mai departe când:/g)].length, 7);
+    assert.ok(markdown.includes(path.reviewed));
+    assert.ok(path.html.includes('<h2>Career Path</h2>'));
+    assert.ok(path.text.includes('Python'));
+    for (const source of ['https://roadmap.sh/', 'https://github.com/DataTalksClub/', 'https://cloud.google.com/']) assert.ok(path.html.includes(source));
+    const links = [...path.html.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    assert.ok(links.length >= 5);
+    assert.ok(links.every(url => url.startsWith('https://') || ['#/pandas', '#/algoritmi'].includes(url)));
+    assert.doesNotMatch(path.html, /<script|javascript:/i);
+  }
 });
 
 test('shared Dashivo design files remain byte-identical to the original reference', async () => {

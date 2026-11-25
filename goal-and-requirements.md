@@ -8,7 +8,7 @@ title: Dashvio — platformă de studiu
 # Dashvio — platformă de studiu
 
 ## Overview
-Dashvio reunește materialele locale în două secțiuni: **Pandas** și **Introduction to Algorithms**, cu interfață și conținut în română.
+Dashvio reunește cursurile locale **Pandas** și **Introduction to Algorithms**, plus secțiunea de orientare **Path**, cu interfață și conținut în română.
 
 ## Problem
 Cursurile sunt separate între documentul/notebook-ul Pandas și website-ul de algoritmi. Este necesar un singur punct de acces pentru studiu.
@@ -16,7 +16,8 @@ Cursurile sunt separate între documentul/notebook-ul Pandas și website-ul de a
 ## Capabilities
 - Citirea celor 16 capitole Pandas existente, cu exemple și exerciții.
 - Citirea celor 100 de lecții de algoritmi existente.
-- Căutare și navigare prin lecții.
+- Căutare și navigare prin lecții și trasee de carieră.
+- Path cu subsecțiunile Data Science Engineer (Data Science aplicat) și Data Engineer: descriere, responsabilități, competențe și Career Path pe etape, cu practică, criterii de progres și surse atribuite.
 - Descărcarea notebook-ului Pandas pentru rulare locală.
 - Repository GitHub privat `afilipv08/dashvio`, conform alegerii utilizatorului.
 
@@ -24,6 +25,9 @@ Cursurile sunt separate între documentul/notebook-ul Pandas și website-ul de a
 Ambele cursuri se adresează unui cititor care cunoaște Python de bază (variabile, liste, bucle și funcții), dar învață conceptele cursului de la zero. Titlurile și ordinea capitolelor se păstrează. Explicațiile trebuie să lege problema, mecanismul și rezultatul, nu să enumere definiții sau analogii fără utilitate.
 
 Fiecare lecție de algoritmi are un exemplu Python executabil, cu rezultat așteptat și verificări; precizează ipotezele, complexitatea relevantă și o greșeală frecventă. Exemplele simplificate sunt etichetate ca atare. În Pandas, explicațiile și rezolvările justifică forma rezultatului, selecția, alinierea și validarea, după tema capitolului. Markdown-ul și notebook-ul trebuie sincronizate.
+
+## Orientare profesională
+Path păstrează numele rolurilor cerute, dar explică faptul că denumirile și responsabilitățile variază între companii. Ordinea etapelor este o sinteză editorială a surselor consultate, nu un standard obligatoriu. Nu promite angajare, salarii, durate fixe sau certificări necesare. Materialele gratuite sunt distincte de servicii cloud, laboratoare ori examene care pot costa. Fiecare traseu include linkuri și data consultării surselor.
 
 ## Design și acces
 Utilizatorul cere designul original **Dashivo**, nu o identitate vizuală nouă. Logo-urile oficiale și cele trei teme existente sunt reutilizate din sistemul comun al dashboardurilor. Platforma rulează local; repository-ul GitHub rămâne privat.

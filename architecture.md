@@ -14,6 +14,11 @@ Modulul `dashvio-content` produce lecții cu `id`, `title`, `part`, `html` sanit
 
 Pandas are o introducere și 16 capitole. Fișa de recapitulare rămâne în ultimul capitol, cu titlu secundar. Cele 100 de lecții Cormen păstrează teoria, exemplul și aplicația din JSON. Generarea platformei nu elimină exemple sau exerciții. Reviziile editoriale păstrează titlurile și ordinea, dar pot înlocui explicațiile și exemplele cu variante mai clare și corecte.
 
+## Trasee de carieră
+Manifestul și cele două documente Markdown din `content/paths/` sunt sursele canonice Path. Constructorul le sanitizează și le include în HTML ca `PATHS`, separat de `COURSES`: două trasee nu devin artificial un al treilea curs și nu schimbă numărul lecțiilor existente.
+
+Rutele `#/path`, `#/path/data-science-engineer` și `#/path/data-engineer` folosesc același router intern. Căutarea include ambele seturi de conținut. Linkurile Markdown către cursuri sunt preluate de router pentru a păstra navigarea și când history/hash sunt restricționate. Linkurile externe către surse necesită internet numai la accesarea lor; pagina nu descarcă automat surse sau date.
+
 ## Sincronizare editorială
 JSON-ul Cormen este canonic pentru cele 100 de lecții; Markdown-ul și website-ul standalone se exportă din el. Markdown-ul Pandas este canonic pentru explicații și cod; notebook-ul este regenerat cu aceleași texte și celule Python, fără rezultate de execuție persistate. `scripts/sync-materials.mjs` actualizează exporturile separat de constructorul platformei.
 

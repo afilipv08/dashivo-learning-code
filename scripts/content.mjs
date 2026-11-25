@@ -36,6 +36,18 @@ export function algorithmsLessons(data) {
     return { id: `lectia-${l.id}`, title: `${String(l.id).padStart(2, '0')} — ${l.title}`, part: l.part, html, text: searchable(html) };
   });
 }
+export async function loadPaths(root) {
+  const manifest = JSON.parse(await readFile(new URL('content/paths/manifest.json', root), 'utf8'));
+  const expected = ['data-science-engineer', 'data-engineer'];
+  if (JSON.stringify(manifest.items.map(item => item.id)) !== JSON.stringify(expected)) throw new Error('Expected the two named career paths');
+  return Promise.all(manifest.items.map(async item => {
+    if (item.document !== `${item.id}.md`) throw new Error('Invalid path document');
+    const markdown = await readFile(new URL(`content/paths/${item.document}`, root), 'utf8');
+    const html = renderMarkdown(markdown);
+    return { ...item, reviewed: manifest.reviewed, part: 'Path · Roluri și carieră', html, text: searchable(html) };
+  }));
+}
+
 export async function loadCourses(root) {
   const markdown = await readFile(new URL(`${PANDAS}.md`, root), 'utf8');
   const cormen = JSON.parse(await readFile(new URL(`${CORMEN}/cormen_100_lectii.json`, root), 'utf8'));
