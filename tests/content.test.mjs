@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
-import { algorithmsLessons, loadCourses, PANDAS, CORMEN, renderMarkdown, splitPandas } from '../scripts/content.mjs';
+import { algorithmsLessons, escapeHtml, loadCourses, PANDAS, CORMEN, renderMarkdown, splitPandas } from '../scripts/content.mjs';
 
 const root = new URL('../', import.meta.url);
 
@@ -61,6 +61,35 @@ test('portable output embeds the exact original notebook and has no runtime depe
   assert.ok(script);
   assert.doesNotThrow(() => new Script(script));
   assert.match(html, /data:font\/woff2;base64,/);
+});
+
+test('algorithm exports include every explanation and runnable example from JSON', async () => {
+  const data = JSON.parse(await readFile(new URL(`${CORMEN}/cormen_100_lectii.json`, root), 'utf8'));
+  const markdown = await readFile(new URL(`${CORMEN}/cormen_100_lectii.md`, root), 'utf8');
+  const html = await readFile(new URL(`${CORMEN}/index.html`, root), 'utf8');
+  let previousPart = '';
+  for (const lesson of data.lessons) {
+    assert.match(lesson.example, /(^|\n)\s*assert\b/);
+    const part = lesson.part !== previousPart ? `# ${lesson.part}\n\n` : '';
+    const expected = `${part}## Pagina ${lesson.id}. ${lesson.title}\n\n${lesson.theory}\n\n### Exemplu Python\n\n\`\`\`python\n${lesson.example.trim()}\n\`\`\`\n\n### Aplicație și limite\n\n${lesson.application}\n\n`;
+    assert.ok(markdown.includes(expected.trimEnd()), `Markdown explanation or example differs in lesson ${lesson.id}`);
+    previousPart = lesson.part;
+    const article = html.match(new RegExp(`<article id="p${lesson.id}">([\\s\\S]*?)<\\/article>`))?.[1];
+    assert.ok(article, `standalone article ${lesson.id} missing`);
+    for (const key of ['title', 'theory', 'example', 'application']) assert.ok(article.includes(escapeHtml(lesson[key])), `${key} differs in lesson ${lesson.id}`);
+  }
+});
+
+test('Pandas notebook code and explanations match the Markdown source', async () => {
+  const markdown = await readFile(new URL(`${PANDAS}.md`, root), 'utf8');
+  const notebook = JSON.parse(await readFile(new URL(`${PANDAS}.ipynb`, root), 'utf8'));
+  const pattern = /^```python\s*\n([\s\S]*?)^```[^\S\n]*(?:\n|$)/gm;
+  const blocks = [...markdown.matchAll(pattern)].map(match => match[1].trimEnd());
+  assert.deepEqual(notebook.cells.filter(c => c.cell_type === 'code').map(c => c.source.join('').trimEnd()), blocks);
+  const prose = markdown.replace(pattern, '').split(/\s+/).filter(Boolean);
+  const notebookProse = notebook.cells.filter(c => c.cell_type === 'markdown').map(c => c.source.join('')).join('').split(/\s+/).filter(Boolean);
+  assert.deepEqual(notebookProse, prose);
+  assert.ok(notebook.cells.filter(c => c.cell_type === 'code').every(c => c.execution_count === null && c.outputs.length === 0));
 });
 
 test('shared Dashivo design files remain byte-identical to the original reference', async () => {

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "sync:materials": "node scripts/sync-materials.mjs",
+    "test:examples": "python3 scripts/validate_examples.py",
     "test": "node --test tests/content.test.mjs",
     "test:e2e": "playwright test",
     "serve": "python3 -m http.server 4173 --bind 127.0.0.1"
