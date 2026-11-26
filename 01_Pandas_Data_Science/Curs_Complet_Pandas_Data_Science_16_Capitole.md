@@ -81,14 +81,11 @@ df.head(6)
 
 ### De la modul la obiect
 
-Ai deja tabelul comun `df`: 60 de loturi și 12 coloane. Problema este să afli ce poți cere acestui obiect și cum formulezi cererea. `import pandas as pd` încarcă pachetul și leagă numele scurt `pd` de modul; nu construiește un tabel. Modulul expune clase și funcții. `pd.DataFrame` este clasa, iar `pd.DataFrame(date)` apelează constructorul pentru a crea o instanță. `df` este numele unei asemenea instanțe, nu numele clasei.
-
-O funcție precum `pd.read_csv(...)` primește date și produce un obiect. O metodă precum `df.head(...)` este legată de obiectul pe care lucrează: știe deja ce tabel să examineze. Punctul accesează un membru; parantezele rotunde îl apelează dacă este apelabil. Un atribut precum `df.shape` oferă direct informație: tuplul `(60, 12)`. Nu îi adaugi `()`.
+Importul `pandas` leagă numele `pd` de modul, care oferă clase și funcții; nu creează un tabel. `pd.DataFrame` este o clasă, iar apelul ei construiește un obiect precum `df`; funcțiile primesc date, iar metodele lucrează asupra obiectului asociat. Punctul accesează membri, iar parantezele apelează funcții sau metode; atribute precum `df.shape` oferă valoarea direct.
 
 ### Citește și verifică mecanismul
 
-În blocul următor, `type` arată categoria fiecărei valori. `isinstance` verifică apartenența la o clasă, iar `callable` verifică posibilitatea unui apel. `head(2)` păstrează coloanele și indexul primelor două rânduri: rezultatul are forma `(2, 12)`, fără să reducă tabelul original.
-
+Tipul unui obiect arată ce fel de valoare ai, iar `isinstance` verifică dacă aparține unei clase. O metodă este apelabilă, în timp ce un atribut precum forma tabelului este deja o valoare. Aceste verificări te ajută să înțelegi expresiile înainte să le folosești.
 ```python
 print("pd:", type(pd))
 print("pd.DataFrame:", type(pd.DataFrame))
@@ -105,9 +102,7 @@ print(df.head(2))
 
 ### Accesori și selecție
 
-Parantezele pătrate selectează, nu execută o metodă. `df.loc[...]` este un accesor pentru selecție după etichete, iar `df.iloc[...]` după poziții. Pentru o coloană text, `.str` expune operații pe șiruri; pentru una temporală, `.dt` expune componente de calendar. Accesorul nu este el însuși rezultatul final: continui cu selecția, o metodă ori un atribut potrivit.
-
-Greșeala frecventă este `df.shape()`: încerci să apelezi un tuplu. Invers, `df.head` doar obține metoda; nu o execută. `dir(df)` enumeră membri, iar `help(df.head)` explică utilizarea fără să cheme metoda asupra datelor.
+Accesorii precum `.loc`, `.iloc`, `.str` și `.dt` oferă operații potrivite pentru etichete, poziții, text sau date calendaristice. Parantezele pătrate selectează valori, iar accesarea unui membru nu îl execută automat: metoda trebuie apelată, pe când atributul precum `df.shape` este deja o valoare. Distincția previne apelarea unor valori sau presupunerea că simpla referire la metodă a efectuat-o.
 
 ### Exercițiu — Recunoașterea elementelor
 
@@ -159,14 +154,11 @@ Series
 
 ### Valori plus etichete
 
-Problema practică nu este doar să aduni numere, ci să aduni observațiile care se referă la același lucru. Un `Series` are o singură axă: valori însoțite de index. Un `DataFrame` are două axe, indexul rândurilor și etichetele coloanelor; fiecare coloană are propriul dtype. Tabelul comun are forma `(60, 12)` și `size` egal cu 720 de celule, inclusiv cele lipsă.
-
-Indexul inițial este un `RangeIndex` cu etichete de la 0 la 59. Acestea coincid acum cu pozițiile, dar nu reprezintă automat identitatea lotului. `lot` este încă o coloană. Un `Index` poate avea duplicate; unicitatea este o condiție pe care o verifici, nu o promisiune implicită.
+Un `Series` asociază valori cu un index, iar un `DataFrame` organizează datele pe axa rândurilor și axa coloanelor. Etichetele indexului identifică rândurile pentru aliniere și selecție, dar nu sunt automat poziții sau cheia de business. Un index poate avea duplicate, deci verifică unicitatea dacă operația depinde de ea.
 
 ### Ce axă reduci?
 
-La o sumă, `axis=0` consumă direcția rândurilor și lasă câte un rezultat pentru fiecare coloană. `axis=1` consumă direcția coloanelor și lasă câte un rezultat pentru fiecare rând. Selectăm explicit două coloane numerice: suma lor pe rând este o demonstrație de mecanism, nu un indicator industrial nou.
-
+O agregare reduce o axă și păstrează cealaltă. `axis=0` calculează pe rânduri și lasă un rezultat per coloană, iar `axis=1` calculează pe coloane și lasă un rezultat per rând. Alege axa în funcție de unitatea pentru care vrei răspunsul.
 ```python
 s = df["produse"]
 print("Series.ndim:", s.ndim, "DataFrame.ndim:", df.ndim)
@@ -183,6 +175,7 @@ Prima sumă este un `Series` cu două etichete, `produse` și `defecte`. A doua 
 
 ### Alinierea precede aritmetica
 
+Pandas potrivește valorile din `Series` după etichetele indexului înainte de a face aritmetică. Astfel, ordinea fizică diferită nu schimbă asocierea, dar etichetele lipsă pot produce rezultate lipsă. Conversia la NumPy renunță explicit la această potrivire și folosește pozițiile.
 ```python
 a = pd.Series([10, 20], index=["A", "B"])
 b = pd.Series([100, 200], index=["B", "A"])
@@ -249,14 +242,11 @@ Rezultat exact:
 
 ### Fișierul nu este schema
 
-CSV conține text separat în câmpuri. Cititorul trebuie să identifice delimitatorul, zecimalele, tipurile și marcajele de lipsă. Dacă citești `0012` ca număr, pierzi zerourile unui cod; un identificator numeric în aparență nu este neapărat o cantitate. `dtype={"cod": "string"}` păstrează identitatea.
-
-Excel adaugă foi și formatare; alegerea foii contează. Parquet este binar, orientat pe coloane și păstrează mai bine schema, cu compresie utilă în analiză. Necesită un motor precum `pyarrow`, iar Excel necesită un motor potrivit, precum `openpyxl`. În exemple folosim CSV în memorie, fără rețea și fără aceste motoare suplimentare.
+Un fișier descrie valori, dar nu garantează schema semantică pe care o dorește analiza. La import, stabilește delimitarea, tipurile și regulile pentru lipsuri; de exemplu, citește identificatorii precum `0012` ca text ca să nu pierzi zerourile. Formatele și foile diferite cer opțiuni și motoare de citire potrivite.
 
 ### Separă deciziile de parsare
 
-`sep=";"` delimitează câmpurile, iar `decimal=","` interpretează prețurile; sunt două reguli diferite. `parse_dates` cere conversie temporală când formatul este clar. `keep_default_na=False` păstrează atât textul `NA`, cât și câmpul gol ca șiruri, nu ca lipsuri. Folosește opțiunea numai dacă aceasta este semnificația dorită.
-
+Parsarea separă decizii distincte precum delimitatorul, separatorul zecimal, tipurile și regulile pentru valori lipsă. O opțiune pentru una dintre acestea nu stabilește automat celelalte. Definește-le după formatul real al fișierului și verifică tipurile obținute.
 ```python
 csv_demo = """cod;pret;data;status
 0012;10,50;2026-11-01;OK
@@ -278,6 +268,7 @@ Rezultatul are trei rânduri, patru coloane și un index nou de la 0 la 2. Codul
 
 ### Erori vizibile și pierderi silențioase
 
+Conversiile tolerante pot transforma intrări invalide în valori lipsă, păstrând rândurile dar pierzând valoarea originală în rezultatul convertit. Acest lucru face erorile numărabile, nu le repară. Verifică forma, tipurile și regulile domeniului, deoarece unele importuri greșite nu produc excepții.
 ```python
 # Un exemplu de import protejat împotriva valorilor incorecte.
 input_demo = pd.read_csv(io.StringIO("valoare\n12\nnecunoscut\n18"))
@@ -343,14 +334,11 @@ Rezultat exact:
 
 ### Audit înainte de concluzii
 
-Problema explorării este să descoperi datele lipsă, tipurile nepotrivite și distribuțiile surprinzătoare înainte să calculezi indicatori. `head(n)` și `tail(n)` arată exemple, nu validează întregul tabel. `shape` oferă numărul rândurilor și coloanelor; `size` numără toate celulele, inclusiv lipsurile. `empty` indică o axă de lungime zero, nu un tabel plin cu valori lipsă.
-
-`info()` afișează dtypes și numărul valorilor prezente; întoarce `None`, deci nu este un tabel de salvat pentru analiză. `dtypes` este un `Series` indexat prin numele coloanelor. Tipurile determină operațiile posibile: textul `"10"` nu devine cantitate doar fiindcă arată ca un număr.
+Explorarea caută lipsuri, tipuri nepotrivite și distribuții neobișnuite înainte de calcularea indicatorilor. `head` și `tail` oferă exemple, în timp ce `shape`, `size`, `info()` și `dtypes` descriu structura și tipurile întregului tabel. Aceste verificări nu curăță datele, dar arată ce trebuie investigat înainte de interpretare.
 
 ### Formă, tipuri și distribuții
 
-Tipurile uzuale includ `int64`, `float64`, `bool`, `string`/`str`, `category`, `datetime64` și `timedelta64`. `Int64`, cu majusculă, permite întregi și valori lipsă. `object` poate ascunde date Python mixte, iar reprezentarea textelor diferă între Pandas 2.x și 3.x. `select_dtypes(include="number")` selectează după dtype, nu după sensul economic.
-
+Tipul unei coloane determină ce operații sunt potrivite și cum sunt reprezentate valorile lipsă. Un text care arată ca un număr nu este încă o cantitate, iar tipurile `object` pot ascunde valori amestecate. Selectarea după dtype este utilă, dar nu înlocuiește verificarea sensului coloanei.
 ```python
 print("Shape:", df.shape)
 print("Dtypes:")
@@ -368,6 +356,7 @@ print("Coloane numerice:", df.select_dtypes(include="number").columns.tolist())
 
 ### Numitorul statisticii contează
 
+Statisticile folosesc de regulă numai valorile prezente, deci numărul lor poate diferi de numărul rândurilor. Media este sensibilă la valori extreme, iar mediana descrie centrul după ordonare. Înțelege numitorul și lipsurile înainte să interpretezi rezultatul; înlocuirea lor cu zero schimbă distribuția.
 ```python
 teste = pd.Series(["10", "12", None, "invalid"])
 numeric = pd.to_numeric(teste, errors="coerce").astype("Int64")
@@ -430,8 +419,7 @@ Rezultat exact:
 
 ### Regula absolută
 
-Gândește selecția ca două coordonate: înainte de virgulă alegi rânduri, după virgulă coloane. `:` înseamnă toate elementele acelei axe.
-
+Selecția stabilește separat rândurile și coloanele și poate întoarce un `Series`, un `DataFrame` sau un scalar. `.loc` interpretează etichete, în timp ce `.iloc` interpretează poziții; de aceea limitele slice-urilor nu sunt identice. Alege metoda în funcție de ce identifică rândul, apoi verifică forma rezultatului.
 - `.loc` caută **etichete**. Pentru un index ordonat cu limite existente, intervalul include ambele capete: `0:2` selectează etichetele 0, 1, 2.
 - `.iloc` caută **poziții**, numărate de la zero. Slice-ul `0:3` exclude poziția 3, exact ca într-o listă Python.
 - `.at` și `.iat` citesc o celulă prin etichete, respectiv poziții; cu etichete unice obții un scalar.
@@ -462,7 +450,7 @@ print(cu_lot.iloc[[0, 2], [1, 4]])
 
 ### Greșeli frecvente
 
-Numărul 2 din `.loc[2]` este o etichetă, nu promisiunea „al treilea rând”. `.iloc[2]` alege al treilea rând; `.iloc[:, 2]`, a treia coloană. Cu etichete duplicate, selecția poate întoarce mai multe valori; validează unicitatea când ai nevoie de o celulă precisă.
+`.loc` interpretează numerele ca etichete, iar `.iloc` le interpretează ca poziții, astfel `.loc[2]` nu înseamnă neapărat al treilea rând. Coloanele poziționale se numără separat de rânduri, iar etichetele duplicate pot face o selecție să întoarcă mai multe rezultate. Verifică indexul și unicitatea când ai nevoie de o singură celulă.
 
 ### Exercițiu — Selecție precisă
 
@@ -509,14 +497,7 @@ Eticheta 20 este inclusă, poziția 1 este exclusă din slice. Listele păstreaz
 
 ### Principiul de funcționare
 
-O comparație precum `df["defecte"] >= 8` păstrează indexul coloanei. `df.loc[masca, coloane]` reține rândurile marcate `True` și coloanele cerute; numărul de coloane nu depinde de numărul condițiilor.
-
-Combină condițiile element cu element: `&` înseamnă ȘI, `|` SAU, `~` negare. Pune **fiecare comparație în paranteze**: precedența operatorilor poate schimba interpretarea expresiei. `and` și `or` din Python cer adevărul unui obiect întreg și nu combină două `Series`.
-
-`isin` verifică apartenența; `between(5, 9)` include implicit limitele; `isna` detectează lipsurile. Pentru text, `str.contains(..., na=False)` stabilește explicit excluderea textelor lipsă.
-
-Primul filtru cere simultan L1/L2 și 5–9 defecte. Rezultatul are 20 de rânduri și trei coloane, dar `head(10)` afișează numai zece. Suma măștii numără valorile adevărate. Tabelul observațiilor lipsă începe cu LOT001, LOT012, LOT023, LOT034 și LOT045.
-
+O mască booleană conține o decizie pentru fiecare etichetă de rând și permite selectarea rândurilor adevărate. Condițiile se combină element cu element cu `&`, `|` și `~`, folosind paranteze în jurul fiecărei comparații. Acest mecanism exprimă reguli verificabile la nivelul fiecărui rând.
 ```python
 masca = (df["linie"].isin(["L1", "L2"])) & (df["defecte"].between(5, 9))
 rezultat = df.loc[masca, ["lot", "linie", "defecte"]]
@@ -537,7 +518,7 @@ print(df.query('linie == "L1" and defecte >= 8')[["lot", "defecte"]].head())
 
 ### Capcană avansată: valorile lipsă în măști
 
-O mască `Series` se aliniază după **etichetele indexului**, nu după ordinea aparentă a valorilor. O mască fără etichetele necesare poate produce eroare; nu reutiliza orbește masca altui tabel. Comparațiile pe tipuri nullable pot da `pd.NA`; la selecție, această valoare nu păstrează rândul. Excluderea nu dovedește că regula era falsă: necunoscutul trebuie uneori raportat separat.
+O mască `Series` se aliniază după etichetele indexului, deci trebuie să corespundă tabelului filtrat; altfel poate apărea o eroare sau o selecție greșită. Comparațiile pe tipuri nullable pot produce `pd.NA`, iar selecția nu păstrează rândurile cu decizie necunoscută. Raportează aceste cazuri separat când necunoscutul nu trebuie confundat cu fals.
 
 ### Exercițiu — Control calitate
 
@@ -592,8 +573,7 @@ Inversarea măștii nu schimbă asocierea etichetelor. `fillna(False)` exclude e
 
 ### Mentalitatea Pandas
 
-Începe cu formula pe coloane întregi: scăderea a două `Series` produce un `Series` aliniat după index. Asta numim aici vectorizare. Este de obicei mai clară și mai rapidă decât prelucrarea fiecărui rând în Python, dar performanța reală se măsoară.
-
+Calculele pe coloane întregi aplică aceeași operație tuturor valorilor și păstrează alinierea indexului. Ele sunt de regulă mai simple și mai eficiente decât buclele Python pentru aritmetică obișnuită. Alege `map`, `apply` ori `assign` numai când operația și rezultatul cer acel comportament.
 - `map(dicționar)` traduce fiecare valoare; o cheie absentă produce o valoare lipsă. În schimb, `replace` păstrează de regulă valorile care nu sunt în dicționar.
 - `Series.apply(funcție)` apelează funcția pentru fiecare element în utilizarea de aici. `DataFrame.apply` lucrează implicit pe coloane; `axis=1` schimbă unitatea în rânduri.
 - `assign` întoarce un tabel nou. Funcțiile `lambda t: ...` primesc tabelul în curs de construire; coloanele declarate ulterior pot folosi coloane create anterior.
@@ -635,7 +615,7 @@ print(np.select(
 
 ### Trei confuzii frecvente
 
-Transmite funcția prin nume, `apply(categorie_defecte)`, nu rezultatul unui apel fără argument. Atribuirea `df["x"] = ...` modifică `df`; `assign` returnează alt obiect. O categorie necunoscută după `map` cere verificare, nu completare automată cu o categorie validă.
+`apply` primește funcția care trebuie executată, iar `assign` întoarce un tabel nou în timp ce atribuirea directă modifică obiectul țintă. `map` poate produce lipsă pentru chei necunoscute, ceea ce trebuie verificat în loc să fie convertit automat într-o categorie validă. Alege mecanismul după efectul dorit asupra datelor și rezultatului.
 
 ### Exercițiu — Indicator nou
 
@@ -691,14 +671,7 @@ demo07()
 
 ### Tipuri și întrebări
 
-`np.nan`, `pd.NA` și `NaT` reprezintă lipsuri în contexte diferite: numeric, tipuri nullable, respectiv date calendaristice. Detectează-le cu `isna()`/`notna()`, nu prin egalitate. Un șir gol nu este automat o valoare lipsă.
-
-`dropna(subset=...)` elimină rânduri pe baza coloanelor indicate; `fillna` completează valori numai cu o justificare. Conversiile `to_numeric` și `to_datetime` cu `errors="coerce"` transformă intrările neconvertibile în lipsuri: numără și inspectează aceste cazuri, nu le ascunde.
-
-Duplicatele se definesc prin cheia de business. `duplicated` identifică repetări; `drop_duplicates(subset="lot", keep="first")` păstrează prima apariție, dar nu dovedește că ea este corectă. Pentru înregistrări contradictorii, carantina tuturor aparițiilor poate fi mai sigură.
-
-Primul bloc construiește `brut` separat de `df`, introduce erori și normalizează linia prin eliminarea spațiilor și transformare în majuscule. Afișează forma `(61, 12)`, un duplicat suplimentar, o cantitate lipsă și o valoare imposibilă.
-
+Lipsa poate fi reprezentată diferit în funcție de tip, iar verificarea corectă se face cu `isna` și `notna`. Conversiile care transformă intrări invalide în lipsuri trebuie urmate de numărarea și inspectarea lor. Duplicatele se definesc prin cheia de business, nu doar prin asemănarea vizuală a rândurilor.
 ```python
 brut = pd.concat([df, df.iloc[[0]]], ignore_index=True)  # duplicatează LOT001
 brut.loc[1, "linie"] = " l2 "                     # etichetă inconsistentă
@@ -734,7 +707,7 @@ print("Opriri cu valoare lipsă — nu presupunem automat 0:", valide["oprire_mi
 
 ### Când este corect `fillna(0)`?
 
-Doar când zero este un fapt sau o convenție documentată. „Senzorul nu a transmis” nu înseamnă „nu a existat oprire”; înlocuirea ar falsifica indicatorii. Preferă atribuiri explicite pe obiecte separate, nu modificări în lanț ori `inplace=True` folosit automat.
+Înlocuiește o lipsă cu zero numai dacă zero este valoarea reală sau o convenție documentată. Absența unei citiri nu dovedește absența evenimentului, iar imputarea nejustificată poate schimba indicatorii. Păstrează separat valorile necunoscute până când regula de completare este clară.
 
 ### Exercițiu — Carantină pentru date invalide
 
@@ -789,12 +762,7 @@ Aici politica conservatoare izolează ambele apariții A, nu alege arbitrar una.
 
 ### Înțelege tipul rezultatului
 
-`groupby` construiește grupuri, dar nu calculează încă raportul. În primul exemplu, cheia este perechea linie–schimb: cele 60 de loturi devin șase rânduri. `as_index=False` păstrează cheile drept coloane; implicit, cheile devin index, eventual MultiIndex. Sortarea după FPY schimbă ordinea rândurilor, nu valorile sau etichetele lor; `sort_index()` ar ordona etichetele.
-
-În agregarea numită, `produse_total=("produse", "sum")` înseamnă: citește coloana `produse`, însumează în fiecare grup, numește rezultatul `produse_total`. `size` numără loturi chiar dacă unele câmpuri lipsesc; `count` numără numai valorile prezente din coloana selectată. Media opririlor ignoră lipsurile, deci nu le tratează ca opriri zero.
-
-FPY presupune aici că `defecte` numără unități defecte. Raportul corect este unu minus suma defectelor împărțită la suma producției; verifică un numitor pozitiv. Media simplă a FPY-urilor dă aceeași greutate unui lot mic și unuia mare.
-
+`groupby` formează grupuri, iar agregarea reduce fiecare grup la statistici, schimbând nivelul de detaliu al tabelului. `size` numără rândurile, în timp ce `count` numără valorile prezente dintr-o coloană. Alege agregarea după întrebarea de business și calculează ratele din totaluri când volumele diferă.
 ```python
 g = df.groupby(["linie", "schimb"], as_index=False).agg(
     loturi=("lot", "size"),
@@ -822,8 +790,7 @@ print(df.groupby("linie").filter(lambda x: x["defecte"].sum() >= 120)["linie"].u
 
 ### Cum se traduce `.agg()`?
 
-`agg` reduce fiecare grup la statistici; lista `["mean", "min", "max", "std"]` produce câte o coloană pentru fiecare statistică. Pentru chei lipsă, `groupby` exclude implicit grupul respectiv; folosește `dropna=False` dacă vrei să-l auditezi. Alege explicit coloanele numerice, nu agrega accidental identificatori.
-
+`agg` aplică una sau mai multe funcții fiecărui grup și întoarce rezultatele rezumate. Mai multe funcții produc mai multe statistici, iar grupurile cu chei lipsă sunt excluse implicit. Selectează coloanele relevante și decide explicit dacă trebuie păstrate cheile lipsă.
 **Exemplu independent — forma și ponderarea:**
 
 ```python
@@ -877,12 +844,7 @@ print(rep.sort_values("FPY"))
 
 ### Cele trei operații
 
-`merge` caută perechi de rânduri cu chei egale. `join` este convenabil pentru asocieri prin index; implicit unește după index, deci nu este o alipire pozițională. `concat(axis=0)` stivuiește rânduri și aliniază coloanele după nume; `axis=1` aliniază rândurile după index. Niciuna dintre aceste alipiri nu caută automat cheia de business.
-
-Un `left merge` păstrează loturile fără corespondent și pune valori lipsă în atributele noi. `inner` le elimină, `right` păstrează dreapta, iar `outer` păstrează ambele părți. În exemplu, nomenclatorul are o singură intrare per linie: mai multe loturi pot primi aceeași zonă, fără multiplicare.
-
-`validate="many_to_one"` verifică unicitatea cheii din dreapta și oprește execuția dacă aceasta este încălcată. Nu garantează însă că toate cheile din stânga au corespondent; pentru asta inspectăm `_merge`. Cheile nule se pot potrivi între ele în Pandas, spre deosebire de JOIN-ul SQL obișnuit. Respinge sau separă lipsurile înainte de asociere dacă nu reprezintă o categorie legitimă.
-
+`merge` potrivește rânduri după chei, `join` lucrează convenabil cu indexul, iar `concat` lipește tabele pe o axă. Niciuna nu garantează singură că rezultatul păstrează cardinalitatea dorită. Declară cardinalitatea așteptată și verifică potrivirile, rândurile și totalurile.
 ```python
 linii = pd.DataFrame({
     "linie": ["L1", "L2", "L3"],
@@ -964,12 +926,7 @@ print(r[["lot", "produs", "valoare_buna_eur"]].head())
 
 ### Cele două forme de date
 
-În forma long, categoria schimbului este o valoare într-o coloană; în forma wide, schimburile A și B devin coloane distincte. Forma wide facilitează comparația vizuală, iar long permite filtrarea și gruparea după aceleași nume de variabile, fără coloane noi pentru fiecare categorie.
-
-`pivot(index=..., columns=..., values=...)` cere o singură valoare pentru fiecare pereche rând–coloană. Nu alege automat prima valoare și nu însumează duplicatele: ridică o eroare. Loturile comune repetă perechea linie–schimb în zile diferite, deci avem nevoie de agregare.
-
-`pivot_table` rezolvă această multiplicitate prin `aggfunc`. Aici `sum` produce totalul defectelor pe linie și schimb; implicit ar fi media, un indicator diferit. `fill_value=0` completează celulele lipsă ale rezultatului, dar interpretarea drept zero este corectă numai dacă absența înseamnă lipsă de activitate, nu măsurătoare necunoscută.
-
+Forma long păstrează categoria ca valoare într-o coloană, iar forma wide o distribuie în coloane separate. `pivot` cere o singură valoare pentru fiecare pereche de chei; `pivot_table` agregă când există repetări. Restructurarea prin agregare pierde detaliile individuale, chiar dacă totalurile pot rămâne egale.
 ```python
 matrice = df.pivot_table(
     index="linie", columns="schimb", values="defecte",
@@ -1055,10 +1012,7 @@ print(raport_wide)
 
 ### Fundamente
 
-`pd.to_datetime` transformă textul în valori temporale; pentru un format cunoscut, specifică `format`. Implicit, textul invalid produce eroare. `errors="coerce"` îl transformă în `NaT`, care trebuie numărat și investigat, nu ascuns prin eliminare automată. Accesorul `.dt` extrage componente dintr-o coloană temporală; pentru operații pe intervale folosim de regulă un `DatetimeIndex` sortat.
-
-Primul exemplu agregă loturile la nivel de zi înainte de calculul FPY. `rolling(3)` ia ultimele trei rânduri, inclusiv pe cel curent. `min_periods=1` permite medii parțiale la început; nu înseamnă că există deja trei zile de istoric. `shift(1)` aduce valoarea rândului anterior, iar `diff()` o scade din valoarea curentă. Prima comparație nu are predecesor și rămâne lipsă.
-
+Datele calendaristice trebuie convertite în tip temporal înainte de extragerea componentelor sau calculul pe intervale. Ferestrele `rolling(n)` numără observații, iar ferestrele definite prin durată folosesc timpul și cer un index temporal potrivit. Sortează datele și tratează explicit conversiile nereușite.
 ```python
 timp = df.copy()
 timp["zi_saptamana"] = timp["data"].dt.dayofweek
@@ -1117,7 +1071,7 @@ La 4 ianuarie, prima valoare este prea veche pentru fereastra de două zile, dar
 
 ### Important pentru Machine Learning
 
-Fereastra include prezentul: dacă ținta nu este cunoscută încă, folosește de regulă `shift(1).rolling(...)` și separare cronologică train/test, altfel introduci informație din viitor.
+O fereastră mobilă include implicit observația curentă, deci poate folosi informație care nu era disponibilă la momentul predicției. Pentru o țintă viitoare, deplasează mai întâi seria, de regulă cu `shift(1)`, și separă train/test cronologic. Astfel reduci riscul ca datele viitoare să ajungă în features.
 
 ### Exercițiu — Trend pe 5 observații
 
@@ -1142,10 +1096,7 @@ print(z.head(7))
 
 ### Normalizarea păstrează rândurile, nu completează lipsurile
 
-Codurile „hud-a” și „ HUD-A ” trebuie comparate după aceeași regulă. Conversia la `string` păstrează lipsa ca `pd.NA`, nu ca textul „None”. Accesorul `.str` aplică operația fiecărei valori: `strip` elimină doar spațiile marginale, apoi `upper` schimbă literele. Rezultatul rămâne o Series cu același index, deci atribuirea se aliniază rândurilor inițiale. Lipsa rămâne necunoscută; nu devine un cod valid.
-
-`contains(..., regex=False)` caută literal, iar `na=False` decide explicit că mesajul absent nu este alarmă. Fără această decizie, masca poate conține valori lipsă. `startswith` verifică prefixe; `extract` folosește grupuri regex. Cu `expand=False` și un singur grup obținem o Series; un cod fără potrivire primește lipsă, nu eroare.
-
+Normalizarea textului aplică aceeași regulă fiecărei valori și păstrează indexul rândurilor. Conversia tipului și curățarea spațiilor nu transformă o valoare lipsă într-un cod valid. Pentru căutări textuale, stabilește separat cum sunt tratate mesajele absente.
 ```python
 text_df = pd.DataFrame({"cod": [" hud-a ", "HUD-B", None, "hud-c"],
                         "mesaj": ["Alarma senzor", "Normal", None, "Alarma motor"]})
@@ -1159,12 +1110,7 @@ print(text_df["cod_standard"].astype("category").dtype)
 
 ### Categorii, limite și etichete ierarhice
 
-`category` stochează coduri și un dicționar de valori distincte. Ajută când aceleași etichete se repetă mult, nu garantează economie pentru patru valori aproape distincte. Afișarea dtype-ului nu măsoară memoria și nici nu validează nomenclatorul; verifică separat valorile permise.
-
-`cut` folosește praguri stabilite de tine; implicit intervalele sunt deschise la stânga și închise la dreapta. Aici 0.02 este „bun”, iar 0.04 este „mediu”; valorile în afara limitelor devin lipsă. `qcut` alege praguri din cuantile, deci aceleași valori pot primi clase diferite pe alt eșantion. `explode` transformă listele în rânduri, repetând celelalte câmpuri: schimbă granularitatea.
-
-`set_index` mută `linie` și `schimb` din coloane în două niveluri ale indexului. Perechea nu este unică: selecția L1/A întoarce mai multe loturi, iar `head` afișează doar primele cinci. Sortarea facilitează selecțiile ierarhice; `reset_index` readuce nivelurile în coloane.
-
+Categoriile pot eficientiza coloanele cu valori repetate, dar nu garantează economie pentru valori aproape unice. `cut` aplică praguri fixe, iar `qcut` stabilește praguri din distribuția eșantionului; ambele pot lăsa valori neclasificate. `MultiIndex` organizează mai multe niveluri de etichete, fără să garanteze unicitatea combinațiilor.
 ```python
 categ = df.copy()
 categ["rata_defecte"] = categ["defecte"] / categ["produse"]
@@ -1225,12 +1171,7 @@ Lipsa este înlocuită numai pentru afișare; pragul 4 rămâne în clasa inferi
 
 ### Aceeași regulă, alt cost de execuție
 
-Scăderea a două coloane operează pe tablouri întregi și păstrează indexul. `apply(axis=1)` construiește o vedere logică de rând și apelează funcția Python pentru fiecare lot. Pentru aritmetică simplă, apelurile repetate costă inutil; vectorizarea exprimă direct calculul. `apply` rămâne util când regula chiar nu are o operație Pandas potrivită, nu ca alegere automată. Pentru rezumate pe grupuri preferă `groupby().agg()`.
-
-Cronometrăm separat cele două calcule și verificăm întâi echivalența cu `allclose`. Ambele rezultate sunt Series cu 100.000 de valori FPY; timpul afișat depinde de calculator, versiune și încărcare. O singură măsurare nu este un benchmark concludent: repetă pe date reprezentative, folosind `perf_counter` sau `%timeit` în notebook.
-
-`memory_usage(deep=True)` estimează inclusiv conținutul valorilor text, iar suma include indexul. Coloana `linie` are doar două etichete repetate: `category` poate economisi mult. Dacă aproape fiecare text este unic, dicționarul poate costa mai mult decât economisește. Nu micșora dtype-urile numerice fără verificarea intervalelor și preciziei.
-
+Vectorizarea exprimă aritmetica pe coloane, în timp ce `apply(axis=1)` apelează cod Python pentru fiecare rând. Pentru calcule simple, forma vectorizată este de obicei mai directă și mai rapidă. Măsurarea pe date reprezentative este necesară înainte de concluzii despre performanță.
 ```python
 from time import perf_counter
 n = 100_000
@@ -1255,10 +1196,7 @@ print("După category (bytes):", opt.memory_usage(deep=True).sum())
 
 ### Actualizarea sigură identifică obiectul destinație
 
-În Pandas 3.x, Copy-on-Write permite partajarea temporară a memoriei între obiecte, dar o modificare a obiectului derivat nu actualizează părintele. În Pandas 2.2 comportamentul depinde de activarea opțiunii. Nu te baza pe atribuirea în lanț `df["defecte"][masca] = 0`: selectează destinația într-un singur apel `.loc[masca, "defecte"] = 0`.
-
-Exemplul lucrează pe `sigur`, o copie explicită. Masca are indexul acestuia; în datele comune nu există defecte negative, deci numărul modificărilor este zero. `inplace=True` nu garantează lipsa copiilor sau viteză superioară.
-
+Copy-on-Write înseamnă că modificarea unui obiect derivat nu trebuie presupusă ca modificare a sursei. Selectează explicit obiectul și celulele țintă într-o singură atribuire `.loc`. Lucrul pe o copie clarifică dacă modificarea trebuie să afecteze sau nu tabelul inițial.
 ```python
 sigur = df.copy()
 masca_negative = sigur["defecte"].lt(0)
@@ -1269,7 +1207,7 @@ print("df original nu a fost modificat:", (df["defecte"] >= 0).all())
 
 ### Reducerea volumului înainte de optimizarea calculelor
 
-La import, `usecols` și `dtype` evită date inutile. Parquet și `chunksize` pot ajuta, dar agregarea pe bucăți cere combinarea corectă a rezultatelor. Pentru volume peste RAM evaluează un motor adecvat sarcinii. Bucle `iterrows`, `concat` repetat, conversia tuturor coloanelor la text și `fillna(0)` generalizat sunt semnale de revizuire; vechiul `DataFrame.append` nici nu mai există în Pandas modern.
+Redu datele încă de la import cu `usecols` și `dtype`, ca să nu încarci coloane sau tipuri inutile. Fișierele Parquet și citirea pe bucăți pot ajuta la volume mari, dar rezultatele bucăților trebuie combinate corect; dacă datele depășesc memoria, alege un motor potrivit sarcinii. Revizuiește buclele pe rânduri, concatenările repetate și conversiile sau completările generale, deoarece pot consuma resurse ori schimba sensul datelor.
 
 ### Exercițiu — Optimizează o regulă
 
@@ -1319,18 +1257,11 @@ Corecția demonstrativă afectează numai copia; în producție, o valoare impos
 
 ### Momentul predicției stabilește coloanele permise
 
-Vrem să anticipăm, înaintea lotului, dacă numărul unităților defecte va fi cel puțin șapte. `y` conține această etichetă, calculată retrospectiv pentru învățare. `X` trebuie să conțină numai informații disponibile efectiv la predicție: linia, schimbul și produsul planificate, plus ziua săptămânii. Disponibilitatea unei coloane în fișier nu dovedește disponibilitatea ei la momentul deciziei.
-
-`defecte`, rata defectelor și FPY descriu rezultatul viitor; introducerea lor în X ar produce **target leakage**, adică răspunsul ascuns printre intrări. Cantitatea real produsă nu este nici ea cunoscută înaintea lotului. Cantitatea planificată ar fi o variabilă diferită, permisă doar dacă este înregistrată înaintea predicției.
+Pentru a anticipa un rezultat, `y` ține eticheta țintă, iar `X` trebuie să conțină doar informații disponibile în momentul predicției. Coloanele care descriu rezultatul ulterior, precum defectele sau FPY, provoacă *target leakage* dacă intră în features. O coloană existentă în fișier nu este automat disponibilă la decizie; verifică momentul înregistrării și folosește doar valori planificate atunci când chiar erau cunoscute.
 
 ### Separarea precedă învățarea transformărilor
 
-Masca temporală pune datele anterioare lui 8 noiembrie în train și restul în test. Rezultă 42 de rânduri pentru învățare și 18 pentru evaluare, fiecare cu patru coloane explicative. Aceeași mască selectează y, păstrând corespondența loturilor. Împărțirea pe zile evită amestecarea loturilor aceleiași zile între trecut și viitor.
-
-`ColumnTransformer` tratează separat coloanele categorice și numerice. `OneHotEncoder` creează indicatori pentru categoriile învățate; `handle_unknown="ignore"` acceptă o etichetă nouă la test, fără a o transforma într-o categorie învățată. `SimpleImputer` învață mediana doar din train, chiar dacă aici ziua săptămânii nu are lipsuri. Codificarea poate mări numărul coloanelor, nu numărul rândurilor.
-
-`Pipeline.fit` învață preprocesarea și modelul exclusiv din train. La `predict`, aceleași transformări deja învățate se aplică testului. Calcularea medianei, scalării sau categoriilor pe toate datele înainte de split ar fi **preprocessing leakage**.
-
+Separă datele de antrenare și testare înainte să înveți mediane, categorii sau alte transformări. Pipeline-ul potrivește preprocesarea numai pe train și aplică aceleași reguli testului. Astfel, testul rămâne o evaluare independentă, nu o sursă indirectă de informație.
 ```python
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
@@ -1365,7 +1296,7 @@ print("Matrice confuzie:\n", confusion_matrix(y_test, pred))
 
 ### Citește erorile, nu doar scorul
 
-Accuracy măsoară proporția predicțiilor corecte; F1 combină precision și recall pentru clasa pozitivă. Matricea are clase reale pe rânduri și prezise pe coloane. Compară scorurile cu rata de bază, examinează dezechilibrul claselor și costul alarmelor ratate. Setul sintetic mic explică mecanismul, nu demonstrează utilitate industrială. Mai multe ferestre temporale oferă o verificare mai realistă; păstrează testul final în afara alegerilor de model.
+Accuracy măsoară proporția predicțiilor corecte, iar F1 rezumă precision și recall pentru clasa pozitivă; matricea de confuzie arată tipurile de erori. Interpretează scorurile în raport cu rata de bază, dezechilibrul claselor și costul alarmelor ratate. Un set mic sintetic ilustrează metoda, nu dovedește utilitate operațională, iar testul final trebuie să rămână în afara alegerii modelului.
 
 ### Exercițiu — Detectează data leakage
 
@@ -1420,12 +1351,7 @@ Valoarea viitoare 100 nu participă la mediana de antrenare; exemplul ilustreaz�
 
 ### De la loturi brute la raport verificabil
 
-Raportul trebuie să numere loturile valide, unitățile produse și defecte, să compare linie/schimb, să urmărească trendul și să exporte inclusiv carantina. Un rând reprezintă un lot, identificat prin `lot`; `defecte` numără unități defecte, nu defecte multiple pe piesă. Dependențele sunt `brut` din capitolul 8 și nomenclatorul `linii` din capitolul 10, plus importurile inițiale.
-
-Funcția verifică schema înainte de calcule și lucrează pe copie. Conversiile cu `errors="coerce"` transformă intrările neinterpretabile în lipsuri, apoi masca cere dată validă, linie/schimb admise și `0 <= defecte <= produse`, cu producție pozitivă. `fillna(False)` respinge verdictul necunoscut. Ieșirile sunt două tabele: loturi acceptate și carantină; suma lungimilor trebuie să refacă intrarea.
-
-Deduplicarea păstrează prima apariție după ordinea sursei, chiar dacă aceasta este invalidă; nu caută automat cea mai bună versiune. Carantina păstrează marcajul de duplicat, dar nu toate motivele respingerii. Reguli pentru cantități întregi, coduri goale și motive detaliate ar trebui adăugate într-un sistem real.
-
+Un flux de analiză verificabil validează schema și regulile înainte să separe datele acceptate de cele carantinate. Lucrul pe copie păstrează sursa, iar controalele de cardinalitate și totaluri ajută la detectarea erorilor. Rezultatele trebuie să păstreze suficient context pentru a explica excluderile.
 ```python
 # PASUL 1 — funcție reutilizabilă de pregătire + carantină.
 def curata_loturi(sursa: pd.DataFrame):
@@ -1458,8 +1384,7 @@ assert loturi_curate["lot"].is_unique
 
 ### Cardinalitatea protejează totalurile
 
-`many_to_one` cere o singură intrare de nomenclator pentru fiecare linie. Un `left merge` păstrează loturile; verificarea `zona.notna()` detectează lipsa corespondenței. Agregarea produce un rând pe linie/schimb/zonă. FPY ponderat este `1 - Σdefecte / Σproduse`, nu media procentelor pe lot: loturile au volume diferite. Sortarea crescătoare pune performanța slabă prima.
-
+Cardinalitatea unei îmbinări stabilește câte potriviri poate avea fiecare cheie și dacă rândurile se pot multiplica. `validate` verifică relația declarată, iar controlul valorilor lipsă verifică acoperirea nomenclatorului. Calculează indicatorii agregați din totaluri compatibile, nu din media ratelor cu volume diferite.
 ```python
 # PASUL 2 — îmbinare verificată și KPI agregate (fără medie simplă a procentelor).
 loturi_complete = loturi_curate.merge(linii, on="linie", how="left", validate="many_to_one")
@@ -1477,8 +1402,7 @@ print("FPY general ponderat:", round(1 - loturi_complete["defecte"].sum() / lotu
 
 ### Trendul are o unitate temporală explicită
 
-Agregarea zilnică produce un index de date sortat. **`rolling(3)` înseamnă trei observații, nu trei zile calendaristice.** Aici coincid doar fiindcă fiecare zi are date. Numele `fpy_3_zile` și legenda graficului presupun această continuitate; cu goluri, pentru o fereastră calendaristică folosește `rolling("3D")` pe index temporal. Media mobilă este media FPY-urilor zilnice, nu FPY ponderat al ferestrei; pentru acesta trebuie însumate separat volumele și defectele.
-
+Un trend trebuie să precizeze dacă fereastra numără observații sau acoperă o durată calendaristică. `rolling(3)` înseamnă trei rânduri, nu automat trei zile, iar media ratelor zilnice diferă de rata ponderată a volumelor. Alege metoda și eticheta graficului în acord cu frecvența datelor.
 ```python
 # PASUL 3 — trend temporal.
 raport_zi = loturi_complete.groupby("data").agg(

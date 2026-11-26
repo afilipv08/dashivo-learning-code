@@ -6,7 +6,7 @@ Sinteză originală în română, nu traducere sau reproducere a manualului. Pen
 
 ## Pagina 1. Ce este un algoritm?
 
-Ai o listă de încasări și vrei cea mai mare valoare. Înainte de Python, stabilești problema: intrarea este o listă nevidă de numere comparabile, iar ieșirea trebuie să fie unul dintre elemente, cel puțin egal cu toate celelalte. Algoritmul este metoda precisă care respectă acest contract. Păstrezi un candidat, inițial primul element, apoi verifici fiecare valoare rămasă. Dacă este mai mare, devine noul candidat. După fiecare pas, candidatul este maximul porțiunii deja examinate; la final, această porțiune este întreaga listă. Fiecare pas consumă un element, deci metoda se termină. Observă că inițializarea cu zero ar strica rezultatul pentru liste formate numai din numere negative. Instrucțiunile precise și ipotezele explicite fac metoda reproductibilă, nu doar intuitivă.
+Un algoritm este o succesiune finită și precisă de pași care transformă intrarea într-un rezultat conform cerinței. El precizează ce se face și în ce ordine, astfel încât să poată fi executat și verificat. Specificarea intrărilor și a rezultatului previne interpretările ambigue.
 
 ### Exemplu Python
 
@@ -38,7 +38,7 @@ Folosește această abordare când transformi o cerință vagă într-o procedur
 
 ## Pagina 2. Algoritm versus program
 
-Cerința este să găsești prima poziție la care apare o valoare. Algoritmul poate fi descris fără sintaxă: examinează pozițiile de la stânga la dreapta, oprește-te la prima potrivire, iar dacă termini lista întoarce un semnal de absență. Programul concretizează această metodă prin variabile, indici, bucle și o convenție precum rezultatul −1. Două programe pot folosi for și while, dar pot implementa același algoritm de căutare liniară. Corectitudinea vine din ordinea examinării: când găsești ținta, toate pozițiile anterioare au fost deja respinse. Diferențele de sintaxă nu schimbă această justificare. Totuși, implementarea poate introduce erori proprii, de exemplu uitarea incrementării indicelui. Separarea metodei de cod te ajută să verifici întâi ideea, apoi detaliile limbajului.
+Algoritmul descrie metoda, iar programul este implementarea ei într-un limbaj precum Python. Mai multe programe pot realiza aceeași metodă, deși diferă prin sintaxă și detalii. Separarea lor ajută să verifici ideea înainte de a depana codul.
 
 ### Exemplu Python
 
@@ -71,7 +71,7 @@ Separă metoda de implementare când traduci cod între limbaje sau compari dou�
 
 ## Pagina 3. Corectitudinea algoritmilor
 
-Pentru o funcție care întoarce poziția minimului, rezultatul corect nu este suficient de precis definit. Ce faci cu duplicatele sau cu lista goală? Fixăm contractul: pentru o listă nevidă de numere, întoarcem prima poziție a minimului; pentru lista goală, ridicăm ValueError. Pornim de la poziția zero și actualizăm candidatul numai la o valoare strict mai mică. Astfel, egalitățile păstrează prima apariție. După fiecare element examinat, candidatul indică primul minim al prefixului parcurs. La terminare, proprietatea acoperă întreaga intrare. Aceasta justifică rezultatul pentru orice listă validă, nu numai pentru exemplele testate. Terminarea este cealaltă obligație: bucla are un număr finit de pași. Testele verifică implementarea și cazurile-limită, dar singure nu demonstrează corectitudinea generală.
+Un algoritm este corect dacă produce rezultatul cerut pentru orice intrare admisă și se termină. Contractul precizează intrările valide și rezultatul; demonstrația justifică toate cazurile, nu doar exemplele testate. Această rigoare descoperă erori pe care testele limitate le pot rata.
 
 ### Exemplu Python
 
@@ -106,7 +106,7 @@ Scrie contractul înainte de implementare când rezultatul depinde de egalităț
 
 ## Pagina 4. Invariantele buclelor
 
-Vrei totalul încasărilor, dar și o explicație pentru motivul pentru care bucla îl calculează corect. Alege o proprietate care leagă variabilele programului de progresul prin date: înaintea iterației cu indicele i, total este suma primelor i valori. Inițial, i este zero și total este zero, suma prefixului gol. În corp adaugi valoarea de pe poziția i; astfel, total devine suma primelor i+1 valori, exact proprietatea necesară iterației următoare. Când i ajunge la lungimea listei, prefixul este lista întreagă și obții rezultatul cerut. Acești trei pași se numesc inițializare, menținere și folosire la terminare. Invarianta nu trebuie să fie doar o afirmație adevărată: trebuie să fie suficient de puternică pentru a explica rezultatul final.
+Invarianta unei bucle este o proprietate adevărată înaintea fiecărei iterații și explică progresul calculului. Se demonstrează că este adevărată la început, se păstrează după un pas și, la terminare, implică rezultatul dorit. Astfel, corectitudinea buclei devine un argument verificabil.
 
 ### Exemplu Python
 
@@ -136,7 +136,7 @@ Folosește invariante când o buclă mută indici, acumulează rezultate sau mod
 
 ## Pagina 5. De ce analizăm performanța?
 
-Pentru a detecta duplicate, poți compara fiecare pereche de poziții. Metoda este corectă: orice două apariții egale vor forma una dintre perechile verificate. Totuși, pe o listă fără duplicate, verifici n(n−1)/2 perechi. O altă metodă memorează valorile întâlnite într-un set. Înainte de fiecare pas, setul conține exact valorile anterioare; dacă valoarea curentă este deja acolo, ai un duplicat, altfel o adaugi. Ambele metode rezolvă aceeași problemă, dar repetă cantități diferite de muncă. Analiza performanței face vizibilă această diferență înainte să lucrezi cu milioane de elemente. Câștigul nu este gratuit: setul consumă memorie suplimentară și cere valori hashabile. Compararea metodelor trebuie să țină cont atât de timp, cât și de resurse și ipoteze.
+Analiza performanței estimează resursele consumate în funcție de mărimea intrării, nu de un singur calculator. De obicei măsurăm timpul și memoria și comparăm creșterea lor pentru intrări mari. Asta ajută să alegem o soluție care rămâne practică pe date reale.
 
 ### Exemplu Python
 
@@ -174,7 +174,7 @@ Analizează creșterea costului înainte de optimizări locale. Pentru întregi 
 
 ## Pagina 6. Complexitatea temporală
 
-Ca să estimezi cât va costa procesarea unei liste mai mari, alege mai întâi mărimea intrării și operația urmărită. Pentru n numere întregi de dimensiune limitată, putem număra adunările sau comparațiile. O parcurgere execută n pași; examinarea fiecărei perechi ordonate execută n² pași. Două bucle nu înseamnă automat cost pătratic: dacă sunt consecutive, costurile se adună, iar dacă bucla interioară are mereu trei pași, totalul este 3n. Complexitatea temporală descrie cum crește costul, nu timpul exact pe ceas. Modelul trebuie să includă munca ascunsă în operații: o căutare într-o listă sau o copiere nu devine constantă doar fiindcă ocupă o singură linie de cod. Numărarea explicită din exemplu separă aceste idei de viteza calculatorului.
+Complexitatea temporală numără operațiile executate în funcție de dimensiunea n a intrării. Se poate analiza cazul cel mai rău, cel mai bun sau unul mediu, precizând care este folosit. Numărarea abstractă permite compararea algoritmilor independent de viteza mașinii.
 
 ### Exemplu Python
 
@@ -208,7 +208,7 @@ Numără operațiile dominante când estimezi efectul dublării datelor: un cost
 
 ## Pagina 7. Notația Big O
 
-Dacă un algoritm consumă f(n)=3n²+5n+10 operații, vrem o limită simplă care rămâne valabilă pentru intrări mari. Spunem f(n) este O(n²) dacă există constante pozitive c și n0 astfel încât f(n) ≤ c·n² pentru orice n ≥ n0. Pentru n ≥ 1, termenii 5n și 10 sunt cel mult 5n² și 10n², deci c=18 și n0=1 sunt suficiente. Nu sunt necesare cele mai mici constante. Big O oferă o limită superioară, nu o egalitate: aceeași funcție este și O(n³), dar aceasta este o descriere mai puțin precisă. Notația nu spune singură dacă discutăm cazul favorabil sau nefavorabil; întâi alegem funcția de cost, apoi îi descriem creșterea. Nici constantele, nici timpul măsurat nu dispar din realitate.
+Notația O(g(n)) exprimă o limită superioară asimptotică: timpul crește cel mult proporțional cu g(n), până la un factor constant, pentru n suficient de mare. Ea descrie ordinul de creștere și ignoră constantele și termenii mai mici. Nu înseamnă automat timpul exact sau cazul mediu.
 
 ### Exemplu Python
 
@@ -237,7 +237,7 @@ Folosește Big O pentru o garanție de scalabilitate a unui cost bine definit. E
 
 ## Pagina 8. Big Omega și Big Theta
 
-O limită superioară poate supraestima mult un cost. Pentru f(n)=5n+10, notația Ω(n) afirmă că există o constantă pozitivă c astfel încât f(n) ≥ c·n pentru toate valorile suficient de mari. Aici c=5 funcționează. Pentru n ≥ 1 avem și f(n) ≤ 15n, deci funcția este prinsă între doi multipli ai lui n: f(n)=Θ(n). Theta spune că ordinul de creștere este strâns, nu că fiecare pas durează la fel. Omega nu înseamnă automat caz favorabil, iar O nu înseamnă automat caz nefavorabil. De exemplu, căutarea liniară are cost favorabil Θ(1) și cost nefavorabil Θ(n). Ambele funcții de cost pot primi separat limite superioare și inferioare. Distincția previne comparațiile între afirmații despre cazuri diferite.
+Ω(g(n)) este o limită inferioară asimptotică, iar Θ(g(n)) afirmă că limita superioară și cea inferioară coincid până la constante. De exemplu, Θ(n) înseamnă creștere liniară. Distincția spune dacă avem doar o limită, sau ordinul de creștere exact.
 
 ### Exemplu Python
 
@@ -269,7 +269,7 @@ Folosește Θ când ai justificat ambele limite pentru aceeași funcție de cost
 
 ## Pagina 9. Ierarhia complexităților
 
-Înainte să generezi toate combinațiile de alegeri, estimează câte vor fi. Pentru n obiecte cu două opțiuni fiecare există 2ⁿ combinații; pentru toate ordonările există n! posibilități. Aceste costuri cresc mult mai repede decât n² sau n log n. Ierarhia uzuală compară ordinele 1, log n, n, n log n, n², 2ⁿ și n!, pentru n suficient de mare. Dublarea intrării poate fi aproape inofensivă pentru un cost logaritmic, dar devastatoare pentru unul exponențial. Exemplul calculează numere de operații din modele, fără să execute miliarde de pași. Ierarhia nu este un clasament universal al programelor: constantele și dimensiunea reală contează, iar o limită O largă poate ascunde un cost mai mic. Compară algoritmi pentru aceeași problemă și aceleași condiții.
+Pentru n mare, funcțiile se ordonează după creștere: logaritmică, liniară, n log n, pătratică, exponențială și factorială. Factorii constanți contează la intrări mici, dar termenul dominant dictează comportamentul asimptotic. Ierarhia ajută să eviți metode care devin rapid impracticabile.
 
 ### Exemplu Python
 
@@ -303,7 +303,7 @@ Folosește ierarhia pentru a respinge explorări exhaustive imposibile înainte 
 
 ## Pagina 10. Insertion Sort
 
-Imaginează-ți că primești pe rând fișe și le introduci într-un teanc deja ordonat. Insertion Sort face același lucru într-o listă: înaintea pasului i, primele i elemente sunt sortate. Salvează elementul curent, deplasează spre dreapta elementele strict mai mari și pune valoarea salvată în locul eliberat. Deplasările nu pierd elemente, deoarece valoarea care ar fi suprascrisă este păstrată separat. Prefixul rămâne sortat și crește cu un element; la final acoperă lista. La egalitate nu deplasăm, deci elementele cu aceeași cheie își păstrează ordinea inițială: algoritmul este stabil. O listă deja sortată cere doar verificări succesive, însă o listă inversată obligă fiecare element să traverseze întregul prefix. Această diferență explică dependența costului de ordinea inițială.
+Insertion Sort construiește o secvență sortată, inserând fiecare element nou în poziția potrivită dintre cele deja procesate. La pasul i, prefixul anterior este sortat, iar deplasările fac loc elementului. Este simplu și eficient pentru date mici sau aproape sortate, dar are Θ(n²) în cazul nefavorabil.
 
 ### Exemplu Python
 
@@ -336,7 +336,7 @@ Alege Insertion Sort pentru liste mici sau cu puține inversiuni. Presupune chei
 
 ## Pagina 11. Divide and Conquer
 
-Pentru a găsi simultan minimul și maximul, poți împărți lista în două segmente. Fiecare segment întoarce propriul minim și maxim; combinarea alege minimul dintre cele două minime și maximul dintre cele două maxime. Acesta este tiparul divide and conquer: împarte, rezolvă subproblemele și combină. Un segment cu un element se rezolvă direct. Corectitudinea rezultă din faptul că fiecare element aparține uneia dintre jumătăți: minimul global nu poate fi altundeva decât printre minimele lor, analog pentru maxim. Segmentele se micșorează, deci recursia ajunge la baza definită. Folosirea indicilor evită copierea listelor la fiecare împărțire. Strategia nu garantează automat o accelerare: aici timpul rămâne liniar, ca la o parcurgere, dar structura logică face subproblemele și combinarea foarte clare.
+Divide and Conquer împarte problema în subprobleme mai mici, le rezolvă recursiv și combină răspunsurile. Recursia se oprește la cazuri de bază suficient de simple. Metoda organizează soluții eficiente, dar costul împărțirii și combinării trebuie inclus.
 
 ### Exemplu Python
 
@@ -371,7 +371,7 @@ Folosește strategia când poți rezolva independent părți mai mici și combin
 
 ## Pagina 12. Merge Sort
 
-Pentru o listă mare, introducerea fiecărui element într-un prefix poate necesita prea multe deplasări. Merge Sort împarte lista în jumătăți până la segmente cu cel mult un element, apoi interclasează rezultatele sortate. La interclasare compari primele elemente încă neconsumate și îl alegi pe cel mai mic. Acesta este cel mai mic element rămas din ambele liste, deoarece fiecare listă este deja sortată. Repetarea păstrează rezultatul ordonat și nu pierde elemente. Dacă una dintre liste se termină, restul celeilalte poate fi copiat direct. La egalitate alegem din stânga pentru a păstra stabilitatea. Fiecare nivel al împărțirii procesează în total proporțional cu n elemente, iar numărul nivelurilor este proporțional cu log n. De aici provine costul Θ(n log n), inclusiv pentru intrări inițial sortate în această variantă.
+Merge Sort împarte lista în jumătăți, le sortează recursiv și apoi le interclasează în timp liniar. Fiecare nivel al recursiei procesează n elemente, iar numărul nivelurilor este Θ(log n), deci timpul este Θ(n log n). Sortarea este stabilă, dar versiunea obișnuită folosește Θ(n) memorie auxiliară.
 
 ### Exemplu Python
 
@@ -411,7 +411,7 @@ Alege Merge Sort când vrei stabilitate și timp Θ(n log n) în cazul nefavorab
 
 ## Pagina 13. Recursivitatea
 
-Factorialul lui n numără, printre altele, ordonările a n obiecte distincte. Pentru n pozitiv, alegerea primului obiect oferă n posibilități, iar restul pot fi ordonate în (n−1)! moduri. Așadar n!=n·(n−1)!, cu 0!=1. O funcție recursivă transformă această relație în apeluri către ea însăși. Fiecare apel suspendă înmulțirea până primește rezultatul problemei mai mici; apoi rezultatele se întorc în ordine inversă. Corectitudinea se justifică pornind de la cazul de bază și arătând că un răspuns corect pentru n−1 produce unul corect pentru n. Terminarea cere ca argumentul să scadă spre zero. Numerele negative trebuie respinse, altfel scăderea nu atinge baza. Recursia nu elimină munca sau memoria: apelurile suspendate ocupă stiva, iar Python limitează adâncimea acesteia.
+Recursivitatea rezolvă o problemă apelând aceeași procedură pentru instanțe mai mici, până la un caz de bază. Fiecare apel trebuie să progreseze spre acel caz și apoi să combine rezultatele. Ea poate simplifica raționamentul, dar folosește stivă și poate repeta calcule.
 
 ### Exemplu Python
 
@@ -444,7 +444,7 @@ Folosește recursia pentru structuri recursive sau relații care reduc clar prob
 
 ## Pagina 14. Relațiile de recurență
 
-O funcție recursivă ascunde o întrebare de cost: câtă muncă face apelul curent și câtă deleagă? Căutarea binară într-o listă sortată compară ținta cu mijlocul și continuă într-o singură jumătate. Dacă numeri nivelurile examinate în cazul nefavorabil, obții T(n)=T(aproximativ n/2)+Θ(1), cu T(0)=Θ(1). După k înjumătățiri, dimensiunea este aproximativ n/2ᵏ; ajunge constantă când k este proporțional cu log n. Astfel costul nefavorabil este Θ(log n), nu Θ(n). Relația trebuie dedusă din cod: dacă ai copia jumătatea prin feliere, munca locală nu ar mai fi constantă. Corectitudinea căutării se bazează pe sortare: comparația cu mijlocul exclude întreaga jumătate care nu poate conține ținta. Recurența explică performanța, nu înlocuiește această justificare logică.
+O relație de recurență descrie costul recursiv prin costul apelurilor mai mici și munca din afara lor. Cazul de bază fixează valoarea la oprire. Rezolvarea relației dezvăluie creșterea timpului, cu condiția ca modelul să includă toate operațiile relevante.
 
 ### Exemplu Python
 
@@ -481,7 +481,7 @@ Scrie o recurență când vrei să legi apelurile recursive de timpul total. Că
 
 ## Pagina 15. Teorema Master
 
-Pentru T(n)=aT(n/b)+f(n), cu a ≥ 1 și b > 1 constante, teorema Master compară munca locală f(n) cu n la puterea p=log_b(a). În forma de bază, dacă f(n)=O(n^(p−ε)) pentru un ε pozitiv, rezultatul este Θ(n^p). Dacă f(n)=Θ(n^p), obții Θ(n^p log n). Dacă f(n)=Ω(n^(p+ε)) și există c<1 cu a·f(n/b) ≤ c·f(n) pentru n suficient de mare, rezultatul este Θ(f(n)). Condiția finală de regularitate nu trebuie omisă. Exemplul fixează a=b=2 și compară f(n)=1, n și n²: domină frunzele, toate nivelurile egal, respectiv rădăcina. Calculăm costuri abstracte, nu executăm algoritmii modelați. Teorema este o scurtătură pentru recurențe potrivite, nu o regulă pentru orice recursie.
+Teorema Master oferă soluții asimptotice unor recurențe de forma T(n)=aT(n/b)+f(n). Se compară f(n) cu n^(log_b a), iar cazurile teoremei determină termenul dominant, sub ipotezele ei de regularitate. Nu se aplică oricărei recurențe; verificarea formei și condițiilor este esențială.
 
 ### Exemplu Python
 
@@ -511,7 +511,7 @@ Aplică teorema după ce ai identificat subprobleme de dimensiuni egale și un c
 
 ## Pagina 16. Algoritmi randomizați
 
-Quicksort alege un pivot, separă valorile mai mici de cele egale și mai mari, apoi sortează recursiv cele două grupuri extreme. Dacă pivotul este mereu cel mai mic element, subproblema scade cu un singur element și timpul poate fi pătratic. Alegerea aleatoare a pivotului face improbabilă repetarea acestui dezechilibru, chiar pentru o intrare fixată nefavorabil. Pentru chei distincte și alegeri uniforme, timpul așteptat este Θ(n log n), dar o execuție individuală poate costa Θ(n²). Așteptarea este față de alegerile interne ale algoritmului, nu față de o presupusă distribuție a datelor. Corectitudinea nu depinde de noroc: orice pivot produce o partiționare validă, iar concatenarea grupurilor sortate dă răspunsul corect. Seed-ul fix permite reproducerea demonstrației, fără să ofere garanția unei partiționări echilibrate.
+Un algoritm randomizat folosește aleatoriu pentru a ghida pașii, astfel încât performanța sau rezultatul să fie analizat probabilistic. În Quicksort randomizat, de pildă, pivotul este ales la întâmplare; timpul așteptat este Θ(n log n), deși cazul cel mai rău rămâne Θ(n²). Aleatoriul reduce riscul tiparelor nefavorabile, nu elimină orice caz rău.
 
 ### Exemplu Python
 
@@ -551,7 +551,7 @@ Randomizarea este utilă când ordinea datelor ar putea sabota o alegere determi
 
 ## Pagina 17. Ce este un heap?
 
-Dacă ai nevoie repetat de cea mai mare valoare, o listă complet sortată păstrează mai multă ordine decât este necesar. Un max-heap cere numai ca fiecare părinte să fie cel puțin egal cu fiecare copil. Arborele este complet pe toate nivelurile, cu ultimul completat de la stânga, astfel încât încape într-o listă fără goluri. Pentru indicele i, copiii sunt 2i+1 și 2i+2, iar părintele este (i−1)//2. Urmând părinții până la rădăcină, fiecare valoare este cel mult cea de deasupra; prin urmare rădăcina este maximul global. Frații nu trebuie să fie ordonați între ei. La inserare adăugăm la final, apoi urcăm valoarea cât timp depășește părintele. Numai muchiile de pe acest drum pot încălca proprietatea, deci repararea locală este suficientă.
+Un heap binar este un arbore aproape complet reprezentat de obicei într-o listă, cu părintele și copiii calculați din indici. Proprietatea heap impune ca fiecare părinte să fie cel puțin la fel de mare ca fiii într-un max-heap, sau cel mult la fel într-un min-heap. Înălțimea Θ(log n) permite acces rapid la extremă și actualizări eficiente.
 
 ### Exemplu Python
 
@@ -588,7 +588,7 @@ Folosește un heap pentru acces repetat la extrem, nu pentru căutări arbitrare
 
 ## Pagina 18. Heapify
 
-După înlocuirea rădăcinii unui max-heap, noua valoare poate fi prea mică. Heapify, în sensul de reparare în jos, presupune că subarborii copiilor sunt deja heap-uri. Compară nodul cu ambii copii existenți și îl schimbă cu cel mai mare dacă este necesar. La vechea poziție proprietatea devine corectă, iar singura posibilă încălcare se mută în jos, odată cu valoarea coborâtă. Când nu mai există copil mai mare, reparația s-a încheiat. Pentru construirea unui heap dintr-o listă oarecare, aplicăm operația de la ultimul părinte spre rădăcină; frunzele sunt deja heap-uri. Un apel poate coborî O(log n) niveluri, dar construcția totală este Θ(n): multe noduri sunt aproape de frunze și necesită foarte puțină muncă. Suma costurilor pe înălțimi, nu maximul lor repetat, explică această limită.
+Heapify repară proprietatea heap într-un nod, presupunând că subarborii copiilor sunt deja heap-uri. Compară nodul cu fiii și îl coboară prin schimburi până ajunge în poziția potrivită. Costă O(log n), iar aplicarea bottom-up construiește heap-ul în Θ(n), nu Θ(n log n).
 
 ### Exemplu Python
 
@@ -626,7 +626,7 @@ Folosește coborârea după schimbarea rădăcinii sau construcția bottom-up pe
 
 ## Pagina 19. Heap Sort
 
-Heap Sort folosește un max-heap ca să aleagă repetat următorul element pentru finalul listei. Mai întâi construiește heap-ul. Apoi schimbă rădăcina, adică maximul, cu ultimul element al zonei active și micșorează această zonă. Elementul mutat la rădăcină poate încălca proprietatea, deci îl coboară printre copii. Invarianta este că prefixul activ rămâne heap, iar sufixul este sortat și conține cele mai mari valori în pozițiile lor finale. Un nou maxim pus înaintea sufixului nu strică ordinea acestuia. După ultima extragere, întreaga listă este sortată crescător. Construcția liniară este urmată de cel mult n−1 coborâri logaritmice. Algoritmul evită liste auxiliare, dar schimburile la distanță pot inversa ordinea înregistrărilor cu chei egale, astfel că varianta uzuală nu este stabilă.
+Heap Sort construiește un max-heap, apoi schimbă rădăcina cu ultimul element din zona activă și repară heap-ul rămas. Fiecare extragere costă O(log n), astfel timpul este Θ(n log n). Sortarea este in-place, dar nu stabilă.
 
 ### Exemplu Python
 
@@ -666,7 +666,7 @@ Alege Heap Sort când vrei sortare in-place cu spațiu auxiliar Θ(1) și timp n
 
 ## Pagina 20. Priority Queue
 
-Într-un planificator, următoarea sarcină nu este neapărat cea sosită prima, ci cea mai urgentă. O coadă cu priorități oferă inserare și extragerea elementului cu prioritatea extremă; nu promite ordinea completă a tuturor elementelor. Exemplul implementează operațiile cu un min-heap: numărul mai mic înseamnă urgență mai mare. Inserarea urcă noul element, iar extragerea mută ultimul element la rădăcină și îl coboară. Proprietatea de heap garantează că rădăcina este întotdeauna următoarea alegere corectă. Pentru priorități egale adăugăm un număr de ordine crescător, astfel încât sarcinile să fie extrase în ordinea sosirii. Această regulă trebuie implementată explicit, nu presupusă. Structura este dinamică: după fiecare extragere pot apărea sarcini noi, fără să resortăm întreaga colecție. Exemplul acoperă inserarea și extragerea, nu modificarea priorităților deja introduse.
+Coada cu priorități păstrează elemente asociate cu priorități și permite accesul la prioritatea minimă sau maximă. Heap-ul oferă de regulă consultare O(1) și inserare ori extragere O(log n). Structura este utilă când următorul element trebuie ales după prioritate, nu după ordinea sosirii.
 
 ### Exemplu Python
 
@@ -715,7 +715,7 @@ Folosește coada la planificare sau simulări cu evenimente care apar dinamic. P
 
 ## Pagina 21. Quicksort
 
-Quicksort ordonează o secvență împărțind repetat problema în jurul unei valori numite pivot. Nu începe prin a sorta jumătățile, ci prin a separa valorile mici de cele mari. În partiționarea din exemplu, pivotul este ultimul element. Înaintea fiecărei iterații, segmentul din stânga indicelui i conține numai valori cel mult egale cu pivotul; între i și j sunt valori mai mari, iar de la j înainte sunt valori încă neexaminate. Un schimb extinde regiunea potrivită. La final, pivotul ajunge la poziția sa definitivă. Sortăm recursiv doar segmentele din jurul lui. Corectitudinea rezultă din această separare și din faptul că segmentele de cel mult un element sunt deja sortate. Partițiile dezechilibrate măresc mult numărul comparațiilor; algoritmul nu este stabil.
+Quicksort alege un pivot, împarte elementele în jurul lui și sortează recursiv cele două părți. Partiționarea costă Θ(n); împărțiri echilibrate dau Θ(n log n), iar cele foarte dezechilibrate pot da Θ(n²). Algoritmul este adesea rapid în practică și poate sorta in-place.
 
 ### Exemplu Python
 
@@ -753,7 +753,7 @@ Folosește-l pentru ordonarea în memorie când poți modifica lista și nu treb
 
 ## Pagina 22. Partiționarea
 
-Partiționarea răspunde unei întrebări mai simple decât sortarea: unde trebuie să stea un pivot dacă toate valorile mici sunt aduse înaintea lui? Alegem pivotul de la capăt și parcurgem restul segmentului. Un indice i marchează prima poziție disponibilă pentru o valoare cel mult egală cu pivotul. Când întâlnim o asemenea valoare, o schimbăm cu elementul de la i și avansăm granița. Valorile deja examinate, dar mai mari decât pivotul, rămân între graniță și poziția curentă. Aceasta este invarianta care justifică fiecare pas. La final schimbăm pivotul cu primul element al regiunii mari. Pivotul este acum la rangul corect, dar cele două regiuni nu sunt neapărat sortate. Aceeași operație este reutilizată de quicksort și quickselect, cu strategii diferite după separare.
+Partiționarea rearanjează o secvență astfel încât elementele de o parte a pivotului respectă o relație, iar celelalte sunt de cealaltă parte. Ea finalizează poziția pivotului fără a sorta complet subsecvențele. Invariantele de indici și convenția privind egalitățile sunt cruciale pentru corectitudine.
 
 ### Exemplu Python
 
@@ -785,7 +785,7 @@ Partiționarea este utilă când vrei să separi scoruri în jurul unui prag sau
 
 ## Pagina 23. Quicksort randomizat
 
-Un pivot ales mereu la capăt poate transforma o intrare deja ordonată într-un șir de probleme aproape la fel de mari. Quicksort randomizat alege uniform o poziție din segmentul curent, mută elementul respectiv la capăt și aplică partiționarea obișnuită. Randomizarea nu schimbă condiția de corectitudine: după separare, pivotul este fixat, iar cele două regiuni pot fi sortate independent. Schimbă însă analiza performanței, deoarece ordinea inițială nu mai dictează singură șirul pivoturilor. Pentru chei distincte, timpul așteptat este Θ(n log n), calculat peste alegerile aleatoare pentru orice intrare fixată. O execuție poate totuși costa Θ(n²). Cu partiționare în două regiuni, multe valori egale pot produce același cost pătratic chiar dacă poziția pivotului este aleatoare; pentru ele ajută partiționarea în trei regiuni.
+Quicksort randomizat alege pivotul aleatoriu înainte de partiționare. Nicio alegere nu garantează echilibru, dar timpul așteptat este Θ(n log n), indiferent de ordinea inițială fixă a datelor. Cazul cel mai rău rămâne Θ(n²), deși alegerile sale repetate sunt improbabile.
 
 ### Exemplu Python
 
@@ -821,7 +821,7 @@ Randomizarea protejează sortarea unor chei distincte de tipare nefavorabile ale
 
 ## Pagina 24. Limita sortării prin comparații
 
-Putem construi o sortare generală care face întotdeauna mult mai puține comparații decât n log n? Pentru chei distincte, imaginează execuția ca pe un arbore de întrebări: comparația dintre două chei are două rezultate posibile. Fiecare frunză trebuie să identifice o ordine a intrării. Există n! permutări, deci arborele trebuie să aibă cel puțin n! frunze. Un arbore binar de înălțime h are cel mult 2 la puterea h frunze; rezultă h cel puțin log₂(n!), adică Ω(n log n). Exemplul enumeră toate permutările mici și numără comparațiile unei sortări prin inserție. El ilustrează modelul, nu demonstrează singur limita generală. Argumentul nu interzice algoritmi liniari care exploatează cifre, intervale restrânse sau alte informații decât comparațiile dintre chei.
+Orice sortare bazată numai pe comparații are în cazul cel mai rău Ω(n log n) comparații. Există n! ordini posibile, iar fiecare comparație furnizează doar informație limitată; arborele de decizie trebuie să distingă toate ordonările. Sortările liniare evită limita folosind informații suplimentare despre chei.
 
 ### Exemplu Python
 
@@ -860,7 +860,7 @@ Limita te ajută să nu cauți o sortare generală prin comparații cu timp gara
 
 ## Pagina 25. Counting Sort
 
-Dacă fiecare obiect are o cheie între 0 și k−1, putem ordona fără comparații între obiecte. Mai întâi numărăm aparițiile fiecărei chei. Transformăm apoi frecvențele în sume cumulative: pentru cheia c aflăm câte elemente au cheia cel mult c. Acest număr indică limita din dreapta a blocului rezervat cheii. Parcurgem obiectele inițiale de la dreapta la stânga, micșorăm limita corespunzătoare și așezăm obiectul acolo. Astfel fiecare obiect primește o poziție unică, iar blocurile sunt în ordinea cheilor. Parcurgerea inversă păstrează ordinea inițială a obiectelor cu aceeași cheie, deci sortarea este stabilă. Această proprietate contează când obiectele conțin și alte informații, nu doar numere. Domeniul trebuie cunoscut și suficient de mic pentru ca vectorul de numărători să fie practic.
+Counting Sort numără de câte ori apare fiecare cheie dintr-un domeniu întreg limitat, apoi calculează pozițiile de ieșire. Timpul este Θ(n+k), pentru n elemente și domeniu de mărime k, și poate fi stabil dacă poziționarea este făcută corect. Este util când k nu este mult mai mare decât n, dar nu este sortare prin comparații.
 
 ### Exemplu Python
 
@@ -895,7 +895,7 @@ Poți ordona înscrieri după categorii numerotate sau rezultate la un test cu p
 
 ## Pagina 26. Radix Sort
 
-Radix sort exploatează faptul că o cheie poate fi descompusă în cifre. Varianta LSD începe cu cifra unităților, continuă cu zecile și avansează către pozițiile mai semnificative. La fiecare trecere trebuie folosită o sortare stabilă: obiectele cu cifra curentă egală își păstrează ordinea obținută la trecerile precedente. După prima trecere, cheile sunt ordonate după ultima cifră; după a doua, după ultimele două cifre. Această invariantă explică de ce, după toate pozițiile, obținem ordinea completă. Exemplul folosește counting sort stabil pentru fiecare cifră zecimală și acceptă numai întregi nenegativi. Zerourile inițiale sunt implicite, astfel încât numerele cu mai puține cifre participă corect. Numerele negative și alte reprezentări cer reguli suplimentare; nu le rezolvăm doar aplicând aceeași formulă de extragere a cifrelor.
+Radix Sort sortează cheile cifră cu cifră, folosind o metodă stabilă pentru fiecare poziție. Stabilitatea păstrează ordinea stabilită de cifrele procesate anterior. Pentru d cifre și sortare liniară pe fiecare cifră, timpul este Θ(d(n+k)); eficiența depinde de reprezentare și domeniu.
 
 ### Exemplu Python
 
@@ -935,7 +935,7 @@ Este potrivit pentru coduri numerice cu lungime controlată. Pentru n chei, d ci
 
 ## Pagina 27. Bucket Sort
 
-Bucket sort încearcă să transforme o sortare mare în multe sortări mici. Pentru n valori din intervalul [0, 1), creăm n recipiente și trimitem valoarea x în recipientul cu indicele partea întreagă din n·x. Intervalele recipientelor sunt ordonate și nu se suprapun: orice valoare dintr-un recipient anterior este mai mică decât orice valoare dintr-un recipient ulterior. Rămâne să sortăm interiorul fiecărui recipient și să le concatenăm. Exemplul folosește explicit sortarea prin inserție în fiecare recipient. Corectitudinea nu cere distribuție uniformă, dar performanța bună o cere într-o formă precisă. Pentru valori independente și uniforme, încărcarea recipientelor produce timp total așteptat liniar. Dacă toate valorile se adună într-un singur recipient, am redus problema la o sortare prin inserție aproape la fel de mare ca intrarea.
+Bucket Sort distribuie valorile în găleți, sortează fiecare găleată și concatenează rezultatele. Pentru valori distribuite aproximativ uniform într-un interval, timpul așteptat poate fi Θ(n). În cazul unei distribuții concentrate, o găleată poate conține aproape toate valorile, deci performanța depinde de ipoteza distribuției.
 
 ### Exemplu Python
 
@@ -975,7 +975,7 @@ Poate accelera ordonarea unor măsurători normalizate, dacă distribuția lor e
 
 ## Pagina 28. Problema selecției
 
-Selecția cere valoarea de la un anumit rang în ordinea crescătoare, nu întreaga ordine. În convenția folosită aici, rangul zero înseamnă minimul, iar rangul n−1 înseamnă maximul. Duplicatele ocupă poziții distincte: în [2, 2, 7], primele două ranguri au aceeași valoare. Pentru un rang mic putem păstra numai cele mai mici k+1 valori întâlnite, într-o listă ordonată de candidați. La fiecare element îl inserăm la locul potrivit și eliminăm cel mai mare candidat dacă depășim capacitatea. Invarianta este că lista conține cele mai mici k+1 valori din prefixul citit, sau tot prefixul când acesta este mai scurt. La final, ultimul candidat este exact valoarea cerută. Metoda este simplă, dar nu este optimă pentru ranguri apropiate de mijloc; lecțiile următoare reduc costul selecției generale.
+Selecția caută elementul de rang i, de exemplu mediana, fără a sorta întreaga secvență. Rangul definește câte valori sunt mai mici sau egale, conform convenției stabilite. Evitarea ordonării complete poate reduce munca atunci când este necesar doar un element.
 
 ### Exemplu Python
 
@@ -1010,7 +1010,7 @@ Când vrei al treilea cel mai mic timp măsurat, nu ai nevoie de toate rezultate
 
 ## Pagina 29. Quickselect
 
-Quickselect găsește valoarea de rang k fără să sorteze toate elementele. Alegem un pivot și partiționăm segmentul activ în trei regiuni: valori mai mici, egale și mai mari. Dacă k cade în regiunea egală, răspunsul este pivotul. Altfel continuăm doar în regiunea care conține poziția k, ignorând definitiv cealaltă parte. Folosim ranguri absolute, de la zero, în lista modificată. În partiționarea din exemplu, i examinează următorul element necunoscut; când aducem o valoare din dreapta, nu avansăm i înainte să o verificăm. Separarea păstrează exact numărul elementelor din fiecare categorie, deci nu poate elimina răspunsul corect. Pivotul ales uniform oferă timp așteptat liniar, dar nu exclude un caz pătratic. Regiunea egală evită repetarea inutilă a lucrului când există multe duplicate.
+Quickselect partiționează în jurul unui pivot și continuă numai în partea care conține rangul cerut. Timpul așteptat este Θ(n), dar cazul cel mai rău Θ(n²) apare la pivoturi sistematic dezechilibrate. El găsește rangul dorit fără a sorta restul elementelor.
 
 ### Exemplu Python
 
@@ -1055,7 +1055,7 @@ Folosește-l pentru praguri și mediane când ordinea finală nu contează. Exem
 
 ## Pagina 30. Mediana medianelor
 
-Pentru o selecție cu timp garantat liniar, pivotul trebuie să elimine o fracțiune constantă din elemente. Împărțim intrarea în grupuri de câte cinci, sortăm fiecare grup mic și colectăm medianele. Selectăm recursiv mediana acestor mediane și o folosim drept pivot pentru intrarea inițială. Aproximativ jumătate dintre mediane sunt cel puțin pivotul, iar fiecare asemenea grup complet contribuie cu trei elemente cel puțin la fel de mari. Simetric, multe elemente sunt cel mult pivotul. Ținând cont de grupul incomplet și de rotunjiri, fiecare parte strictă are cel mult 7n/10 plus o constantă. Recurența combină selecția pe aproximativ n/5 mediane, selecția pe cel mult 7n/10 elemente și lucru liniar. Rezultă Θ(n) chiar în cazul nefavorabil. Partiționarea în trei liste tratează corect duplicatele fără a modifica intrarea.
+Mediana medianelor împarte datele în grupuri mici, găsește medianele lor și alege recursiv pivot din aceste mediane. Pivotul astfel obținut garantează că o fracțiune constantă a elementelor este eliminată în fiecare pas. Selecția deterministă are timp O(n) în cel mai rău caz, cu un cost constant practic mai mare decât Quickselect.
 
 ### Exemplu Python
 
@@ -1103,7 +1103,7 @@ Alege metoda când ai nevoie de o limită de timp independentă de norocul pivot
 
 ## Pagina 31. Importanța structurilor de date
 
-Aceleași înregistrări pot fi păstrate în structuri care favorizează operații diferite. Dacă stocăm utilizatorii într-o listă nesortată, căutarea după ID verifică succesiv înregistrările până găsește răspunsul. Dacă vom repeta des căutarea, merită să construim un index: distribuim ID-urile în recipiente și verificăm numai recipientul asociat cheii cerute. Exemplul construiește manual un asemenea index hash, pentru a face vizibil mecanismul. Indexul este o structură suplimentară, nu informație gratuită: cere timp de construire, memorie și actualizare când datele se schimbă. Corectitudinea depinde de aceeași regulă de distribuire la inserare și la căutare și de compararea cheii complete în recipient. Alegerea bună pornește de la operațiile dominante, de la dimensiunea datelor și de la garanțiile cerute, nu doar de la numele unei structuri populare.
+O structură de date organizează informația pentru a face anumite operații eficiente. Alegerea ei implică compromisuri între căutare, inserare, ștergere, memorie și păstrarea ordinii. Potrivirea cu operațiile dominante contează mai mult decât alegerea unei structuri populare.
 
 ### Exemplu Python
 
@@ -1140,7 +1140,7 @@ Un catalog consultat repetat după ID justifică un index; pentru o singură că
 
 ## Pagina 32. Arrays și Linked Lists
 
-Un array plasează elementele în poziții indexabile direct; lista Python este un array dinamic de referințe, nu o listă înlănțuită. Pentru a citi poziția i, array-ul calculează direct unde se află referința. O listă înlănțuită păstrează în fiecare nod o valoare și legătura către următorul nod. Ca să ajungem la poziția i trebuie să urmărim i legături. În schimb, dacă avem deja nodul potrivit, putem insera imediat după el schimbând două legături, fără să deplasăm restul elementelor. Exemplul arată atât accesul prin traversare, cât și inserarea după un nod cunoscut. Corectitudinea inserării cere salvarea legăturii vechi în nodul nou înainte de redirecționarea legăturii precedente. Altfel pierdem accesul la coada listei. Alegerea structurii depinde de accesul necesar, nu doar de existența inserărilor.
+Un array păstrează elementele contiguu și permite acces indexat O(1), dar inserarea în mijloc poate necesita deplasări Θ(n). O listă înlănțuită leagă noduri prin referințe și permite inserare locală O(1) dacă nodul este cunoscut, însă accesul la poziția i costă Θ(n). Structura potrivită depinde de tiparul accesărilor.
 
 ### Exemplu Python
 
@@ -1184,7 +1184,7 @@ Folosește array-uri pentru acces numeric și parcurgeri compacte; legăturile s
 
 ## Pagina 33. Stack și Queue
 
-O stivă și o coadă pot conține aceleași valori, dar aleg diferit următorul element extras. Stiva este LIFO: ultimul adăugat iese primul. Coada este FIFO: primul adăugat iese primul. Pentru a vedea mecanismul, exemplul implementează stiva prin noduri legate la vârf și coada printr-un buffer circular. Coada reține poziția primului element și numărul celor prezente; următoarea inserare merge la indicele calculat modulo capacitate. Această regulă reutilizează celulele eliberate fără deplasarea elementelor. Stiva schimbă doar legătura vârfului la adăugare și extragere. Corectitudinea rezultă din păstrarea ordinii legăturilor, respectiv a ordinii circulare a pozițiilor ocupate. Ambele structuri trebuie să distingă cazul gol, iar coada cu capacitate fixă trebuie să detecteze umplerea înainte să suprascrie date neextrase.
+Un stack respectă LIFO: ultimul element introdus este primul eliminat; o queue respectă FIFO: primul intrat este primul ieșit. Ambele susțin inserarea și eliminarea la capătul potrivit în O(1) cu implementare adecvată. Stack-ul modelează apelurile recursive, iar coada procesarea în ordinea sosirii.
 
 ### Exemplu Python
 
@@ -1237,7 +1237,7 @@ Stiva modelează revenirea din operații imbricate; coada păstrează ordinea so
 
 ## Pagina 34. Hash Tables
 
-O tabelă hash asociază chei cu valori fără să păstreze toate cheile în ordine. Calculăm un hash al cheii și îl reducem la un indice dintr-un vector de recipiente. Căutarea repetă același calcul și verifică numai înregistrările din recipientul rezultat. Exemplul folosește chei întregi și înlănțuire separată, reprezentată prin liste de perechi. Dacă o cheie există deja, inserarea trebuie să înlocuiască valoarea, nu să creeze o a doua asociere contradictorie. Chei diferite pot ajunge în același recipient, deci egalitatea indicilor nu dovedește egalitatea cheilor. Corectitudinea cere ca cheile egale să aibă același hash și ca cheia să rămână stabilă cât timp este stocată. Performanța depinde de distribuția cheilor și de încărcare; accesul constant este o proprietate așteptată sub ipoteze, nu o garanție absolută pentru fiecare tabelă.
+Un hash table transformă o cheie într-un indice printr-o funcție hash și stochează valoarea în acel loc sau într-un grup asociat. Operațiile sunt O(1) în medie când distribuția este bună și factorul de încărcare controlat, dar O(n) în cazul cel mai rău. Nu păstrează automat ordinea cheilor.
 
 ### Exemplu Python
 
@@ -1275,7 +1275,7 @@ Un index după ID sau un contor de apariții se potrivește unei tabele hash. Cu
 
 ## Pagina 35. Coliziuni hash
 
-O coliziune apare când două chei diferite sunt trimise în aceeași poziție a tabelei. Nu înseamnă că funcția hash este incorectă: dacă există mai multe chei posibile decât poziții, coliziunile sunt inevitabile. Înlănțuirea separată păstrează toate înregistrările din aceeași poziție într-o colecție locală. La căutare calculăm poziția, apoi comparăm cheia cerută cu fiecare cheie din acea colecție. Exemplul arată explicit trei chei care au același rest la împărțirea cu cinci și numără comparațiile necesare. Răspunsul corect este păstrat deoarece niciun element nu este aruncat la coliziune, iar identitatea este verificată prin cheia completă. Factorul de încărcare n/m descrie lungimea medie a recipientelor, dar nu exclude un recipient foarte lung. O distribuție neuniformă poate transforma tabela într-o căutare liniară mascată.
+Coliziunea apare când chei diferite obțin același indice hash. Lanțurile stochează mai multe elemente într-o poziție, iar adresarea deschisă caută altă poziție liberă. Orice tabel hash trebuie să trateze coliziunile corect; calitatea funcției influențează performanța, nu corectitudinea mecanismului.
 
 ### Exemplu Python
 
@@ -1309,7 +1309,7 @@ Când un index devine lent, măsoară distribuția recipientelor, nu doar număr
 
 ## Pagina 36. Open Addressing
 
-În adresarea deschisă, toate înregistrările stau chiar în vectorul tabelei. Dacă poziția calculată este ocupată de altă cheie, urmăm o secvență de sondare; aici verificăm circular pozițiile următoare. Căutarea trebuie să urmeze aceeași secvență ca inserarea. O celulă niciodată folosită poate încheia căutarea, deoarece cheia nu ar fi putut fi inserată dincolo de ea. Ștergerea introduce însă o subtilitate: dacă transformăm o celulă ocupată în una complet goală, putem ascunde cheile mutate mai departe de coliziuni. Folosim de aceea un marcaj special, numit tombstone, peste care căutarea continuă. Exemplul reutilizează acest marcaj la inserare și limitează fiecare sondare la dimensiunea tabelei. Demonstrația se bazează pe păstrarea lanțului de sondare chiar după ștergeri; fără această invariantă, o cheie existentă poate părea absentă.
+În adresarea deschisă toate elementele sunt stocate în tabel, iar la coliziune se sondează o secvență de poziții. Căutarea trebuie să urmeze exact aceeași secvență ca inserarea, iar ștergerea necesită marcaj special pentru a nu întrerupe căutările. Performanța scade când tabelul se umple.
 
 ### Exemplu Python
 
@@ -1365,7 +1365,7 @@ Adresarea deschisă este utilă pentru tabele compacte, cu încărcare controlat
 
 ## Pagina 37. Hashing și probabilitate
 
-Pentru un hash fix, anumite chei pot avea multe coliziuni. Hashing-ul universal mută aleatorul în alegerea funcției: alegem o funcție dintr-o familie înainte de a procesa cheile. O familie este universală dacă, pentru orice două chei distincte fixate, probabilitatea de coliziune este cel mult 1/m, unde m este numărul pozițiilor. Exemplul folosește formule de forma ((a·x+b) modulo p) modulo m, cu p prim, a nenul și chei între 0 și p−1. El enumeră întreaga familie mică și verifică limita pentru fiecare pereche, nu doar pentru câteva eșantioane norocoase. Această proprietate limitează numărul așteptat de alte chei din recipientul unei chei fixate și justifică analiza înlănțuirii. Nu garantează absența coliziunilor într-o funcție aleasă și nici protecție automată dacă intrarea este adaptată după aflarea funcției.
+Hashing-ul aleatorizat alege o funcție hash dintr-o familie pentru a limita coliziunile nefavorabile. Sub ipotezele familiei, numărul așteptat de coliziuni rămâne controlat chiar pentru chei alese adversarial. Probabilitatea este o garanție de performanță, nu promisiunea absenței coliziunilor.
 
 ### Exemplu Python
 
@@ -1401,7 +1401,7 @@ Alege aleator funcția când vrei să analizezi costul pentru un set de chei fix
 
 ## Pagina 38. Binary Search Tree
 
-Un arbore binar de căutare, BST, stochează o cheie într-un nod și cel mult doi copii. Invarianta nu privește doar copiii direcți: toate cheile din subarborele stâng sunt mai mici decât cheia nodului, iar toate cele din subarborele drept sunt mai mari. La căutare comparăm cheia cu nodul curent. Dacă este mai mică, putem elimina întregul subarbore drept; dacă este mai mare, eliminăm întregul subarbore stâng. Inserarea urmează același drum și adaugă nodul în prima legătură liberă. Astfel păstrează toate restricțiile impuse de strămoși. Exemplul ignoră inserările duplicate, deci reprezintă o mulțime. Forma finală depinde de ordinea inserărilor: un arbore aproape echilibrat oferă drumuri scurte, dar un șir de chei crescătoare poate produce un lanț. Simplul nume BST nu implică echilibrare automată.
+Un arbore binar de căutare păstrează pentru fiecare nod cheile mai mici în subarborele stâng și cele mai mari în cel drept, conform regulii pentru duplicate. Căutarea urmează o singură ramură și costă O(h), unde h este înălțimea. Dacă arborele se dezechilibrează, h poate ajunge n.
 
 ### Exemplu Python
 
@@ -1442,7 +1442,7 @@ BST-ul este util când vrei atât căutare, cât și navigare în ordine. Căuta
 
 ## Pagina 39. Traversarea arborilor
 
-Traversarea vizitează sistematic toate nodurile unui arbore. Într-un arbore binar, momentul în care prelucrăm nodul curent definește trei ordini importante. Preorder îl vizitează înaintea subarborilor, inorder între subarborele stâng și cel drept, iar postorder după ambii subarbori. Exemplul calculează toate cele trei rezultate într-o singură explorare și adaugă cheia în liste în momente diferite. Fiecare apel tratează un nod și deleagă exact o dată fiecare subarbore, deci niciun nod nu este omis sau repetat într-un arbore valid. Pentru un BST cu chei distincte, inorder produce ordine strict crescătoare datorită proprietății stânga mai mică, dreapta mai mare. Pentru un arbore binar oarecare, această concluzie nu este valabilă. Ordinea de vizitare este un instrument pentru organizarea calculelor, nu doar un mod de afișare.
+Parcurgerile vizitează nodurile arborelui în ordini diferite: in-order, pre-order și post-order. Într-un BST, in-order produce cheile în ordine sortată. Alegerea ordinii potrivite permite procesare sistematică în timp Θ(n).
 
 ### Exemplu Python
 
@@ -1479,7 +1479,7 @@ Folosește inorder pentru enumerarea cheilor unui BST, preorder pentru procesare
 
 ## Pagina 40. Operațiile unui BST
 
-Căutarea și inserarea într-un BST aleg la fiecare nod o singură direcție după comparația cheilor. Ștergerea cere și refacerea legăturilor. Un nod fără copii dispare, iar un nod cu un singur copil poate fi înlocuit direct de acel copil. Pentru doi copii alegem succesorul inorder, adică nodul cu cheia minimă din subarborele drept. Copiem cheia lui în nodul șters și eliminăm apoi succesorul din subarborele drept. Succesorul nu are copil stâng, deci eliminarea sa ajunge într-un caz simplu. Noua cheie rămâne mai mare decât toate cheile din stânga și mai mică decât cele rămase în dreapta, păstrând invarianta globală. Fiecare funcție care modifică arborele returnează rădăcina rezultată a subarborelui; apelantul trebuie să salveze acea referință, inclusiv când șterge rădăcina întregului arbore.
+Căutarea, inserarea și ștergerea într-un BST urmează comparațiile de chei și depind de înălțimea h, având cost O(h). La ștergere, un nod cu doi copii este înlocuit de succesorul sau predecesorul său, păstrând ordinea. Fără echilibrare, înălțimea poate fi liniară.
 
 ### Exemplu Python
 
@@ -1540,7 +1540,7 @@ print(inorder(root))  # Așteptat: [6, 10, 12, 14]
 
 ## Pagina 41. Arborii echilibrați
 
-Un arbore binar de căutare păstrează cheile mai mici în stânga și pe cele mai mari în dreapta, dar această regulă nu garantează căutări rapide. Inserarea cheilor deja sortate poate produce un lanț: înălțimea devine n, iar căutarea costă O(n). Echilibrarea adaugă reguli care limitează înălțimea la O(log n), astfel încât fiecare comparație elimină o parte semnificativă din structură. Un AVL cere ca înălțimile celor doi subarbori ai fiecărui nod să difere cu cel mult unu. Un arbore Red-Black folosește culori și permite un echilibru mai relaxat. După actualizări, rotațiile și metadatele refac regulile fără să schimbe ordinea cheilor. Exemplul construiește un arbore echilibrat static din chei sortate; nu implementează inserări AVL. Alegerea medianei împarte repetat problema în două jumătăți, ceea ce justifică înălțimea logaritmică.
+Un arbore echilibrat menține înălțimea proporțională cu log n prin reguli și reechilibrări după actualizări. Astfel, căutarea și modificările rămân de regulă O(log n), în loc să ajungă O(n). Costul suplimentar al echilibrării cumpără performanță previzibilă.
 
 ### Exemplu Python
 
@@ -1580,7 +1580,7 @@ Pentru un catalog încărcat o singură dată din chei distincte sortate, constr
 
 ## Pagina 42. Red-Black Trees
 
-Un arbore Red-Black este un arbore binar de căutare care atașează fiecărui nod o culoare. Rădăcina și frunzele absente, reprezentate conceptual prin santinele NIL, sunt negre. Un nod roșu nu poate avea un copil roșu, iar toate drumurile de la un nod către frunzele NIL descendente conțin același număr de noduri negre. Ultimele două reguli înseamnă că un drum nu poate fi arbitrar mai lung decât altul: înălțimea este cel mult 2 log₂(n+1). Față de AVL, echilibrul este mai relaxat, dar rămâne logaritmic. Inserarea și ștergerea trebuie să repare culorile și uneori structura prin rotații. Exemplul este doar un validator pentru arbori mici, nu o implementare dinamică. El verifică și ordinea cheilor, deoarece respectarea culorilor singură nu garantează căutarea corectă.
+Un Red-Black Tree este un arbore de căutare binar ale cărui noduri au culori și respectă reguli care limitează dezechilibrul. Aceste reguli garantează înălțime O(log n), deci căutare și actualizări logaritmice. Recolorările și rotațiile păstrează invariantul după inserări și ștergeri.
 
 ### Exemplu Python
 
@@ -1626,7 +1626,7 @@ else:
 
 ## Pagina 43. Rotațiile arborilor
 
-O rotație schimbă local forma unui arbore binar fără să modifice succesiunea cheilor în parcurgerea inorder. La rotația la stânga în jurul lui x, copilul drept y urcă, x devine copilul stâng al lui y, iar fostul subarbore stâng al lui y devine copilul drept al lui x. Cheile acelui subarbore sunt între x și y, deci rămân corect plasate. Trebuie actualizate atât legăturile către copii, cât și cele către părinți, inclusiv legătura fostului părinte al lui x sau rădăcina arborelui. Rotația la dreapta este simetrică. O rotație singură nu demonstrează echilibrarea: un algoritm AVL sau Red-Black decide când și unde se aplică. Exemplul izolează rotația la stânga și verifică faptul că ordinea și legăturile de întoarcere se păstrează.
+O rotație schimbă local legăturile dintre un nod, copilul său și subarborii lor, păstrând ordinea de căutare. Ea modifică forma și înălțimea fără a reordona cheile. Rotațiile sunt operații de bază pentru reechilibrarea arborilor.
 
 ### Exemplu Python
 
@@ -1673,7 +1673,7 @@ Folosește rotații când repari local un arbore de căutare dintr-un index dina
 
 ## Pagina 44. Structuri de date în Python
 
-În Python, alegerea containerului stabilește costul operațiilor înainte să scrii algoritmul propriu-zis. O listă este un tablou dinamic: accesul prin indice costă O(1), adăugarea la final este amortizat O(1), dar eliminarea primului element mută restul și costă O(n). Pentru o coadă FIFO, deque oferă operații O(1) la ambele capete. Dicționarele și mulțimile folosesc hashing și au operații uzuale în medie O(1), nu o garanție pentru orice intrare. Counter exprimă frecvențe, iar heapq menține minimul în prima poziție, fără să sorteze întreaga listă. Exemplul combină deque cu set pentru explorarea în lățime a unui graf. Marcarea unui vârf când este pus în coadă împiedică duplicarea lui. FIFO procesează mai întâi toate vârfurile aflate la distanță mică, justificând distanțele minime în număr de muchii.
+Python oferă structuri cu comportamente diferite: listă dinamică, dicționar hash și set, între altele. Dicționarele și seturile au operații medii O(1), iar listele oferă acces indexat O(1) și inserări la început costisitoare. Cunoașterea acestor compromisuri ajută la implementări simple și eficiente.
 
 ### Exemplu Python
 
@@ -1712,7 +1712,7 @@ Pentru distanțe într-o rețea neponderată, explorarea prezentată are O(V+E) 
 
 ## Pagina 45. Dynamic Programming
 
-Programarea dinamică rezolvă o problemă prin stări care descriu subprobleme, memorând rezultatul fiecăreia în loc să repete calculele. Primul pas nu este scrierea unui tabel, ci alegerea informației suficiente pentru deciziile viitoare. Pentru numărul de moduri de a urca n trepte făcând pași de una sau două trepte, starea ways[i] numără traseele până la treapta i. Există un singur traseu gol, deci ways[0]=1. Ultimul pas vine fie de la i−1, fie de la i−2; aceste două categorii sunt disjuncte și acoperă toate traseele. Astfel obținem tranziția prin adunare, fără să numărăm același traseu de două ori. Calculăm în ordine crescătoare deoarece dependențele sunt spre indici mai mici. Același principiu susține probleme de optimizare, unde adunarea posibilităților este înlocuită de alegerea unui minim sau maxim.
+Programarea dinamică rezolvă o problemă prin combinarea răspunsurilor la subprobleme și memorarea rezultatelor reutilizabile. Ea este potrivită când există substructură optimă și subprobleme suprapuse. Definirea stărilor și a relației de recurență transformă căutarea repetitivă într-un calcul controlat.
 
 ### Exemplu Python
 
@@ -1749,7 +1749,7 @@ Modelul se aplică numărării secvențelor de pași sau de operații cu mărimi
 
 ## Pagina 46. Optimal Substructure
 
-Substructura optimă spune că părțile relevante ale unei soluții optime sunt optime pentru subproblemele definite corect. Pentru un drum minim, dacă segmentul până la un vârf intermediar ar putea fi înlocuit cu unul mai ieftin fără alte restricții, am îmbunătăți drumul întreg: contradicție. Această înlocuire trebuie justificată; de exemplu, restricții asupra vârfurilor deja vizitate pot cere o stare mai bogată. Exemplul folosește un graf orientat aciclic, cu vârfuri deja în ordine topologică. Starea dist[v] este costul minim de la sursă la v, baza este zero la sursă și infinit în rest. Tranziția compară dist[u]+cost(u,v) cu valoarea curentă. Când procesăm u, toți predecesorii lui sunt deja rezolvați. Inducția pe această ordine arată că fiecare distanță finală este optimă, inclusiv când există muchii negative.
+Substructura optimă înseamnă că o soluție optimă conține soluții optime pentru subproblemele relevante. Această proprietate justifică descompunerea unei probleme și combinarea răspunsurilor locale. Fără ea, o recurență bazată pe subsoluții optime poate rata soluția globală.
 
 ### Exemplu Python
 
@@ -1789,7 +1789,7 @@ Folosește această recurență pentru costuri într-un flux de producție făr�
 
 ## Pagina 47. Overlapping Subproblems
 
-Subproblemele se suprapun când aceeași întrebare reapare în ramuri diferite ale unei descompuneri recursive. În Fibonacci, calculul lui F(n−1) cere F(n−2), pe care apelul inițial îl cere din nou separat. Arborele apelurilor este mare, dar întrebările distincte sunt doar F(0), ..., F(n). Putem privi recursia ca pe un graf al dependențelor: mai multe muchii duc spre același nod, iar memorarea îl evaluează o singură dată. Bazele sunt F(0)=0 și F(1)=1; pentru n mai mare, tranziția adună cele două valori precedente. Exemplul numără apelurile efective pentru a face repetarea vizibilă. Suprapunerea explică avantajul reutilizării, dar nu este același lucru cu substructura optimă. Într-o împărțire precum sortarea prin interclasare, subproblemele sunt în principal distincte, deci un cache al rezultatelor nu elimină același tip de muncă redundantă.
+Subproblemele sunt suprapuse când aceeași instanță mai mică apare în mai multe ramuri ale recursiei. Calcularea repetată poate duce la timp exponențial, chiar dacă numărul subproblemelor distincte este mic. Memorarea fiecărui rezultat permite reutilizarea lui.
 
 ### Exemplu Python
 
@@ -1827,7 +1827,7 @@ Numără stările distincte când estimezi un algoritm recursiv de numărare sau
 
 ## Pagina 48. Memoization
 
-Memoizarea este implementarea de sus în jos a reutilizării subproblemelor: scrii o funcție recursivă, iar un cache reține rezultatul pentru fiecare combinație de argumente. La o cerere repetată, rezultatul se întoarce fără recalculare. Starea trebuie să includă tot ce influențează răspunsul, iar rezultatul nu trebuie să depindă de date globale care se schimbă. Exemplul numără drumuri într-o grilă, cu deplasări numai în jos sau la dreapta și câteva celule blocate. Starea este poziția (r,c); în afara grilei ori pe obstacol întoarcem zero, iar destinația contribuie cu un drum. Tranziția adună continuările celor două mutări. Coordonatele cresc strict, deci recursia se termină. Cache-ul evită reexplorarea aceleiași poziții atinse prin trasee diferite. Obstacolele sunt înghețate într-o închidere locală, astfel încât fiecare apel exterior are un cache independent și coerent.
+Memoizarea este o strategie top-down: funcția recursivă salvează rezultatul fiecărei stări și îl reutilizează la apelurile ulterioare. Se calculează numai stările accesate, dar recursia consumă stivă. Timpul depinde de numărul stărilor distincte și de costul tranzițiilor.
 
 ### Exemplu Python
 
@@ -1862,7 +1862,7 @@ Memoizarea este potrivită când obstacolele fac multe stări inaccesibile. Pent
 
 ## Pagina 49. Tabulation
 
-Tabularea calculează explicit stările în ordinea dependențelor, fără apeluri recursive. Pentru drumuri într-o grilă, dp[r][c] numără traseele de la colțul inițial până la celula curentă, folosind doar mutări în jos și la dreapta. O celulă liberă primește suma valorilor de sus și din stânga; un obstacol primește zero. Baza atribuie un singur drum celulei inițiale dacă este liberă. Parcurgerea liniilor de sus în jos și a coloanelor de la stânga la dreapta garantează că ambele dependențe sunt gata. Putem comprima tabelul într-un singur rând: înaintea actualizării, dp[c] este valoarea de sus, iar dp[c−1] a devenit deja valoarea din stânga. Acest invariant explică de ce actualizarea în loc este corectă. Economisirea memoriei pierde însă informația necesară reconstruirii directe a unui traseu complet.
+Tabularea este abordarea bottom-up: se completează un tabel în ordinea în care dependențele sunt deja calculate. Evită stiva recursivă și face explicită ordinea de procesare, dar poate calcula stări care nu sunt necesare. Ordinea corectă respectă dependențele recurenței.
 
 ### Exemplu Python
 
@@ -1894,7 +1894,7 @@ Pentru o grilă dreptunghiulară procesată integral, varianta iterativă evită
 
 ## Pagina 50. Rod Cutting
 
-În problema tăierii unei bare, cunoști prețul unei bucăți pentru fiecare lungime între 1 și n și vrei venitul maxim folosind întreaga bară. Presupunem lungimi întregi, bucăți repetabile și tăieri fără cost sau pierdere de material. Starea revenue[j] este cel mai bun venit pentru lungimea j, cu baza revenue[0]=0. Dacă prima bucată are lungimea i, rămâne o problemă identică de lungime j−i; candidatul este price[i]+revenue[j−i]. Comparăm toate lungimile i posibile, inclusiv j, care înseamnă să nu mai tăiem. Calculăm j crescător și memorăm alegerea câștigătoare pentru reconstrucție. Corectitudinea rezultă din enumerarea primei bucăți a oricărei soluții și din înlocuirea restului cu soluția sa optimă. Alegerea celui mai mare preț pe unitate nu este garantată: restul disponibil poate face acea decizie neavantajoasă.
+La problema tăierii unei bare, se caută împărțirea care maximizează venitul total pentru lungimea dată. Recurența încearcă fiecare prim segment și adaugă venitul optim pentru rest; memorarea evită repetarea acelorași lungimi. Soluția arată cum o alegere locală nu trebuie confundată cu una optimă global.
 
 ### Exemplu Python
 
@@ -1933,7 +1933,7 @@ Modelul ajută la împărțirea materialelor în lungimi vandabile când nu exis
 
 ## Pagina 51. Longest Common Subsequence
 
-O subsecvență păstrează ordinea elementelor, dar permite eliminări între ele; nu trebuie confundată cu un subșir contiguu. LCS caută lungimea maximă a unei subsecvențe comune a două secvențe. Starea dp[i][j] descrie prefixele de lungimi i și j. Dacă unul este gol, răspunsul este zero. Când ultimele caractere coincid, putem extinde o soluție pentru prefixele fără ele: dp[i−1][j−1]+1. Altfel, cel puțin unul dintre ultimele caractere nu participă la o soluție comună, deci alegem maximul dintre dp[i−1][j] și dp[i][j−1]. Parcurgerea crescătoare a indicilor satisface dependențele. Pentru reconstrucție pornim din colțul final și urmărim deciziile înapoi. Pot exista mai multe soluții optime; alegerea consecventă între egalități produce una dintre ele, nu neapărat singura sau prima lexicografic.
+Cea mai lungă subsecvență comună găsește cea mai lungă secvență păstrată în aceeași ordine în două șiruri, fără a cere poziții consecutive. Tabelul compară prefixe: la caractere egale extinde soluția diagonală, iar altfel păstrează maximul celor două variante. Pentru lungimi m și n, timpul este O(mn).
 
 ### Exemplu Python
 
@@ -1971,7 +1971,7 @@ LCS poate identifica elemente păstrate între versiuni de text sau secvențe bi
 
 ## Pagina 52. Matrix Chain Multiplication
 
-Înmulțirea matricilor este asociativă, dar costul intermediar depinde de parantezare. Pentru matrici compatibile cu dimensiuni p₀×p₁, p₁×p₂ și așa mai departe, înmulțirea unei matrici a×b cu una b×c cere abc înmulțiri scalare în algoritmul clasic. Starea cost[i][j] este costul minim pentru produsul matricilor de la i la j, fără schimbarea ordinii lor. O singură matrice are cost zero. Alegând ultima separare după k, combinăm două subproduse optime și adăugăm p[i]·p[k+1]·p[j+1]. Încercăm fiecare k și păstrăm minimul. Calculăm intervalele în ordine crescătoare a lungimii, fiindcă fiecare candidat folosește intervale mai scurte. Orice parantezare are o ultimă înmulțire, deci enumerarea separărilor acoperă toate posibilitățile. Exemplul găsește doar planul, fără să construiască sau să înmulțească efectiv matricile.
+Înmulțirea înlănțuită a matricilor caută plasarea parantezelor cu cel mai mic număr de operații scalare, fără a schimba ordinea matricilor. Recurența încearcă fiecare punct de separare și combină costurile optime ale intervalelor. Programarea dinamică reduce o căutare exponențială la Θ(n³) timp și Θ(n²) memorie.
 
 ### Exemplu Python
 
@@ -2009,7 +2009,7 @@ Folosește planificarea înaintea unui lanț de produse matriciale dense când c
 
 ## Pagina 53. Greedy Algorithms
 
-Un algoritm greedy ia o decizie locală și nu o mai revizuiește. Avantajul este simplitatea, dar corectitudinea cere o proprietate de schimb: o soluție optimă poate fi transformată astfel încât să înceapă cu alegerea propusă, fără pierderea calității. Exemplul folosește rucsacul fracționar. Fiecare obiect are valoare și greutate pozitive, iar orice fracție poate fi luată proporțional. Sortăm după valoare pe unitatea de greutate și umplem capacitatea în această ordine. Dacă o soluție folosește material cu densitate mică în timp ce material mai valoros rămâne disponibil, schimbarea unei greutăți egale nu scade valoarea. Repetarea schimbului justifică strategia. Argumentul depinde esențial de fracționare. La rucsacul 0/1, unde un obiect este luat integral sau deloc, schimbul poate încălca fezabilitatea și aceeași regulă poate eșua.
+Un algoritm greedy face la fiecare pas alegerea locală care pare cea mai bună și nu o revizuiește. El este corect numai când structura problemei justifică faptul că o alegere optimă local poate conduce la o soluție globală optimă. Demonstrația proprietății greedy este esențială, nu intuiția singură.
 
 ### Exemplu Python
 
@@ -2047,7 +2047,7 @@ Strategia este utilă pentru alocarea unei resurse perfect divizibile, cu valoar
 
 ## Pagina 54. Activity Selection
 
-Selecția activităților cere cel mai mare număr de intervale care nu se suprapun pe aceeași resursă. Presupunem intervale de durată pozitivă, fără ponderi, cu convenția [start, finish): o activitate poate începe exact când alta se termină. Sortăm după terminare și alegem prima activitate compatibilă cu ultima selectată. De ce nu după început sau durată? Activitatea care se termină cel mai devreme lasă cel puțin la fel de mult loc pentru viitor ca prima activitate din orice soluție optimă. O putem înlocui pe aceasta fără să stricăm compatibilitatea celor rămase. După alegere, problema rămasă are aceeași formă, deci repetăm argumentul. Exemplul compară răspunsul greedy cu o enumerare exhaustivă mică. Această verificare oferă un control practic, dar demonstrația prin schimb este cea care justifică algoritmul pentru orice intrare admisă.
+Problema selectării activităților cere alegerea unui număr maxim de intervale fără suprapunere. Alegând repetat activitatea compatibilă care se termină cel mai devreme, rămâne cât mai mult timp pentru celelalte. Pentru această problemă, argumentul de schimb demonstrează că strategia greedy este optimă.
 
 ### Exemplu Python
 
@@ -2085,7 +2085,7 @@ Pentru programarea cât mai multor întâlniri într-o sală, selecția cere O(n
 
 ## Pagina 55. Huffman Coding
 
-Codarea Huffman atribuie simbolurilor coduri binare de lungimi diferite, minimizând suma frecvență × lungime dintre codurile prefix binare pentru frecvențele date. Un cod prefix nu este începutul altui cod, deci un flux poate fi decodat fără separatori între simboluri. Modelul este un arbore: simbolurile sunt frunze, iar muchiile spre stânga și dreapta adaugă biții 0 și 1. Construim arborele de jos în sus, unind repetat cele două frecvențe minime și reinserând suma într-un min-heap. Există un arbore optim în care două simboluri cu frecvențe minime sunt frunze surori la adâncime maximă; contractarea lor reduce problema și justifică alegerea greedy. Exemplul folosește un contor pentru departajarea frecvențelor egale și tratează separat alfabetul cu un singur simbol. Codurile exacte pot varia la egalități, fără să se schimbe costul optim.
+Codarea Huffman construiește coduri de lungimi variabile, prefix-free, astfel încât caracterele frecvente primesc coduri mai scurte. Algoritmul unește repetat cele două frecvențe minime într-un arbore. Rezultă un cod cu lungime totală minimă pentru frecvențele date, util la comprimare fără pierderi.
 
 ### Exemplu Python
 
@@ -2136,7 +2136,7 @@ Huffman este util când simbolurile au frecvențe inegale și distribui și dic�
 
 ## Pagina 56. Când Greedy nu funcționează
 
-O strategie greedy poate părea convingătoare și totuși să rateze optimul. Pentru monede cu valori 1, 3 și 4, alegerea repetată a celei mai mari monede admise produce 4+1+1 pentru suma 6. Soluția 3+3 folosește mai puține monede. Contraexemplul arată că optimizarea deciziei imediate nu garantează un rest convenabil. Programarea dinamică păstrează toate alternativele relevante: dp[s] este numărul minim de monede pentru suma s. Baza este dp[0]=0, iar o sumă încă imposibilă are valoarea infinit. Pentru fiecare monedă c≤s comparăm 1+dp[s−c]. Calculăm s crescător, deoarece valorile monedelor sunt strict pozitive. Orice soluție are o ultimă monedă; enumerarea acesteia și optimalitatea restului justifică recurența. Exemplul reconstruiește și monedele, presupunând disponibilitate nelimitată pentru fiecare valoare.
+O alegere greedy nu este întotdeauna optimă, deoarece cea mai bună decizie imediată poate bloca o combinație globală mai bună. De exemplu, un sistem de monede arbitrar poate necesita mai multe monede decât o combinație care începe cu o valoare mai mică. Trebuie demonstrată proprietatea greedy sau folosită o metodă precum programarea dinamică.
 
 ### Exemplu Python
 
@@ -2178,7 +2178,7 @@ Pentru puncte de recompensă sau monede nenormate, DP găsește minimul în O(Sk
 
 ## Pagina 57. Amortized Analysis
 
-Analiza amortizată măsoară costul total al unei secvențe de operații și îl distribuie între ele. Nu este o medie probabilistică: garanția trebuie să țină pentru orice secvență admisă. Într-un tablou dinamic, o inserare obișnuită scrie un element, dar când capacitatea se umple trebuie alocat un tablou mai mare și copiate elementele existente. Dacă dublăm capacitatea, costurile copierilor sunt 1, 2, 4, 8 și așa mai departe. Suma lor pentru n inserări este mai mică decât 2n, deci împreună cu scrierile obținem O(n) cost total și O(1) cost amortizat pe inserare. O inserare individuală rămâne O(n). Exemplul simulează explicit capacitatea și numără mutările; nu pretinde că reproduce politica exactă a listelor Python. Creșterea capacității cu o singură poziție ar genera în schimb un total pătratic de copieri.
+Analiza amortizată estimează costul mediu pe operație pentru orice secvență, fără ipoteze probabilistice. O operație rară și scumpă poate fi compensată de multe operații ieftine; metodele agregată, contabilă și potențială formalizează acest lucru. Rezultatul oferă o limită per operație pe termen lung.
 
 ### Exemplu Python
 
@@ -2221,7 +2221,7 @@ Analiza explică de ce adăugările la final sunt eficiente în loturi, dar nu g
 
 ## Pagina 58. Augmenting Data Structures
 
-Augmentarea adaugă informație unei structuri existente pentru a susține interogări noi, fără să schimbe regulile de bază. Într-un arbore de căutare, putem stoca size[x], numărul nodurilor din subarborele cu rădăcina x. Pentru un nod absent dimensiunea este zero, iar pentru un nod real este 1+size[left]+size[right]. Această formulă locală permite actualizarea după inserări, ștergeri și rotații. La o rotație, vechiul părinte trebuie recalculat înaintea noului părinte, deoarece al doilea depinde de primul. Celelalte subarbori nu își schimbă conținutul, iar subarborele rotit păstrează aceeași dimensiune totală. Exemplul prezintă doar rotația unei rădăcini augmentate, fără legături către părinți sau algoritm complet de echilibrare. Corectitudinea metadatelor este verificată independent prin numărarea reală a nodurilor, nu prin citirea dimensiunilor deja stocate.
+O structură augmentată păstrează în fiecare nod informații suplimentare pentru a răspunde eficient la întrebări noi. Informația trebuie actualizată corect la inserări, ștergeri și reechilibrări, de obicei din datele copiilor. Augmentarea accelerează interogările, dar mărește costul și complexitatea actualizărilor.
 
 ### Exemplu Python
 
@@ -2268,7 +2268,7 @@ Dimensiunile susțin ulterior selectarea după rang într-un clasament. Rotația
 
 ## Pagina 59. Order-Statistic Trees
 
-Un arbore de statistici de ordine răspunde la două întrebări: ce cheie ocupă poziția k în ordinea sortată și câte chei preced o cheie dată? Stocăm în fiecare nod dimensiunea subarborelui său. Folosim ranguri de la unu și chei distincte. Dacă subarborele stâng are l noduri, rădăcina are poziția l+1. Pentru select(k), coborâm la stânga când k≤l, returnăm rădăcina când k=l+1, iar la dreapta căutăm poziția k−l−1. Pentru rang, adunăm dimensiunea stângă și rădăcina ori de câte ori coborâm la dreapta. Invariantul este că eliminăm doar chei despre care știm sigur că preced sau urmează ținta. Exemplul construiește static un arbore echilibrat și implementează interogările; nu oferă actualizări dinamice. Garanția logaritmică la actualizări necesită separat echilibrare și întreținerea dimensiunilor.
+Un arbore de statistici de ordine augmentă un arbore echilibrat cu mărimea fiecărui subarbore. Aceste mărimi permit găsirea elementului de rang i sau a rangului unei chei în O(log n). Actualizarea informației la rotații păstrează eficiența operațiilor.
 
 ### Exemplu Python
 
@@ -2324,7 +2324,7 @@ Pentru un clasament static, construirea exemplului din n chei sortate costă O(n
 
 ## Pagina 60. Interval Trees
 
-Un arbore de intervale caută rapid un interval care se suprapune cu o interogare. Folosim intervale închise [low, high], deci atingerea într-un capăt contează ca suprapunere: a.low≤b.high și b.low≤a.high. Nodurile respectă ordinea după capătul stâng și stochează max_high, cel mai mare capăt drept din întregul subarbore. Dacă intervalul curent nu se suprapune și subarborele stâng are max_high mai mic decât începutul interogării, îl putem exclude complet. Altfel coborâm la stânga. Dacă acolo nu există suprapunere, un interval care justifică maximul începe după finalul interogării; ordinea cheilor exclude atunci și ramura dreaptă. Astfel căutarea poate urmări un singur drum. Exemplul construiește static o structură echilibrată și verifică rezultatele prin scanare. Pentru actualizări dinamice sunt necesare echilibrare și recalcularea maximelor, inclusiv după rotații.
+Un arbore de intervale stochează intervale într-un arbore de căutare augmentat cu limita maximă din fiecare subarbore. Această valoare permite eliminarea rapidă a subarborilor care nu pot intersecta intervalul căutat. Interogarea găsește un interval care se suprapune în O(log n) pentru structurarea standard.
 
 ### Exemplu Python
 
@@ -2376,7 +2376,7 @@ Pentru detectarea unui conflict între rezervări, construirea statică după so
 
 ## Pagina 61. B-Trees
 
-Când un index nu încape în memoria rapidă, problema nu mai este doar câte comparații facem, ci câte blocuri trebuie citite. Un B-tree grupează mai multe chei sortate într-un nod, asemenea unui indicator cu mai multe direcții. Între două chei consecutive se află un interval de valori, iar copilul corespunzător conține numai acel interval. Căutarea compară cheia dorită cu separatorii nodului: dacă o găsește, se oprește; altfel coboară în singurul copil posibil. Invarianta intervalelor garantează că niciun alt copil nu poate conține rezultatul. Toate frunzele au aceeași adâncime, iar nodurile au limite de ocupare, deci arborele rămâne scund. Pentru grad minim t, un nod ne-rădăcină are între t−1 și 2t−1 chei. Exemplul construiește un arbore valid cu t=2 și ilustrează exclusiv căutarea multi-cale; inserarea cu divizarea nodurilor nu este implementată.
+Un B-tree este un arbore de căutare cu mulți copii per nod, proiectat să reducă numărul de accesări la disc. Nodurile sunt menținute suficient de pline, iar toate frunzele au aceeași adâncime. Înălțimea mică face B-tree-urile potrivite pentru baze de date și fișiere mari.
 
 ### Exemplu Python
 
@@ -2413,7 +2413,7 @@ Folosește ideea pentru a înțelege indexurile bazelor de date, presupunând ch
 
 ## Pagina 62. Costul accesului la memorie
 
-Două programe cu același număr de operații pot avea durate diferite dacă unul accesează repetat date apropiate, iar celălalt sare între regiuni îndepărtate. Memoria se transferă pe blocuri, nu neapărat câte un element. Modelul mental este o masă mică de lucru: când aduci o cutie, merită să folosești mai multe obiecte din ea înainte să o înlocuiești. Localitatea spațială înseamnă acces la vecini; localitatea temporală înseamnă reutilizare rapidă. Exemplul simulează explicit un cache cu un singur bloc pentru o matrice liniarizată pe rânduri. Parcurgerea pe coloane produce aceleași valori și aceeași sumă, dar schimbă mai des blocul activ. Numărarea este corectă deoarece fiecare acces compară indicele blocului cerut cu cel rezident și taxează exact înlocuirile. Este un model pedagogic determinist, nu o măsurătoare a cache-ului procesorului sau a organizării interne a listelor Python.
+Accesarea memoriei nu are același cost la toate nivelurile: cache-ul este rapid și mic, iar memoria principală și stocarea sunt mai lente. Algoritmii care accesează date apropiate și secvențial profită de localitatea cache-ului și reduc transferurile costisitoare. De aceea, numărul operațiilor abstracte nu descrie întotdeauna viteza reală.
 
 ### Exemplu Python
 
@@ -2449,7 +2449,7 @@ Localitatea contează la prelucrarea imaginilor și a tabelelor mari. Presupunem
 
 ## Pagina 63. Disjoint Sets
 
-Să presupunem că primim succesiv legături între persoane și vrem să știm dacă două persoane aparțin deja aceluiași grup. Nu avem nevoie de lista tuturor drumurilor, ci de o partiționare în mulțimi disjuncte. Fiecare element primește inițial propria mulțime. O pădure de arbori reprezintă grupurile: rădăcina este reprezentantul, iar fiecare nod indică un părinte. Operația find urcă până la un nod care este propriul părinte. Operația union leagă două rădăcini diferite și unește grupurile. Corectitudinea vine din invariantă: două elemente au aceeași rădăcină exact când aparțin aceleiași componente construite din legăturile procesate. Legarea rădăcinilor păstrează fiecare grup vechi întreg și adaugă numai conexiunea cerută. Exemplul folosește intenționat varianta simplă, fără echilibrare sau comprimare, pentru a face vizibil mecanismul. Reprezentantul este o etichetă internă, nu neapărat cel mai mic element al grupului.
+Disjoint-set menține o colecție de mulțimi disjuncte și oferă Find pentru identificarea reprezentantului și Union pentru combinare. Reprezentarea prin pădure de arbori permite gruparea elementelor fără a lista repetat membrii. Este folosită, de exemplu, pentru a detecta componentele unui graf.
 
 ### Exemplu Python
 
@@ -2488,7 +2488,7 @@ Aplică structura la conectivitate incrementală în rețele neorientate, când 
 
 ## Pagina 64. Path Compression și Union by Rank
 
-Varianta simplă a mulțimilor disjuncte poate forma lanțuri lungi. Două reguli locale reduc costul operațiilor repetate. Union by rank atașează rădăcina cu rang mai mic sub cea cu rang mai mare; la egalitate alege una și îi crește rangul cu unu. Rangul este o limită pentru înălțime, nu dimensiunea mulțimii. Path compression scurtează traseul după find: toate nodurile vizitate ajung să indice direct rădăcina găsită. Modelul mental este refacerea indicatoarelor după prima călătorie lungă. Comprimarea nu mută elemente între mulțimi, fiindcă noul părinte era deja strămoșul lor; unirea continuă să lege numai rădăcini. De aceea ambele optimizări păstrează reprezentarea corectă a partiției. După comprimare, rangul nu se recalculează ca înălțime exactă. Combinația oferă un cost amortizat extrem de mic, exprimat prin inversa funcției Ackermann, fără să promită timp constant pentru fiecare apel izolat.
+Union by rank atașează arborele mai puțin înalt sub cel mai înalt, iar path compression leagă nodurile vizitate direct de rădăcină. Împreună, aceste optimizări fac operațiile aproape constante amortizat, cu factorul invers Ackermann α(n). Ele accelerează mult secvențe mari de Find și Union.
 
 ### Exemplu Python
 
@@ -2536,7 +2536,7 @@ Folosește aceste optimizări în Kruskal sau pentru multe întrebări de conect
 
 ## Pagina 65. Alegerea structurii potrivite
 
-Alegerea structurii începe cu operațiile cerute, nu cu numele celei mai sofisticate structuri cunoscute. Dacă procesăm cereri în ordinea sosirii și vrem să respingem duplicatele încă în așteptare, avem două întrebări diferite: care cerere urmează și dacă un identificator este deja prezent? O coadă răspunde primei întrebări, iar o mulțime răspunde celei de-a doua. Modelul mental este un ghișeu cu un registru al persoanelor aflate la rând. Menținem invarianta că mulțimea conține exact identificatorii din coadă. La sosire adăugăm identificatorul în ambele structuri numai dacă lipsește; la procesare îl eliminăm din ambele. Această sincronizare garantează ordinea FIFO și absența duplicatelor simultane. După procesare, același identificator poate intra din nou, conform cerinței. O singură listă ar fi mai simplă aparent, dar verificarea apartenenței și eliminarea din față ar necesita deplasări sau scanări repetate.
+Alegerea structurii de date pornește de la operațiile și garanțiile necesare, nu doar de la familiaritate. Hash table, arbore, listă și heap favorizează tipare diferite de căutare, ordine și actualizare. Evaluarea timpului, memoriei și constrângerilor conduce la o alegere potrivită.
 
 ### Exemplu Python
 
@@ -2580,7 +2580,7 @@ Combinația este utilă într-o coadă locală de sarcini cu identificatori hash
 
 ## Pagina 66. Ce este un graf?
 
-Un graf descrie obiecte și relațiile dintre ele. Vârfurile pot fi stații, iar muchiile legături directe. Prima decizie este dacă relația are direcție: un drum cu sens unic devine arc orientat, pe când o legătură neorientată poate fi parcursă în ambele sensuri. A doua decizie este dacă muchiile au costuri. Fără ponderi, numărăm pașii; cu ponderi, însumăm costurile, care pot exprima timp sau distanță. Lista de adiacență stochează vecinii fiecărui vârf și este naturală când există puține legături. Matricea de adiacență rezervă o celulă pentru fiecare pereche și permite verificarea directă a unei relații. Exemplul construiește un graf simplu neorientat și include un vârf izolat. Adăugarea ambelor sensuri este mecanismul care reprezintă aceeași muchie la fiecare capăt. Astfel, suma gradelor este de două ori numărul muchiilor, deoarece fiecare legătură este numărată exact la cele două extremități.
+Un graf modelează obiecte ca vârfuri și relațiile dintre ele ca muchii. Poate fi orientat sau neorientat, ponderat sau neponderat, iar reprezentarea prin liste de adiacență ori matrice schimbă costurile operațiilor. Grafurile descriu rețele, dependențe și multe alte probleme.
 
 ### Exemplu Python
 
@@ -2613,7 +2613,7 @@ Modelează astfel hărți sau relații între entități, precizând dinainte or
 
 ## Pagina 67. Breadth-First Search
 
-Cum găsim numărul minim de legături dintre un punct de plecare și celelalte vârfuri? Breadth-First Search explorează graful în straturi: întâi sursa, apoi vecinii aflați la un pas, apoi cei aflați la doi pași. O coadă FIFO păstrează această ordine. Când descoperim un vecin nou, îi atribuim distanța vârfului curent plus unu, îi memorăm părintele și îl introducem în coadă. Marcarea se face atunci, nu la extragere, pentru a evita introduceri repetate. Corectitudinea se bazează pe faptul că toate vârfurile de la distanța d sunt extrase înaintea celor de la distanța d+1. Dacă ar exista un drum mai scurt spre vecin, predecesorul său de pe acel drum ar fi fost procesat deja. Părinții permit reconstruirea unui drum minim, nu neapărat a singurului. BFS minimizează numărul de muchii în grafuri neponderate; costuri diferite pe muchii cer alt algoritm.
+BFS explorează graful în straturi, folosind o coadă pentru a procesa întâi vârfurile descoperite mai devreme. În graf neponderat, găsește distanțele minime în număr de muchii de la sursă și costă O(V+E) cu liste de adiacență. Marcarea la descoperire previne procesarea repetată.
 
 ### Exemplu Python
 
@@ -2653,7 +2653,7 @@ BFS este potrivit pentru numărul minim de transferuri sau mutări când fiecare
 
 ## Pagina 68. Depth-First Search
 
-Depth-First Search răspunde unei alte nevoi: explorarea sistematică a tuturor posibilităților accesibile, continuând cât mai adânc înainte de întoarcere. Modelul mental este un explorator care urmează un coridor până la capăt și apoi revine la ultima intersecție neterminată. La intrarea într-un vârf îl marcăm, iar pentru fiecare vecin încă nevizitat lansăm aceeași procedură. Marcajul împiedică buclele infinite și vizitările repetate. Corectitudinea explorării rezultă din faptul că fiecare muchie care pleacă dintr-un vârf vizitat este examinată; un vârf accesibil rămas nevizitat ar avea pe un drum către el o primă muchie spre un nod nevizitat, contradicție. Pentru întregul graf, pornim o nouă căutare din fiecare nod încă nevizitat. Exemplul este orientat și arată atât ordinea intrării, cât și ordinea terminării. DFS nu garantează drumuri minime. În grafuri neorientate, interpretarea unei muchii către părinte cere atenție suplimentară, mai ales la detectarea ciclurilor.
+DFS explorează cât mai adânc o ramură înainte de a reveni, folosind recursie sau o stivă. Marcajele de vizitare împiedică buclele infinite în grafuri cu cicluri. Timpul este O(V+E), iar arborele de căutare dezvăluie structura conexiunilor.
 
 ### Exemplu Python
 
@@ -2692,7 +2692,7 @@ Folosește DFS pentru explorarea dependențelor, componente și algoritmi bazaț
 
 ## Pagina 69. Proprietățile DFS
 
-DFS produce mai mult decât o ordine de vizitare: momentele intrării și ieșirii descriu relațiile de ascendență. La intrarea într-un vârf îl colorăm gri; la terminare devine negru. Un nod alb nu a fost descoperit. Intervalele dintre intrare și ieșire sunt fie disjuncte, fie incluse unul în altul, deoarece apelurile recursive se închid în ordine inversă deschiderii lor. Un descendent se află astfel în interiorul intervalului strămoșului. Într-un graf orientat, o muchie către un nod gri revine la un strămoș încă activ și dovedește un ciclu: drumul din arbore până la nodul curent, urmat de acea muchie, închide circuitul. O muchie către un nod negru nu dovedește singură un ciclu. Exemplul verifică timpii și identifică o muchie de întoarcere. Pentru grafuri neorientate simple trebuie ignorată muchia inversă spre părinte; la muchii paralele este necesară identificarea muchiei, nu doar a părintelui.
+În DFS, muchiile și nodurile se clasifică după momentele de descoperire și finalizare. În graf orientat, muchiile înapoi indică existența unui ciclu, iar timpii de finalizare susțin sortarea topologică. Proprietățile depind de definițiile temporale și de tipul grafului.
 
 ### Exemplu Python
 
@@ -2732,7 +2732,7 @@ Timpii DFS ajută la verificarea ascendenței, detectarea ciclurilor și pregăt
 
 ## Pagina 70. Topological Sort
 
-Cum ordonăm sarcini când o sarcină trebuie terminată înaintea alteia? Reprezentăm cerința „u înainte de v” prin arcul u→v. O ordine topologică pune fiecare sursă înaintea destinației sale. Algoritmul lui Kahn numără gradele de intrare și pornește cu toate nodurile fără predecesori. Extrage un asemenea nod, îl adaugă rezultatului și elimină conceptual arcele sale, micșorând gradele vecinilor. Invarianta este că gradul curent numără exact predecesorii neprocesați. Prin urmare, orice nod introdus în rezultat are deja toate condițiile satisfăcute. Într-un graf orientat aciclic există întotdeauna un nod cu grad de intrare zero în partea rămasă; altfel urmărirea predecesorilor ar produce un ciclu. Dacă procesăm mai puține noduri decât există în graf, un ciclu împiedică ordonarea completă. Ordinea nu este neapărat unică: sarcinile independente pot fi permutate. Exemplul testează atât un plan valid, cât și refuzul explicit al unui ciclu.
+Sortarea topologică ordonează vârfurile unui DAG astfel încât fiecare muchie să meargă de la un element anterior la unul ulterior. Se poate obține prin ordinea inversă a finalizării în DFS sau prin eliminarea repetată a vârfurilor cu grad de intrare zero. Dacă există ciclu, o asemenea ordine nu există.
 
 ### Exemplu Python
 
@@ -2776,7 +2776,7 @@ Aplică sortarea topologică la etape de construire sau cursuri cu prerechizite.
 
 ## Pagina 71. Strongly Connected Components
 
-Într-un graf orientat, accesibilitatea într-un singur sens nu înseamnă că două noduri aparțin aceleiași componente tare conexe. Cerința este reciprocă: din fiecare se poate ajunge în celălalt prin drumuri orientate. Kosaraju găsește aceste grupuri prin două parcurgeri DFS. Prima reține nodurile în ordinea terminării. Apoi inversăm fiecare arc și pornim noi explorări în ordinea inversă a terminărilor. Modelul mental este separarea unor regiuni cu circulație internă completă, legate între ele numai într-un sens la nivelul grupurilor. Graful obținut prin contractarea componentelor este aciclic. Ordinea primei treceri selectează în a doua trecere o componentă care nu poate scăpa spre componente încă neatribuite în graful transpus. În interior, inversarea arcelor păstrează accesibilitatea reciprocă, deci explorarea cuprinde întreaga componentă și numai pe ea. Exemplul verifică suplimentar definiția directă, calculând accesibilitatea pentru fiecare nod, nu doar comparând niște etichete arbitrare.
+Componentele tare conexe grupează vârfurile unui graf orientat care se pot ajunge reciproc. Algoritmii precum Kosaraju folosesc DFS, timpii de finalizare și graful transpus pentru a identifica aceste grupuri în O(V+E). Comprimarea fiecărei componente produce un DAG.
 
 ### Exemplu Python
 
@@ -2827,7 +2827,7 @@ Componentele tare conexe identifică dependențe circulare și regiuni cu deplas
 
 ## Pagina 72. Minimum Spanning Tree
 
-Vrem să conectăm toate localitățile cu cabluri, plătind cât mai puțin, fără să cerem ca traseele dintre anumite perechi să fie cele mai scurte. Un arbore de acoperire folosește toate vârfurile, este conex și nu are cicluri; pentru V vârfuri are V−1 muchii. Minimum Spanning Tree minimizează suma ponderilor între acești arbori. Nu trebuie confundat cu un arbore de drumuri minime pornit dintr-o sursă. Ideea algoritmilor eficienți este să adauge muchii sigure: o muchie de cost minim care traversează o tăietură ce nu separă nicio muchie deja aleasă poate extinde o soluție optimă parțială. Argumentul de schimb înlocuiește într-un arbore optim o muchie cel puțin la fel de scumpă. Egalitățile de cost pot produce mai mulți arbori optimi. Exemplul mic enumeră toate combinațiile posibile ca să arate exact ce se minimizează și cum se respinge un ciclu, fără să pretindă că enumerarea este eficientă.
+Un arbore parțial de cost minim conectează toate vârfurile unui graf neorientat ponderat cu suma greutăților minimă și fără cicluri. Proprietățile de tăietură și ciclu justifică alegeri sigure ale muchiilor. Problema modelează, de exemplu, conectarea unei rețele la cost redus.
 
 ### Exemplu Python
 
@@ -2869,7 +2869,7 @@ MST modelează infrastructură comună într-un graf neorientat, conex, cu costu
 
 ## Pagina 73. Proprietatea tăieturii
 
-O tăietură împarte vârfurile în două mulțimi nevide, S și complementul său. O muchie traversează tăietura dacă are câte un capăt de fiecare parte. Presupunem că muchiile deja alese pot fi incluse într-un arbore optim și că niciuna nu traversează această tăietură. Atunci o muchie de pondere minimă dintre cele care o traversează este sigură: există un arbore optim care conține și selecția anterioară, și această muchie. De ce? Dacă un arbore optim nu o conține, adăugarea ei creează un ciclu. Pe drumul alternativ există o altă muchie care traversează tăietura. Eliminarea aceleia reface un arbore, fără cost mai mare. Muchia eliminată nu era deja aleasă, deoarece tăietura respectă selecția. La egalitate de ponderi putem alege oricare muchie minimă; nu rezultă că toate apar în fiecare arbore optim. Exemplul expune concret schimbul dintre doi arbori optimi diferiți.
+O tăietură împarte vârfurile în două grupuri, iar muchiile care o traversează leagă grupurile. Muchia minimă care traversează o tăietură respectată de muchiile deja alese este sigură pentru un arbore parțial minim. Proprietatea oferă baza corectitudinii algoritmilor Kruskal și Prim.
 
 ### Exemplu Python
 
@@ -2916,7 +2916,7 @@ Proprietatea justifică pașii lacomi din Prim și Kruskal, nu alegerea oricăre
 
 ## Pagina 74. Algoritmul Kruskal
 
-Kruskal construiește o rețea minimă pornind de la componente separate și examinând muchiile în ordine crescătoare a costului. Dacă extremitățile unei muchii sunt deja conectate prin selecția curentă, adăugarea ar crea un ciclu și o respingem. Altfel o acceptăm și unim componentele. Mulțimile disjuncte răspund rapid la această întrebare fără să reconstruim drumuri. Pentru corectitudine, privim tăietura care separă una dintre componentele curente de restul vârfurilor. Muchia acceptată este una dintre cele mai ieftine care o traversează: toate muchiile mai ieftine au fost deja examinate și nu mai pot conecta componente distincte. Proprietatea tăieturii o face sigură, deci fiecare acceptare păstrează posibilitatea completării la o soluție optimă. La costuri egale pot exista alegeri diferite, toate corecte. După V−1 acceptări într-un graf conex avem arborele minim. Dacă nu putem ajunge la acest număr, rezultatul este o pădure minimă de acoperire.
+Kruskal sortează muchiile crescător și adaugă o muchie dacă unește două componente diferite. Structura disjoint-set detectează eficient ciclurile, iar proprietatea tăieturii justifică fiecare alegere. Timpul este O(E log E), dominat de sortarea muchiilor.
 
 ### Exemplu Python
 
@@ -2961,7 +2961,7 @@ Kruskal este convenabil când ai deja o listă de legături candidate, mai ales 
 
 ## Pagina 75. Algoritmul Prim
 
-Prim crește un singur arbore, în loc să unească permanent componente împrăștiate. Pornim dintr-un vârf și păstrăm muchiile care leagă arborele curent de exterior. Alegem mereu cea mai ieftină legătură disponibilă către un nod nou, apoi adăugăm muchiile acelui nod. O coadă de priorități implementează eficient alegerea minimului. În varianta leneșă din exemplu, heap-ul poate conține și muchii devenite inutile: dacă destinația este deja în arbore, le ignorăm la extragere. Corectitudinea vine direct din proprietatea tăieturii, cu S egal mulțimii vârfurilor deja incluse. Minimul valid extras traversează această tăietură și este sigur pentru un arbore minim. Ponderile egale nu strică argumentul, dar pot schimba arborele final. Prim nu acumulează distanțe de la sursă, spre deosebire de Dijkstra; prioritatea este costul unei singure muchii de conectare. Dacă graful este deconectat, o singură pornire acoperă numai componenta sursei.
+Prim crește un singur arbore, adăugând mereu muchia cea mai ieftină care îl conectează la un vârf din afară. O coadă cu priorități gestionează costurile minime, iar proprietatea tăieturii justifică alegerea. Timpul depinde de reprezentare și implementarea cozii.
 
 ### Exemplu Python
 
@@ -3002,7 +3002,7 @@ Prim este potrivit când rețeaua este disponibilă prin liste de vecini și vre
 
 ## Pagina 76. Shortest Path Problems
 
-Problema unui drum minim cere un traseu al cărui cost total este suma ponderilor muchiilor și este cât mai mic. Sursa, destinația și sensul arcelor contează: un drum bun într-un sens poate să nu existe invers. Distanța de la sursă la ea însăși este inițial zero, iar spre nodurile încă inaccesibile folosim infinit. Operația fundamentală este relaxarea: pentru arcul u→v comparăm estimarea lui v cu estimarea lui u plus costul arcului. Dacă traseul prin u este mai ieftin, actualizăm distanța și părintele lui v. Fiecare valoare finită astfel obținută corespunde unui traseu real, deci nu inventăm costuri imposibile. În absența ciclurilor negative accesibile, algoritmii potriviți repetă sau ordonează relaxările până când obțin minimul. Exemplul arată pe un graf mic de ce un drum cu mai multe muchii poate fi mai ieftin. Ordinea aleasă aici este validă pentru acest DAG, nu pentru orice graf.
+Problema drumurilor minime caută costul minim al unei căi între vârfuri, cu sau fără sursă fixă. Muchiile pot avea ponderi negative, însă un ciclu negativ accesibil face distanța nedefinită pentru vârfurile atinse. Alegerea algoritmului depinde de semnul ponderilor și de structura grafului.
 
 ### Exemplu Python
 
@@ -3039,7 +3039,7 @@ Alege BFS pentru costuri egale, Dijkstra pentru ponderi nenegative, Bellman-Ford
 
 ## Pagina 77. Algoritmul Dijkstra
 
-Dijkstra găsește drumuri minime dintr-o sursă când toate ponderile sunt nenegative. Păstrăm distanțe provizorii și extragem dintr-un heap nodul cu cea mai mică estimare. Relaxăm apoi arcele sale. Modelul mental este o frontieră care înaintează în ordinea costului deja parcurs, nu în ordinea numărului de pași. De ce putem fixa minimul extras? Dacă un drum mai bun ar trece printr-un nod încă nefixat, prima sa ieșire din regiunea fixată ar fi oferit deja o estimare cel mult egală cu acel drum. Nenegativitatea împiedică restul drumului să reducă ulterior costul, contrazicând alegerea minimului. În implementarea fără operație de micșorare a cheii introducem o intrare nouă la fiecare îmbunătățire. Intrările vechi rămân în heap, dar sunt ignorate când costul extras diferă de distanța curentă. Exemplul creează intenționat o asemenea intrare învechită. O muchie negativă invalidează justificarea, chiar dacă unele teste par să funcționeze.
+Dijkstra menține distanțe estimate și finalizează repetat vârful cu estimarea minimă, relaxând muchiile sale. Este corect când ponderile muchiilor sunt nenegative; ponderi negative pot invalida o distanță deja finalizată. Cu o coadă cu priorități, complexitatea uzuală este O((V+E) log V).
 
 ### Exemplu Python
 
@@ -3084,7 +3084,7 @@ Dijkstra modelează rute cu timp sau distanță nenegativă, inclusiv cost zero.
 
 ## Pagina 78. Algoritmul Bellman-Ford
 
-Bellman-Ford permite muchii negative, dar trebuie să distingă un traseu ieftin de un cost care poate scădea fără limită. Inițializăm sursa cu zero și celelalte noduri cu infinit, apoi relaxăm toate muchiile de cel mult V−1 ori. După r treceri sunt acoperite cel puțin toate drumurile cu cel mult r muchii; actualizările pe loc pot propaga chiar mai departe. Fără cicluri negative accesibile, un drum minim poate fi ales simplu și are cel mult V−1 muchii. Prin urmare, după aceste treceri toate distanțele relevante sunt corecte. O îmbunătățire posibilă într-o trecere suplimentară dovedește un ciclu negativ accesibil din sursă. Testul trebuie să pornească numai dintr-un nod cu distanță finită: un ciclu negativ aflat într-o componentă inaccesibilă nu afectează sursa. Dacă o trecere nu schimbă nimic, putem opri anticipat. Exemplul testează separat un ciclu negativ inaccesibil și același ciclu devenit accesibil.
+Bellman-Ford relaxează toate muchiile de până la V−1 ori, permițând căilor să se extindă treptat. Funcționează și cu ponderi negative, iar o iterație suplimentară detectează cicluri negative accesibile. Timpul O(VE) îl face mai lent decât Dijkstra în multe grafuri.
 
 ### Exemplu Python
 
@@ -3126,7 +3126,7 @@ Folosește Bellman-Ford pentru costuri cu reduceri sau penalizări negative înt
 
 ## Pagina 79. Drumuri minime în DAG
 
-Într-un graf orientat aciclic, drumurile minime sunt mai simple decât într-un graf general, chiar dacă unele muchii au ponderi negative. Sortarea topologică oferă ordinea în care toate arcele merg de la noduri anterioare către noduri ulterioare. Inițializăm sursa cu zero, restul cu infinit și relaxăm arcele fiecărui nod în această ordine. Când ajungem la un nod, toți predecesorii săi au fost deja procesați, deci nu poate apărea ulterior o îmbunătățire printr-un predecesor nou. Prin inducție de-a lungul ordinii, fiecare distanță este definitivă înainte de propagarea către succesori. Ponderile negative sunt permise deoarece nu există cicluri care să repete reducerile la nesfârșit. Nodurile inaccesibile se ignoră, păstrând infinitul. Exemplul calculează întâi ordinea prin grade de intrare și refuză graful dacă descoperă un ciclu; nu presupune că numerotarea nodurilor este deja topologică. Rezultatul arată cum o muchie negativă poate îmbunătăți un drum fără să provoace ambiguități.
+Într-un DAG, drumurile minime se calculează procesând vârfurile în ordine topologică și relaxând muchiile o singură dată. Ordinea garantează că toate distanțele predecesorilor sunt gata înaintea unui vârf. Timpul O(V+E) permite și ponderi negative, deoarece graful nu are cicluri.
 
 ### Exemplu Python
 
@@ -3172,7 +3172,7 @@ Metoda este utilă în planificări etapizate și optimizări în care tranziți
 
 ## Pagina 80. Floyd-Warshall
 
-Floyd-Warshall calculează distanțele minime între toate perechile de noduri, folosind programare dinamică. Inițial, matricea conține zero pe diagonală, costul muchiilor directe și infinit acolo unde nu există legătură. La etapa k permitem nodul k ca intermediar suplimentar. Un drum optim de la i la j fie nu îl folosește, fie se descompune în i→k și k→j. De aici rezultă actualizarea cu minimul dintre distanța veche și suma celor două subdrumuri. Bucla pentru k trebuie să fie exterioară: numai astfel valorile folosite respectă aceeași mulțime de intermediari deja admiși. Fără cicluri negative, recurența acoperă inductiv toate drumurile relevante și produce distanțele corecte, inclusiv când există arce negative. Păstrăm infinitul pentru perechile inaccesibile și verificăm înainte de adunare. După algoritm, o valoare negativă pe diagonală semnalează un ciclu negativ; perechile care pot trece prin acesta nu mai au minim finit. Exemplul verifică un drum îmbunătățit prin doi intermediari.
+Floyd-Warshall calculează distanțele minime între toate perechile de vârfuri prin introducerea treptată a fiecărui vârf ca intermediar permis. Recurența compară distanța existentă cu ruta prin vârful k; timpul este Θ(V³), iar memoria Θ(V²). Un ciclu negativ se poate detecta prin distanță diagonală negativă.
 
 ### Exemplu Python
 
@@ -3212,7 +3212,7 @@ Alege Floyd-Warshall când ai nevoie de multe întrebări între perechi și num
 
 ## Pagina 81. Maximum Flow
 
-Cum transportăm cât mai mult dintr-o sursă spre o destinație, dacă fiecare arc are o capacitate? Un flux atribuie cantități arcelor, fără să depășească acele capacități și fără să creeze marfă în nodurile intermediare. Modelul mental util este rețeaua reziduală: ea arată nu doar cât mai putem trimite, ci și cât putem anula din alegerile anterioare. Pentru fiecare arc folosim un arc invers cu capacitate reziduală inițial zero. Căutăm un drum rezidual și trimitem minimul capacităților de pe el; scădem pe sensul ales și adăugăm pe sensul invers. Astfel păstrăm conservarea fluxului. Exemplul implementează Edmonds–Karp, cu căutare în lățime. Când destinația nu mai este accesibilă, mulțimea accesibilă definește o tăietură saturată: fluxul atinge capacitatea ei, deci niciun flux mai mare nu există.
+Fluxul maxim trimite cât mai multă cantitate de la sursă la destinație, respectând capacitățile muchiilor și conservarea fluxului în celelalte vârfuri. Algoritmii caută drumuri reziduale și măresc fluxul până când nu mai există o cale de augmentare. Teorema flux maxim–tăietură minimă leagă rezultatul de capacitatea unei tăieturi.
 
 ### Exemplu Python
 
@@ -3262,7 +3262,7 @@ Fluxul maxim modelează transportul sau distribuția de sarcini cu limite pe con
 
 ## Pagina 82. Bipartite Matching
 
-Cum asociem persoane cu sarcini acceptabile, fără să folosim aceeași persoană sau sarcină de două ori? Un graf bipartit separă cele două categorii, iar muchiile exprimă compatibilitatea. O potrivire este o selecție de muchii fără capete comune. Alegerea primei sarcini libere nu este suficientă: uneori trebuie mutată o asociere veche. Un drum augmentant alternează muchii nefolosite și folosite, pornind și terminând în vârfuri libere. Inversând selecția de pe drum obținem exact o asociere în plus. Codul caută recursiv asemenea rearanjări și marchează sarcinile vizitate pentru a evita ciclurile în aceeași căutare. Dacă nu mai există drum augmentant, potrivirea este maximă: diferența față de orice potrivire mai mare ar conține tocmai un asemenea drum. Aceasta explică de ce reatribuirea este esențială, nu un simplu artificiu de implementare.
+Potrivirea bipartită alege muchii între două grupuri astfel încât niciun vârf să nu fie folosit de două ori. Problema se poate transforma în flux maxim, cu capacitate unu pe muchii și legături de la sursă și la destinație. Transformarea reutilizează algoritmi generali și oferă o interpretare clară a potrivirii.
 
 ### Exemplu Python
 
@@ -3302,7 +3302,7 @@ Folosește potrivirea pentru repartizarea voluntarilor sau a joburilor compatibi
 
 ## Pagina 83. Parallel Algorithms
 
-Dacă mai multe operații nu depind una de alta, le putem programa în paralel. Dificultatea nu este doar împărțirea datelor, ci identificarea dependențelor: adunarea rezultatelor trebuie să aștepte calcularea lor. Un algoritm paralel poate fi imaginat ca un graf orientat aciclic de operații. Nodurile fără dependențe restante sunt gata de executare. Reducerea unei liste printr-un arbore de adunări ilustrează ideea: fiecare nivel combină perechi independente, apoi nivelul următor combină rezultatele. Invarianta este că fiecare valoare intermediară reprezintă suma unui grup disjunct de elemente inițiale; ultimul grup acoperă tot tabloul. Exemplul simulează nivelurile secvențial pentru a face dependențele vizibile, nu pentru a măsura accelerarea. În Python obișnuit cu GIL, firele de execuție nu garantează accelerarea codului CPU; procesele sau implementările native au alte costuri.
+Algoritmii paraleli împart calculul între procesoare care lucrează simultan. Paralelizarea este utilă numai dacă munca poate fi împărțită și costul comunicării și sincronizării nu domină. Analiza trebuie să considere atât numărul de operații, cât și dependențele.
 
 ### Exemplu Python
 
@@ -3335,7 +3335,7 @@ Reducerile apar la agregarea valorilor și în calcule științifice. Pentru adu
 
 ## Pagina 84. Work, Span și Speedup
 
-De ce un algoritm cu multe operații independente nu devine arbitrar de rapid dacă adăugăm procesoare? Lucrul W numără toate operațiile, iar spanul S măsoară lungimea celui mai lung lanț de dependențe. Acest lanț nu poate fi scurtat doar prin distribuirea operațiilor către mai multe procesoare. Cu P procesoare ideale, timpul este cel puțin maximul dintre W/P și S. Accelerarea față de execuția cu un procesor nu poate depăși nici P, nici W/S. Exemplul calculează aceste mărimi pentru o reducere echilibrată a opt valori: sunt șapte adunări, grupate în trei niveluri. Fiecare nivel trebuie să aștepte nivelul anterior, ceea ce justifică spanul. Limitele sunt teoretice, nu rezultate de cronometrare. Transferul datelor, sincronizarea și GIL din Python pot micșora accelerarea efectivă, chiar dacă modelul de dependențe pare favorabil.
+Work este numărul total de operații, iar span este lungimea celui mai lung lanț de dependențe secvențiale. Cu P procesoare, timpul este cel puțin max(Work/P, Span), iar speedup-ul compară timpul secvențial cu cel paralel. Span-ul limitează accelerarea posibilă indiferent de numărul de procesoare.
 
 ### Exemplu Python
 
@@ -3368,7 +3368,7 @@ Analiza work/span ajută înainte de implementarea unei versiuni paralele: arat�
 
 ## Pagina 85. Online Algorithms
 
-Cum luăm decizii când nu cunoaștem cererile viitoare? Un algoritm online primește date treptat și decide folosind doar trecutul și prezentul. Un algoritm offline primește întreaga secvență înainte să decidă. Diferența este de informație disponibilă, nu de conexiunea la internet. Într-un cache plin, o cerere nouă impune evacuarea unui element. Politica LRU elimină elementul accesat cel mai demult, folosind istoricul drept indiciu. Exemplul păstrează explicit ordinea acceselor și numără ratările. Invarianta este că lista conține numai elementele din cache, fără duplicate, ordonate de la cel mai vechi la cel mai recent acces. Actualizarea după fiecare cerere păstrează această proprietate, deci evacuarea respectă definiția LRU. Aceasta dovedește implementarea politicii, nu optimalitatea ei: un algoritm offline poate folosi viitorul pentru a lua decizii mai bune.
+Un algoritm online ia decizii pe măsură ce datele sosesc, fără să cunoască viitorul. El trebuie să funcționeze pentru fiecare prefix al intrării, spre deosebire de un algoritm offline care vede totul dinainte. Această restricție apare în planificare, cache-uri și servicii în timp real.
 
 ### Exemplu Python
 
@@ -3405,7 +3405,7 @@ LRU este util când accesările recente tind să se repete, de exemplu la memora
 
 ## Pagina 86. Competitive Analysis
 
-Pentru un algoritm online nu este suficient să testăm câteva secvențe favorabile. Analiza competitivă compară costul său cu optimul offline, care cunoaște viitorul, pe aceeași intrare. La închirierea schiurilor plătim o unitate pe zi sau cumpărăm cu B unități, fără să știm câte zile vom schia. O strategie deterministă închiriază primele B−1 zile și cumpără la începutul zilei B, dacă ajunge acolo. Pentru mai puțin de B zile, costul ei este chiar optimul. Pentru cel puțin B zile, plătește 2B−1, în timp ce optimul plătește B. Raportul este deci cel mult 2−1/B, sub doi, în acest model discret cu B întreg. Exemplul verifică valori concrete; demonstrația pe cele două cazuri, nu testarea finită, susține garanția pentru orice durată.
+Analiza competitivă compară costul unui algoritm online cu cel al unei soluții offline optime pentru aceeași secvență. Raportul competitiv este limita cea mai nefavorabilă, uneori cu un termen aditiv pentru inițializare. El măsoară calitatea deciziilor fără a presupune o distribuție probabilistică a cererilor.
 
 ### Exemplu Python
 
@@ -3439,7 +3439,7 @@ Modelul ajută la decizii de tip abonament versus plată la utilizare. Garanția
 
 ## Pagina 87. Operații pe matrice
 
-Cum compunem două transformări liniare sau agregăm relații numerice între două colecții? Înmulțirea matricelor combină rândurile primei matrice cu coloanele celei de-a doua. Dacă A are m rânduri și k coloane, iar B are k rânduri și n coloane, rezultatul are m rânduri și n coloane. Elementul de pe poziția i, j este suma produselor A[i][t] cu B[t][j], pentru toate valorile lui t. Dimensiunea comună k reprezintă interfața dintre cele două operații. Codul folosește trei bucle și verifică formele, presupunând matrice nevide. După fiecare pas al buclei interioare, acumulatorul conține suma produselor pentru indicii deja parcurși. La final, aceasta este exact definiția elementului rezultat. Ordinea contează: în general AB nu este egal cu BA, iar uneori produsul invers nici nu este definit.
+Operațiile pe matrici includ adunarea, înmulțirea și transpunerea, iar costul depinde de dimensiuni și de ordinea accesului la memorie. Înmulțirea standard a două matrici n×n folosește Θ(n³) operații scalare. Reprezentarea și localitatea datelor influențează și timpul măsurat.
 
 ### Exemplu Python
 
@@ -3473,7 +3473,7 @@ Produsele matriciale apar în grafică, sisteme liniare și modele statistice. V
 
 ## Pagina 88. Algoritmul Strassen
 
-Putem înmulți matrice pătratice cu mai puține înmulțiri decât metoda clasică? Strassen împarte fiecare matrice în patru blocuri și înlocuiește cele opt produse de blocuri obișnuite cu șapte produse atent alese, plus adunări și scăderi. Exemplul arată identitatea completă pentru matrice de dimensiune doi: fiecare bloc este atunci un singur număr. Dezvoltând expresiile celor șapte produse, termenii suplimentari se anulează și rămân exact cele patru sume din produsul standard. Această identitate algebrică justifică pasul recursiv pentru blocuri mai mari; ordinea factorilor se păstrează. Aplicată recursiv, metoda satisface T(n)=7T(n/2)+O(n²), deci are complexitatea O(n^log₂7), aproximativ O(n^2,807). Exemplul nu implementează recursia generală. Dimensiunile nepotrivite pot fi completate cu zerouri, iar pentru blocuri mici se preferă adesea metoda clasică din cauza costurilor suplimentare.
+Algoritmul Strassen împarte matricile în blocuri și folosește șapte înmulțiri recursive în loc de opt, compensând cu adunări. Recurența conduce la timpul Θ(n^(log₂7)), aproximativ O(n^2.81). Pentru matrici mici, constantele și aranjarea datelor pot face metoda standard mai rapidă.
 
 ### Exemplu Python
 
@@ -3507,7 +3507,7 @@ Strassen poate ajuta la matrice dense foarte mari, nu neapărat la matrice mici 
 
 ## Pagina 89. Linear Programming
 
-Cum maximizăm un beneficiu când resursele și cerințele sunt exprimate prin relații liniare? Programarea liniară folosește variabile reale, o funcție obiectiv liniară și egalități sau inegalități liniare. În două dimensiuni, fiecare inegalitate descrie un semiplan, iar soluțiile admisibile formează intersecția lor, un poligon convex în exemplul nostru. Dacă acest poligon este nevid și mărginit, o funcție liniară își atinge maximul într-un vârf, eventual și de-a lungul unei laturi. Exemplul enumeră explicit intersecțiile perechilor de frontiere, elimină punctele neadmisibile și compară valorile obiectivului. Este o enumerare de vârfuri pentru această problemă bidimensională, nu un solver general. Justificarea vine din convexitate: orice punct din poligon este o combinație convexă de vârfuri, iar valoarea sa nu poate depăși cea mai bună valoare dintre acestea.
+Programarea liniară optimizează o funcție liniară supusă unor constrângeri liniare asupra variabilelor. Regiunea fezabilă este un poliedru, iar pentru probleme bounded un optim există într-un vârf. Modelarea corectă este crucială; algoritmii practici rezolvă eficient multe instanțe, deși forma generală are subtilități de complexitate.
 
 ### Exemplu Python
 
@@ -3543,7 +3543,7 @@ Programarea liniară alocă resurse divizibile, precum ore sau cantități de ma
 
 ## Pagina 90. Fast Fourier Transform
 
-Cum calculăm valorile unui polinom în multe puncte speciale fără să repetăm integral aceeași muncă? Transformata Fourier discretă evaluează coeficienții în rădăcini complexe ale unității. FFT accelerează acest calcul separând coeficienții de pe poziții pare de cei de pe poziții impare. Evaluările celor două subpolinoame se combină prin factori de rotație complecși, numiți uneori twiddle factors. Pentru rădăcini aflate la jumătate de cerc distanță, factorul își schimbă semnul; aceeași pereche de subrezultate produce astfel două rezultate. Această simetrie justifică operația fluture din cod și elimină calculele repetate. Exemplul implementează recursiv FFT pentru lungimi puteri ale lui doi, folosind convenția cu exponent negativ, și o compară cu formula directă. Numerele complexe sunt aproximative, deci verificarea folosește o toleranță, nu egalitatea exactă între valori calculate diferit.
+Transformata Fourier rapidă calculează coeficienții polinomiali în reprezentarea frecvențelor prin împărțirea problemei în părți pare și impare. Recurența reduce timpul de la Θ(n²) al evaluării directe la Θ(n log n). FFT accelerează înmulțirea polinoamelor și aplicații precum procesarea semnalelor.
 
 ### Exemplu Python
 
@@ -3581,7 +3581,7 @@ FFT este utilă la analiza frecvențelor și la convoluții; pentru convoluție 
 
 ## Pagina 91. Algoritmi din teoria numerelor
 
-Cum găsim rapid cel mai mare divizor comun și, uneori, inversul unui număr într-o aritmetică modulară? Algoritmul lui Euclid înlocuiește perechea a, b cu b și restul împărțirii lui a la b. Divizorii comuni rămân aceiași, deoarece un număr divide a și b exact când divide b și a−qb. Varianta extinsă urmărește și coeficienți întregi x, y astfel încât ax+by să fie egal cu restul curent. La terminare obținem identitatea lui Bézout: ax+by=gcd(a,b). Dacă acest divizor este unu, reducerea identității modulo b arată că x este inversul lui a. Exemplul păstrează coeficienții alături de resturi și verifică atât identitatea, cât și inversul. Dacă divizorul nu este unu, inversul modular nu există, indiferent cât de mult am căuta.
+Algoritmii din teoria numerelor operează cu întregi, divizibilitate, resturi și congruențe. Algoritmul lui Euclid găsește cel mai mare divizor comun eficient, iar aritmetica modulară permite calcule pe numere foarte mari fără a le păstra integral. Aceste idei susțin criptografia și verificarea numerică.
 
 ### Exemplu Python
 
@@ -3614,7 +3614,7 @@ Euclid extins apare în congruențe, coduri și construcții criptografice. Codu
 
 ## Pagina 92. Numere prime și criptografie
 
-De ce apar numere prime în criptografie? În schema RSA, două prime distincte p și q definesc modulul n=pq. Pentru exemplul didactic, calculăm φ(n)=(p−1)(q−1), alegem exponentul public e coprim cu φ(n), apoi exponentul privat d, inversul lui e modulo φ(n). Criptarea ridică mesajul la puterea e modulo n, iar decriptarea ridică rezultatul la puterea d. Deoarece ed este congruent cu unu modulo φ(n), teoremele aritmeticii modulare recuperează mesajul; pentru mesajele care nu sunt coprime cu n, argumentul se aplică separat modulo p și q și se reunește prin teorema resturilor chineze. Codul folosește prime minuscule pentru a face relațiile verificabile. Nu reprezintă criptografie sigură: RSA brut este determinist, iar sistemele reale cer chei mari, padding standardizat și implementări auditate.
+Numerele prime au exact doi divizori pozitivi, iar factorizarea lor este centrală în aritmetica modulară. Criptografia RSA se bazează pe dificultatea practică a factorizării produsului a două prime mari, deși înmulțirea și exponențierea modulară sunt eficiente. Siguranța depinde de dimensiunea cheilor și de amenințările algoritmice.
 
 ### Exemplu Python
 
@@ -3650,7 +3650,7 @@ Exemplul clarifică rolul primelor și al inversului modular, nu oferă protecț
 
 ## Pagina 93. String Matching
 
-Cum găsim toate aparițiile unui șablon într-un text, inclusiv pe cele care se suprapun? Modelul de bază aliniază începutul șablonului cu fiecare poziție posibilă din text. La o aliniere comparăm caracterele în ordine până găsim o nepotrivire sau epuizăm șablonul. Dacă toate caracterele coincid, poziția este un rezultat. Corectitudinea vine din examinarea fiecărui început valid: o apariție nu poate începe în afara acestor poziții și nu este acceptată fără verificarea tuturor caracterelor sale. Exemplul folosește bucle explicite, nu o funcție de căutare ascunsă, pentru a expune munca repetată. După o potrivire avansăm cu o singură poziție, nu cu lungimea șablonului, astfel încât nu pierdem suprapunerile. Pentru șablonul gol alegem explicit convenția că există o apariție la fiecare graniță dintre caractere, inclusiv la capetele textului.
+Potrivirea de șiruri caută aparițiile unui model într-un text. Căutarea directă poate necesita O(nm), iar algoritmi mai avansați folosesc informația din model pentru a evita comparații repetate. Aplicațiile includ căutare textuală și analiză de secvențe.
 
 ### Exemplu Python
 
@@ -3684,7 +3684,7 @@ Căutarea directă este utilă pentru texte mici și ca referință de testare p
 
 ## Pagina 94. Knuth-Morris-Pratt
 
-Căutarea directă recompară adesea caractere deja cunoscute. Knuth–Morris–Pratt evită această risipă memorând structura repetitivă a șablonului. Pentru fiecare prefix, tabela pi păstrează lungimea celui mai lung prefix propriu care este și sufix. Dacă avem j caractere potrivite și apare o nepotrivire, singurele continuări posibile sunt marginile prefixului deja recunoscut; următoarea încercare folosește pi[j−1]. Nu mutăm înapoi indicele textului. Invarianta căutării spune că j este lungimea unui prefix al șablonului egal cu sufixul textului parcurs. Tabela menține exact alternativele compatibile cu această proprietate, deci salturile nu pot omite o apariție. După o potrivire completă folosim aceeași regulă pentru a păstra suprapunerile. Deși există bucle interioare, fiecare creștere a lui j poate susține doar un număr limitat de scăderi, ceea ce explică timpul liniar.
+KMP preprocesează modelul într-un tabel de prefixe care indică cât din potrivire poate fi păstrat după o nepotrivire. Textul nu este parcurs înapoi, astfel că potrivirea costă O(n+m). Tabelul exploatează prefixele care sunt și sufixe pentru a evita comparațiile inutile.
 
 ### Exemplu Python
 
@@ -3726,7 +3726,7 @@ KMP este potrivit când dorim o limită deterministă pentru căutarea unui șab
 
 ## Pagina 95. Rabin-Karp și Suffix Arrays
 
-Pentru căutări în text putem filtra pozițiile prin amprente sau putem prelucra anticipat toate sufixele. Rabin–Karp calculează un hash polinomial pentru șablon și pentru fiecare fereastră de aceeași lungime. Hashul ferestrei următoare se actualizează eliminând primul caracter și adăugând ultimul. Hashuri diferite exclud egalitatea, dar hashuri egale nu o dovedesc: coliziunile impun verificarea caracterelor. Prima parte a exemplului folosește intenționat un modul mic pentru a expune acest risc. Un suffix array păstrează indicii tuturor sufixelor, ordonați lexicografic; aparițiile unui șablon formează un interval în această ordine, căutabil prin comparații. A doua parte construiește doar acest index prin sortare directă, nu un algoritm eficient de construcție. Ordinea este corectă fiindcă cheia fiecărui indice este chiar sufixul său. Cele două metode schimbă diferit costul pregătirii datelor și al căutării.
+Rabin-Karp compară hash-uri ale ferestrelor textului cu hash-ul modelului și actualizează hash-ul eficient la deplasare. Coliziunile impun verificarea caracterelor, iar timpul așteptat este O(n+m), cu un caz nefavorabil mai lent. Suffix array-ul ordonează sufixele textului și permite căutări prin căutare binară, după o preprocesare potrivită.
 
 ### Exemplu Python
 
@@ -3770,7 +3770,7 @@ Rabin–Karp ajută la filtrarea ferestrelor, iar un suffix array poate servi mu
 
 ## Pagina 96. Machine Learning Algorithms
 
-Cum construim o regulă de predicție din exemple, fără să scriem manual fiecare caz? Învățarea automată folosește date de antrenare pentru a defini sau ajusta un model, apoi îl evaluează pe date separate. Algoritmul celui mai apropiat vecin memorează exemplele etichetate și atribuie unui punct nou eticheta exemplului cel mai apropiat. Distanța euclidiană oferă o noțiune simplă de asemănare, iar compararea pătratelor distanțelor evită rădăcina pătrată. Exemplul separă explicit antrenarea de testare și rezolvă egalitățile prin ordinea datelor. Corectitudinea implementării înseamnă că alegem minimul distanțelor conform regulii, nu că prezicem sigur realitatea. Dacă normalizăm caracteristicile sau alegem parametri folosind testul, informația se scurge în antrenare și evaluarea devine optimistă. Chiar și un scor perfect pe câteva puncte nu dovedește generalizarea pe o populație nouă.
+Algoritmii de învățare automată ajustează un model din exemple pentru a prezice sau clasifica date noi. Datele de antrenare determină parametrii, iar evaluarea pe date separate estimează generalizarea. Modelul poate învăța tipare utile, dar și zgomot sau părtiniri din date.
 
 ### Exemplu Python
 
@@ -3806,7 +3806,7 @@ Cel mai apropiat vecin oferă o bază simplă pentru clasificare, dacă distanț
 
 ## Pagina 97. Optimizarea modelelor
 
-Cum ajustăm parametrii unui model pentru a micșora eroarea? Definim o funcție de pierdere, apoi deplasăm parametrii în sens opus gradientului, care indică direcția celei mai rapide creșteri locale. În exemplu modelul prezice w ori x, fără termen liber, iar pierderea este media pătratelor diferențelor față de ținte. Derivata față de w este media valorilor 2x(wx−y), deci putem calcula exact pasul de actualizare. Pentru datele alese, pierderea este o parabolă convexă cu minim unic la w=2. Gradient descent se apropie de acest minim dacă rata de învățare este suficient de mică; pentru această parabolă condiția este 0<rata<1/media(x²). O rată prea mare poate oscila sau diverge. Exemplul verifică scăderea pierderii pe datele de antrenare și păstrează un punct separat pentru evaluare, fără să garanteze aceeași evoluție pentru modele generale neconvexe.
+Optimizarea modelelor alege parametrii care reduc o funcție de pierdere, adesea folosind gradientul și pași repetati de actualizare. Rata de învățare controlează mărimea pașilor, iar regularizarea limitează complexitatea pentru a reduce supraînvățarea. Minimizarea pierderii de antrenare nu garantează performanță bună pe date noi.
 
 ### Exemplu Python
 
@@ -3840,7 +3840,7 @@ Gradient descent antrenează regresii și modele diferențiabile mai complexe. A
 
 ## Pagina 98. Clasele P și NP
 
-Ce înseamnă că o problemă este ușor de rezolvat sau ușor de verificat? Clasele P și NP se definesc pentru probleme de decizie, cu răspuns da sau nu, în funcție de lungimea codificării intrării. P conține probleme rezolvabile determinist în timp polinomial. NP conține probleme pentru care un răspuns afirmativ are un certificat de lungime polinomială, verificabil în timp polinomial. Pentru existența unei clici de mărime k, certificatul este lista celor k vârfuri: verificăm că sunt distincte și că toate perechile sunt muchii. Codul arată separat verificatorul și căutarea exhaustivă a unui certificat. Verificatorul justifică apartenența la NP, dar nu dovedește dificultatea problemei și nici inexistența unui algoritm mai bun. Știm că P este inclusă în NP; dacă cele două clase sunt egale rămâne o întrebare deschisă. NP nu înseamnă „nepolinomial”.
+Clasa P cuprinde probleme de decizie rezolvabile în timp polinomial, iar NP cuprinde probleme ale căror soluții pot fi verificate în timp polinomial. P este inclusă în NP, dar nu se știe dacă P=NP. Distincția oferă un limbaj pentru a discuta dificultatea computațională.
 
 ### Exemplu Python
 
@@ -3878,7 +3878,7 @@ Distincția dintre căutare și verificare ajută la evaluarea planificării și
 
 ## Pagina 99. NP-Completeness
 
-Cum demonstrăm că o problemă este cel puțin la fel de dificilă ca una deja cunoscută? Folosim o reducere polinomială care transformă fiecare intrare a problemei cunoscute într-o intrare a problemei țintă și păstrează răspunsul. Direcția este esențială: pentru a demonstra dificultatea țintei, reducem din problema dificilă spre țintă. Exemplul transformă CLIQUE în VERTEX COVER. În complementul unui graf, o clică de k vârfuri devine o mulțime independentă de k vârfuri; celelalte n−k vârfuri acoperă toate muchiile. Reciproc, complementul unei acoperiri de cel mult n−k vârfuri conține o mulțime independentă de cel puțin k vârfuri, deci o clică în graful inițial. Construcția complementului este polinomială. Împreună cu NP-completitudinea cunoscută a CLIQUE și verificarea polinomială a unei acoperiri, aceasta justifică NP-completitudinea VERTEX COVER, fără să rezolve întrebarea P=NP.
+O problemă este NP-completă dacă aparține NP și orice problemă din NP se reduce la ea în timp polinomial. O astfel de problemă este cel puțin la fel de grea ca toate problemele din NP; un algoritm polinomial pentru una ar implica P=NP. Reducerile permit transferul dovezilor de dificultate între probleme.
 
 ### Exemplu Python
 
@@ -3915,7 +3915,7 @@ Reducerile permit transferul limitărilor teoretice între probleme de decizie. 
 
 ## Pagina 100. Approximation Algorithms
 
-Ce putem garanta când optimizarea exactă este prea costisitoare? Un algoritm de aproximare întoarce o soluție admisibilă și dovedește o limită față de optim, nu doar un rezultat care pare bun. Pentru acoperirea minimă neponderată a vârfurilor, alegem o muchie rămasă, includem ambele capete și eliminăm toate muchiile incidente lor. Repetăm până nu mai rămâne nicio muchie. Muchiile alese nu au capete comune, deci formează o potrivire. Orice acoperire, inclusiv cea optimă, trebuie să conțină cel puțin un capăt pentru fiecare muchie din această potrivire; rezultă o limită inferioară egală cu numărul muchiilor alese. Algoritmul include exact de două ori atâtea vârfuri, deci obține o 2-aproximare. Soluția este admisibilă deoarece fiecare muchie eliminată atinge un vârf selectat. Garanția este pentru această problemă neponderată, nu pentru orice procedură greedy sau orice variantă ponderată.
+Un algoritm de aproximare produce în timp practic o soluție aproape optimă și oferă o limită matematică asupra erorii. Raportul de aproximare compară valoarea soluției cu optimul, cu definiția ajustată pentru minimizare sau maximizare. Astfel, pentru probleme grele se obțin garanții controlate când optimul exact este prea costisitor.
 
 ### Exemplu Python
 
