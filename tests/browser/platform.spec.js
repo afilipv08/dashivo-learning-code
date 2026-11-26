@@ -21,6 +21,27 @@ test('original Dashivo shell and both course indexes', async ({ page }) => {
   await expect(page.locator('.lesson-row')).toHaveCount(100);
 });
 
+test('Learning progress is manual, weighted, persistent, reversible and visible in lessons', async ({ page }) => {
+  await expect(page.locator('[data-learning-total]')).toContainText('0 / 116');
+  await page.getByRole('link', { name: 'Learning', exact: true }).first().click();
+  await expect(page.locator('#view').getByRole('heading', { name: 'Learning', exact: true })).toBeVisible();
+  await expect(page.locator('[data-learning-total]')).toContainText('0 / 116');
+  await page.getByRole('link', { name: 'Deschide cursul' }).first().click();
+  const checkbox = page.getByRole('checkbox', { name: /Finalizat: 01 —/ }).first();
+  await checkbox.check();
+  await expect(page.locator('[data-course-progress="pandas"]')).toContainText('1 / 16');
+  await expect(page.locator('[data-course-progress="pandas"]')).toContainText('6%');
+  await page.locator('.nav').getByRole('link', { name: 'Learning', exact: true }).click();
+  await expect(page.locator('[data-learning-total]')).toContainText('1 / 116');
+  await page.getByRole('link', { name: 'Deschide cursul' }).first().click();
+  await page.reload();
+  await expect(page.getByRole('checkbox', { name: /Finalizat: 01 —/ }).first()).toBeChecked();
+  await page.getByRole('link', { name: /01 —/ }).first().click();
+  await expect(page.locator('.lesson-completion input')).toBeChecked();
+  await page.locator('.lesson-completion input').uncheck();
+  await expect(page.locator('[data-course-progress="pandas"]')).toContainText('0 / 16');
+});
+
 test('every lesson renders and next/previous navigation is correct', async ({ page }) => {
   test.setTimeout(120000);
   for (const course of ['pandas', 'algoritmi']) {
@@ -106,6 +127,7 @@ test('works directly as a local file with storage unavailable and without hash n
     history.replaceState = () => { throw new Error('blocked'); };
   });
   await page.goto('file://' + fileURLToPath(new URL('../../index.html', import.meta.url)));
+  await expect(page.getByRole('alert')).toContainText('nu poate fi salvat');
   await page.getByRole('link', { name: 'Deschide cursul' }).first().click();
   await expect(page.locator('.lesson-row')).toHaveCount(17);
   await page.locator('.lesson-row a').nth(1).click();

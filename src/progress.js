@@ -1,6 +1,6 @@
 function createLearningProgress(courses, getStorage = () => window.localStorage) {
   const key = 'dashivo-learning-progress-v1';
-  const tracked = new Map(courses.map(course => [course.id,
+  const tracked = new Map(courses.filter(course => ['pandas', 'algoritmi'].includes(course.id)).map(course => [course.id,
     course.lessons.filter(lesson => lesson.countsForProgress === true).map(lesson => lesson.id)]));
   const empty = () => new Map([...tracked].map(([id]) => [id, new Set()]));
   let completed = empty();

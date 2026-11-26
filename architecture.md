@@ -10,14 +10,14 @@ parent: dashvio-goals
 Un constructor Node citește Markdown-ul Pandas, JSON-ul Cormen și notebook-ul original și produce `index.html`, autonom. Interfața rulează integral în browser, inclusiv prin `file://`; nu există API sau backend. Generarea separată nu rescrie sursele educaționale și permite studiu offline, fără instalare. Reviziile editoriale se fac în sursele canonice, nu în HTML-ul platformei.
 
 ## Dependențe și limite
-Modulul `dashvio-content` produce lecții cu `id`, `title`, `part`, `html` sanitizat și `text` pentru căutare. Modulul `dashvio-reader` consumă numai aceste date incluse la generare, fără acces runtime la fișierele sursă sau servicii externe. Notebook-ul este inclus byte-identic pentru descărcare, nu execuție.
+Modulul `dashvio-content` produce lecții cu `id`, `title`, `part`, `html` sanitizat, `text` pentru căutare și marcaj explicit pentru unitățile măsurabile. Modulul `dashvio-reader` consumă numai aceste date incluse la generare, fără acces runtime la fișierele sursă sau servicii externe. Starea de progres este modelată separat de randare și persistată local, în date versionate, prin `localStorage`; nu există sincronizare între origini sau dispozitive. Notebook-ul este inclus byte-identic pentru descărcare, nu execuție.
 
 Pandas are o introducere și 16 capitole. Fișa de recapitulare rămâne în ultimul capitol, cu titlu secundar. Cele 100 de lecții Cormen păstrează teoria, exemplul și aplicația din JSON. Generarea platformei nu elimină exemple sau exerciții. Reviziile editoriale păstrează titlurile și ordinea, dar pot înlocui explicațiile și exemplele cu variante mai clare și corecte.
 
 ## Trasee de carieră
 Manifestul și cele două documente Markdown din `content/paths/` sunt sursele canonice Path. Constructorul le sanitizează și le include în HTML ca `PATHS`, separat de `COURSES`: două trasee nu devin artificial un al treilea curs și nu schimbă numărul lecțiilor existente.
 
-Rutele `#/path`, `#/path/data-science-engineer` și `#/path/data-engineer` folosesc același router intern. Căutarea include ambele seturi de conținut. Linkurile Markdown către cursuri sunt preluate de router pentru a păstra navigarea și când history/hash sunt restricționate. Linkurile externe către surse necesită internet numai la accesarea lor; pagina nu descarcă automat surse sau date.
+Rutele `#/learning`, `#/pandas`, `#/algoritmi`, `#/path`, `#/path/data-science-engineer` și `#/path/data-engineer` folosesc același router intern. Căutarea include ambele seturi de conținut. Linkurile Markdown către cursuri sunt preluate de router pentru a păstra navigarea și când history/hash sunt restricționate. Linkurile externe către surse necesită internet numai la accesarea lor; pagina nu descarcă automat surse sau date.
 
 ## Sincronizare editorială
 JSON-ul Cormen este canonic pentru cele 100 de lecții; Markdown-ul și website-ul standalone se exportă din el. Markdown-ul Pandas este canonic pentru explicații și cod; notebook-ul este regenerat cu aceleași texte și celule Python, fără rezultate de execuție persistate. `scripts/sync-materials.mjs` actualizează exporturile separat de constructorul platformei.

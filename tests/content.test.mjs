@@ -29,6 +29,55 @@ test('Cormen preserves all source fields for each of the 100 lessons', async () 
   });
 });
 
+test('learning progress uses stable measurable IDs, weighted totals and safe versioned storage', async () => {
+  const source = await readFile(new URL('../src/progress.js', import.meta.url), 'utf8');
+  const context = {};
+  new Script(`${source}; globalThis.createLearningProgress = createLearningProgress;`).runInNewContext(context);
+  const courses = [
+    { id: 'pandas', lessons: [{ id: 'intro', countsForProgress: false }, ...Array.from({ length: 16 }, (_, i) => ({ id: `p-${i}`, countsForProgress: true }))] },
+    { id: 'algoritmi', lessons: Array.from({ length: 100 }, (_, i) => ({ id: `a-${i}`, countsForProgress: true })) },
+    { id: 'path', lessons: [{ id: 'path-1', countsForProgress: true }] },
+  ];
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const progress = context.createLearningProgress(courses, () => storage);
+  assert.deepEqual({ ...progress.stats() }, { completed: 0, total: 116, percent: 0 });
+  assert.deepEqual({ ...progress.stats('pandas') }, { completed: 0, total: 16, percent: 0 });
+  assert.equal(progress.isTracked('pandas', 'intro'), false);
+  assert.equal(progress.isTracked('path', 'path-1'), false);
+  assert.equal(progress.setCompleted('pandas', 'intro', true), false);
+  assert.equal(progress.setCompleted('path', 'path-1', true), false);
+  progress.setCompleted('pandas', 'p-0', true);
+  progress.setCompleted('algoritmi', 'a-0', true);
+  assert.deepEqual({ ...progress.stats() }, { completed: 2, total: 116, percent: 2 });
+  progress.setCompleted('pandas', 'p-0', false);
+  assert.deepEqual({ ...progress.stats('pandas') }, { completed: 0, total: 16, percent: 0 });
+  for (let i = 0; i < 16; i++) progress.setCompleted('pandas', `p-${i}`, true);
+  for (let i = 0; i < 100; i++) progress.setCompleted('algoritmi', `a-${i}`, true);
+  assert.deepEqual({ ...progress.stats() }, { completed: 116, total: 116, percent: 100 });
+  const saved = JSON.parse(values.get(progress.key));
+  assert.equal(saved.version, 1);
+  assert.equal(saved.completed.pandas.length, 16);
+  assert.equal(saved.completed.algoritmi.length, 100);
+  assert.deepEqual({ ...context.createLearningProgress(courses, () => storage).stats() }, { completed: 116, total: 116, percent: 100 });
+  values.set(progress.key, JSON.stringify({ version: 1, completed: { pandas: ['p-0', 'p-0', 'unknown'], algoritmi: 'bad', extra: ['ignored'] } }));
+  const invalid = context.createLearningProgress(courses, () => storage);
+  assert.equal(invalid.stats().completed, 1);
+  assert.equal(invalid.warning(), 'invalid');
+  values.set(progress.key, '{broken');
+  assert.equal(context.createLearningProgress(courses, () => storage).warning(), 'invalid');
+  values.set(progress.key, JSON.stringify({ version: 99, completed: {} }));
+  const future = context.createLearningProgress(courses, () => storage);
+  assert.equal(future.warning(), 'incompatible');
+  future.setCompleted('pandas', 'p-0', true);
+  assert.equal(JSON.parse(values.get(progress.key)).version, 99);
+  const blocked = context.createLearningProgress(courses, () => ({ getItem() { throw Error('blocked'); }, setItem() { throw Error('blocked'); } }));
+  assert.equal(blocked.warning(), 'session');
+  blocked.setCompleted('pandas', 'p-0', true);
+  assert.equal(blocked.isComplete('pandas', 'p-0'), true);
+  assert.equal(blocked.warning(), 'session');
+});
+
 test('Markdown sanitization blocks scripts, handlers and unsafe links', () => {
   const html = renderMarkdown('<script>alert(1)</script>\n\n<img src=x onerror="alert(1)">\n\n[unsafe](javascript:alert)\n\n**safe**\n\n```python\nprint("ok")\n```');
   assert.doesNotMatch(html, /<script|onerror=|javascript:/i);

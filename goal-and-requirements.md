@@ -16,6 +16,7 @@ Cursurile sunt separate între documentul/notebook-ul Pandas și website-ul de a
 ## Capabilities
 - Citirea celor 16 capitole Pandas existente, cu exemple și exerciții.
 - Citirea celor 100 de lecții de algoritmi existente.
+- Learning grupează cele două cursuri și păstrează progresul de studiu declarat manual, local în browser.
 - Căutare și navigare prin lecții și trasee de carieră.
 - Path cu subsecțiunile Data Science Engineer (Data Science aplicat) și Data Engineer: descriere, responsabilități, competențe și Career Path pe etape, cu practică, criterii de progres și surse atribuite.
 - Descărcarea notebook-ului Pandas pentru rulare locală.
@@ -28,6 +29,9 @@ Fiecare lecție de algoritmi are un exemplu Python executabil, cu rezultat aște
 
 ## Orientare profesională
 Path păstrează numele rolurilor cerute, dar explică faptul că denumirile și responsabilitățile variază între companii. Ordinea etapelor este o sinteză editorială a surselor consultate, nu un standard obligatoriu. Nu promite angajare, salarii, durate fixe sau certificări necesare. Materialele gratuite sunt distincte de servicii cloud, laboratoare ori examene care pot costa. Fiecare traseu include linkuri și data consultării surselor.
+
+## Progresul de studiu
+Progresul este o evidență manuală și reversibilă, nu o evaluare a competenței. Se contorizează cele 16 capitole Pandas și cele 100 de lecții de algoritmi; introducerea Pandas și Path sunt excluse. Totalul combinat este ponderat după numărul de unități. Datele rămân în stocarea locală a browserului și nu se sincronizează cu GitHub sau cu alte dispozitive; dacă stocarea nu este disponibilă, lectura continuă cu avertisment.
 
 ## Design și acces
 Utilizatorul cere designul original **Dashivo**, nu o identitate vizuală nouă. Logo-urile oficiale și cele trei teme existente sunt reutilizate din sistemul comun al dashboardurilor. Platforma rulează local; repository-ul GitHub rămâne privat.
