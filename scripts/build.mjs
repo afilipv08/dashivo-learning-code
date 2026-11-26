@@ -22,7 +22,7 @@ for (const [family, weights] of [['inter', [400, 500, 600, 700, 800]], ['montser
 }
 const css = fontRules.join('\n') + (await Promise.all(['src/dashivo/styles.css', 'src/dashivo/themes.css', 'src/dashivo/shell.css', 'src/app.css'].map(text))).join('\n');
 const serialize = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-const js = `(() => {\n'use strict';\nconst COURSES = ${serialize(courses)};\nconst PATHS = ${serialize(paths)};\nconst LOGO_SRC = ${serialize(red)};\nconst LOGO_WHITE = ${serialize(white)};\nconst NOTEBOOK_BASE64 = ${serialize(notebook.toString('base64'))};\n${await text('src/ui.js')}\n${await text('src/dashivo/themes.js')}\n${await text('src/app.js')}\nApp.boot();\n})();`.replace(/<\/script/gi, '<\\/script');
+const js = `(() => {\n'use strict';\nconst COURSES = ${serialize(courses)};\nconst PATHS = ${serialize(paths)};\nconst LOGO_SRC = ${serialize(red)};\nconst LOGO_WHITE = ${serialize(white)};\nconst NOTEBOOK_BASE64 = ${serialize(notebook.toString('base64'))};\n${await text('src/ui.js')}\n${await text('src/dashivo/themes.js')}\n${await text('src/progress.js')}\n${await text('src/app.js')}\nApp.boot();\n})();`.replace(/<\/script/gi, '<\\/script');
 const html = `<!doctype html>
 <html lang="ro" data-theme="dashivo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Dashivo Learning Code: Pandas și Introduction to Algorithms. Cursuri și trasee de carieră în limba română."><title>Dashivo Learning Code</title><link rel="icon" href="${mark}"><style>${css}</style></head><body>
 <a class="skip-link" href="#view">Sari la conținut</a>

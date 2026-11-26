@@ -19,7 +19,7 @@ export function splitPandas(markdown) {
   const make = (id, title, source, part) => {
     let headingCount = 0;
     const html = renderMarkdown(source).replace(/<h1>([\s\S]*?)<\/h1>/g, (heading, content) => ++headingCount === 1 ? heading : `<h2>${content}</h2>`);
-    return { id, title, part, html, text: searchable(html), source };
+    return { id, title, part, html, text: searchable(html), source, countsForProgress: id !== 'introducere' };
   };
   return [make('introducere', 'Introducere și pregătirea mediului', markdown.slice(0, starts[0].index), 'Pregătire'),
     ...starts.map((match, i) => make(`capitol-${match[1]}`, `${match[1]} — ${match[2]}`,
@@ -33,7 +33,7 @@ export function algorithmsLessons(data) {
       if (l[key] === undefined) throw new Error(`Cormen: missing ${key}`);
     }
     const html = `<h1>${escapeHtml(l.title)}</h1><h2>Teorie</h2><p>${escapeHtml(l.theory)}</p><h2>Exemplu</h2><pre><code>${escapeHtml(l.example)}</code></pre><h2>Aplicație</h2><p>${escapeHtml(l.application)}</p>`;
-    return { id: `lectia-${l.id}`, title: `${String(l.id).padStart(2, '0')} — ${l.title}`, part: l.part, html, text: searchable(html) };
+    return { id: `lectia-${l.id}`, title: `${String(l.id).padStart(2, '0')} — ${l.title}`, part: l.part, html, text: searchable(html), countsForProgress: true };
   });
 }
 export async function loadPaths(root) {
