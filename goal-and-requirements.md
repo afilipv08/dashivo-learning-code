@@ -23,7 +23,7 @@ Cursurile sunt separate între documentul/notebook-ul Pandas și website-ul de a
 - Repository GitHub privat `afilipv08/dashvio`, conform alegerii utilizatorului.
 
 ## Standardul explicațiilor
-Ambele cursuri se adresează unui cititor care cunoaște Python de bază (variabile, liste, bucle și funcții), dar învață conceptele cursului de la zero. Titlurile și ordinea capitolelor se păstrează. Explicațiile trebuie să lege problema, mecanismul și rezultatul, nu să enumere definiții sau analogii fără utilitate.
+Ambele cursuri se adresează unui cititor care cunoaște Python de bază (variabile, liste, bucle și funcții), dar învață conceptele cursului de la zero. Titlurile și ordinea capitolelor se păstrează. Fiecare explicație teoretică este un paragraf simplu de 2–4 propoziții, care leagă principiul, mecanismul și relevanța; analogiile apar numai când clarifică ideea. Evită proza lungă și definițiile enumerate fără context.
 
 Fiecare lecție de algoritmi are un exemplu Python executabil, cu rezultat așteptat și verificări; precizează ipotezele, complexitatea relevantă și o greșeală frecventă. Exemplele simplificate sunt etichetate ca atare. În Pandas, explicațiile și rezolvările justifică forma rezultatului, selecția, alinierea și validarea, după tema capitolului. Markdown-ul și notebook-ul trebuie sincronizate.
 
