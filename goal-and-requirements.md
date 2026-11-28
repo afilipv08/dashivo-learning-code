@@ -20,7 +20,7 @@ Cursurile sunt separate între documentul/notebook-ul Pandas și website-ul de a
 - Căutare și navigare prin lecții și trasee de carieră.
 - Path cu subsecțiunile Data Science Engineer (Data Science aplicat) și Data Engineer: descriere, responsabilități, competențe și Career Path pe etape, cu practică, criterii de progres și surse atribuite.
 - Descărcarea notebook-ului Pandas pentru rulare locală.
-- Repository GitHub privat `afilipv08/dashvio`, conform alegerii utilizatorului.
+- Repository GitHub privat `afilipv08/dashivo-learning-code`, conform alegerii utilizatorului.
 
 ## Standardul explicațiilor
 Ambele cursuri se adresează unui cititor care cunoaște Python de bază (variabile, liste, bucle și funcții), dar învață conceptele cursului de la zero. Titlurile și ordinea capitolelor se păstrează. Fiecare explicație teoretică este un paragraf simplu de 2–4 propoziții, care leagă principiul, mecanismul și relevanța; analogiile apar numai când clarifică ideea. Evită proza lungă și definițiile enumerate fără context.

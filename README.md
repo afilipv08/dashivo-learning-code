@@ -80,7 +80,7 @@ Validatorul execută fiecare exemplu de algoritmi într-un proces separat. Pentr
 
 ## GitHub și confidențialitate
 
-Repository-ul ales este **privat**: `afilipv08/dashvio`. Nu este configurat hosting sau GitHub Pages. Un repository privat nu este un mecanism de protecție pentru copii ale fișierului HTML: oricine primește fișierul poate citi conținutul inclus.
+Repository-ul ales este **privat**: `afilipv08/dashivo-learning-code`. Nu este configurat hosting sau GitHub Pages. Un repository privat nu este un mecanism de protecție pentru copii ale fișierului HTML: oricine primește fișierul poate citi conținutul inclus.
 
 Materialele pornesc din proiectul local și sunt revizuite conform standardului pedagogic din `goal-and-requirements.md`. Exemplele sunt verificabile cu validatorul de mai sus; trecerea lor nu garantează lipsa oricărei erori editoriale. Lecțiile Cormen sunt sinteze originale, nu manualul complet. Respectă drepturile asupra conținutului și logo-urilor dacă decizi ulterior să distribui sau să publici platforma.
 
