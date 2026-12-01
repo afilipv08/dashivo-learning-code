@@ -42,3 +42,15 @@ test('board, plan, resources and search render', async ({ page }) => {
   await page.fill('#search', 'kafka');
   await expect(page.locator('.rm-step')).toHaveCount(1);
 });
+
+test('reset needs a second click and restores the Notion state', async ({ page }) => {
+  await page.goto('/data-engineer-roadmap.html#/pas/kafka');
+  await page.locator('.rm-seg-b', { hasText: 'Finalizat' }).click();
+  await page.goto('/data-engineer-roadmap.html#/');
+  const reset = page.locator('[data-reset]');
+  await reset.click();
+  await expect(reset).toContainText('Confirmă reset');
+  await reset.click();
+  await page.goto('/data-engineer-roadmap.html#/pas/kafka');
+  await expect(page.locator('.rm-seg-b.on, .rm-seg-b[aria-pressed="true"]').first()).toContainText('De făcut');
+});

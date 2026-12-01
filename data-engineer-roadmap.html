@@ -1209,7 +1209,17 @@ const App = {
       h('div', { class: 'course-actions' },
         h('button', { class: 'btn pri', onclick: () => this.download() }, icon('download', 15), 'Export JSON'),
         h('button', { class: 'btn', onclick: () => file.click() }, icon('upload', 15), 'Import JSON'), file,
-        h('button', { class: 'btn', onclick: () => { if (confirm('Revii la statusurile importate din Notion? Bifele și notițele locale se pierd.')) { Progress.reset(); this.render(); } } }, icon('reset', 15), 'Reset la Notion')));
+        h('button', { class: 'btn', onclick: () => this.copyJSON() }, icon('docs', 15), 'Copiază JSON'),
+        h('button', { class: 'btn', 'data-reset': '', onclick: e => {
+          const b = e.currentTarget;
+          if (b.dataset.armed) { Progress.reset(); this.toast('Revenit la statusurile din Notion.'); this.render(); return; }
+          b.dataset.armed = '1'; b.lastChild.textContent = 'Confirmă reset (bifele locale se pierd)';
+          setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.lastChild.textContent = 'Reset la Notion'; } }, 5000);
+        } }, icon('reset', 15), h('span', null, 'Reset la Notion'))));
+  },
+  async copyJSON() {
+    try { await navigator.clipboard.writeText(Progress.exportJSON()); this.toast('JSON copiat — salvează-l într-un fișier sau lipește-l în repo.'); }
+    catch { this.toast('Copierea a fost blocată de browser — folosește Export JSON.'); }
   },
   download() {
     const url = URL.createObjectURL(new Blob([Progress.exportJSON()], { type: 'application/json' }));
