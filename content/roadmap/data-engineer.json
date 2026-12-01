@@ -1,0 +1,512 @@
+{
+  "id": "data-engineer",
+  "title": "Data Engineering Roadmap",
+  "subtitle": "Traseul Data With Baraa, reorganizat ca dashboard Dashivo",
+  "source": {
+    "name": "Data Engineering Roadmap – By Data With Baraa (copie Notion)",
+    "imported": "2026-12-01",
+    "author": "Baraa Khatib Salkini",
+    "links": [
+      { "label": "Video: How I would learn Data Engineering", "url": "https://www.youtube.com/watch?v=odZHmYgebbw" },
+      { "label": "Canal YouTube Data With Baraa", "url": "http://bit.ly/3GiCVUE" },
+      { "label": "LinkedIn Baraa", "url": "https://www.linkedin.com/in/baraa-khatib-salkini/" }
+    ]
+  },
+  "note": "Statusurile inițiale vin din Notion la data importului. Duratele marcate „estimat” sunt adăugate de Dashivo pentru fazele care nu aveau durată în Notion; ajustează-le în funcție de ritmul tău.",
+  "phases": [
+    {
+      "id": "core",
+      "number": 1,
+      "title": "Core Skills",
+      "motto": "Construiește fundația tehnică.",
+      "summary": "Instrumentele și limbajele de bază pentru orice data engineer: SQL, Python, Git, PySpark, o platformă de date și pipeline-uri. La final scrii cod real, gestionezi pipeline-uri și înțelegi cum funcționează o platformă modernă de date."
+    },
+    {
+      "id": "hired",
+      "number": 2,
+      "title": "Get Hired",
+      "motto": "Pregătește-te pentru primul rol.",
+      "summary": "Arată ce ai învățat: CV puternic, profil LinkedIn optimizat, portofoliu GitHub și aplicări constante. Învățarea reală se întâmplă la job, deci nu rămâne blocat în tutoriale."
+    },
+    {
+      "id": "levelup",
+      "number": 3,
+      "title": "Level Up",
+      "motto": "Crește ca inginer profesionist.",
+      "summary": "Concepte și sisteme scalabile folosite de companiile mari: arhitecturi de date, modelare, procesare, partiționare, cloud, CI/CD, observabilitate și streaming cu Kafka."
+    }
+  ],
+  "steps": [
+    {
+      "id": "sql",
+      "phase": "core",
+      "title": "SQL",
+      "tags": ["Coding"],
+      "weeks": 8,
+      "duration": "2 luni",
+      "notionStatus": "done",
+      "what": "SQL este limbajul datelor: pui întrebări, filtrezi rezultate și transformi tabele.",
+      "why": "În data engineering, SQL este fundația — îl folosești pentru curățare, transformări și depanarea pipeline-urilor.",
+      "tools": ["SQL Server", "PostgreSQL", "MySQL"],
+      "recommendation": "Alege SQL Server: e prietenos pentru începători și apropiat de Azure Synapse. Dacă preferi open-source, PostgreSQL este foarte răspândit.",
+      "skills": [
+        "Interogări — SELECT, WHERE, GROUP BY, ORDER BY",
+        "JOIN-uri — INNER, LEFT etc. (esențial)",
+        "Window functions — ROW_NUMBER, RANK, LAG",
+        "CTE (Common Table Expressions) pentru logică lizibilă"
+      ],
+      "resources": [
+        { "type": "video", "label": "SQL Full Course 30h – Data With Baraa", "url": "https://youtu.be/SSKVgrwhzus" },
+        { "type": "docs", "label": "LeetCode SQL", "url": "https://leetcode.com/" },
+        { "type": "docs", "label": "W3Schools SQL Try-It", "url": "https://www.w3schools.com/sql/trysql.asp?filename=trysql_select_all" },
+        { "type": "docs", "label": "W3Schools SQL", "url": "https://www.w3schools.com/sql/default.asp" },
+        { "type": "course", "label": "Udemy – The Complete SQL Bootcamp (Baraa)", "url": "https://www.udemy.com/course/the-complete-sql-bootcamp-30-hours-go-from-zero-to-hero/" }
+      ]
+    },
+    {
+      "id": "python",
+      "phase": "core",
+      "title": "Python",
+      "tags": ["Coding"],
+      "weeks": 12,
+      "duration": "3 luni",
+      "notionStatus": "done",
+      "what": "Python este un limbaj general, simplu, lizibil și puternic.",
+      "why": "Este motorul data engineer-ului: automatizează sarcini, transformă date, construiește workflow-uri și conectează unelte.",
+      "tools": ["VS Code", "Jupyter Notebook"],
+      "recommendation": "Mergi pe VS Code — e profesional și exact ce vei folosi în proiecte reale.",
+      "skills": [
+        "Variabile și tipuri de date — string-uri, numere",
+        "Structuri de date — liste, tupluri, dicționare, seturi",
+        "Funcții — logică reutilizabilă în scripturi și pipeline-uri",
+        "Lucrul cu fișiere — citire/scriere CSV, JSON, text"
+      ],
+      "resources": [
+        { "type": "video", "label": "Python Bootcamp – Data With Baraa", "url": "https://www.youtube.com/playlist?list=PLNcg_FV9n7qZGfFl2ANI_zISzNp257Lwn" },
+        { "type": "video", "label": "Python – Programming with Mosh", "url": "https://youtu.be/_uQrJ0TkZlc" },
+        { "type": "docs", "label": "PythonTutor – vizualizează execuția", "url": "https://pythontutor.com/" },
+        { "type": "docs", "label": "W3Schools Python", "url": "https://www.w3schools.com/python/" },
+        { "type": "book", "label": "Python Crash Course – Eric Matthes", "url": "https://amzn.eu/d/eqHHQqi" },
+        { "type": "course", "label": "Data Engineer in Python – DataCamp", "url": "https://datacamp.pxf.io/mOaz91" }
+      ]
+    },
+    {
+      "id": "git",
+      "phase": "core",
+      "title": "Git & GitHub",
+      "tags": ["Version Control"],
+      "weeks": 4,
+      "duration": "1 lună",
+      "notionStatus": "done",
+      "what": "Git este un sistem de control al versiunilor: urmărești, gestionezi și salvezi codul.",
+      "why": "Git și GitHub sunt esențiale pentru colaborare, livrarea sigură a pipeline-urilor și un cod curat și organizat.",
+      "tools": ["Git", "GitHub"],
+      "recommendation": "Exersează vizual cu Learn Git Branching, apoi lucrează zilnic cu repo-urile tale Dashivo.",
+      "skills": [
+        "Repository-uri și commit-uri — urmărești clar schimbările",
+        "Branching și merging — lucru în paralel, integrare curată",
+        "Push, pull și clone — sincronizare cu GitHub",
+        "Rezolvarea conflictelor de merge"
+      ],
+      "resources": [
+        { "type": "video", "label": "GitHub Repo Setup – Data With Baraa", "url": "https://www.youtube.com/watch?v=5266en9bae0" },
+        { "type": "video", "label": "Git – Programming with Mosh", "url": "https://youtu.be/8JJ101D3knE" },
+        { "type": "course", "label": "GitHub Foundations – DataCamp", "url": "https://datacamp.pxf.io/gOrDyA" },
+        { "type": "docs", "label": "Learn Git Branching (interactiv)", "url": "https://learngitbranching.js.org/" },
+        { "type": "docs", "label": "Git Docs", "url": "https://git-scm.com/doc" },
+        { "type": "docs", "label": "GitHub Docs", "url": "https://docs.github.com/en/get-started/start-your-journey" }
+      ]
+    },
+    {
+      "id": "spark",
+      "phase": "core",
+      "title": "Spark & PySpark",
+      "tags": ["Coding"],
+      "weeks": 8,
+      "duration": "2 luni",
+      "notionStatus": "progress",
+      "what": "Apache Spark este un motor de procesare big data care distribuie seturi mari de date pe clustere.",
+      "why": "PySpark este Spark din Python — ideal pentru transformări scalabile, joburi batch și pipeline-uri de streaming.",
+      "tools": ["Databricks Notebook", "VS Code (cu PySpark)", "Jupyter Notebook"],
+      "recommendation": "Databricks Community Edition — fără instalare, gata de cloud.",
+      "skills": [
+        "Arhitectura Spark — driver, executori, concepte de bază",
+        "RDD-uri și DataFrame-uri — obiectele de bază pentru procesare",
+        "Transformări și acțiuni — map, filter, reduce, collect",
+        "Spark SQL — interogări SQL direct pe big data"
+      ],
+      "resources": [
+        { "type": "video", "label": "PySpark Tutorial – freeCodeCamp", "url": "https://youtu.be/_C8kWso4ne4" },
+        { "type": "docs", "label": "Databricks Academy – Apache Spark", "url": "https://www.databricks.com/training/catalog/apache-spark-programming-with-databricks-1875" },
+        { "type": "docs", "label": "Apache Spark – PySpark Getting Started", "url": "https://spark.apache.org/docs/latest/api/python/getting_started/index.html" },
+        { "type": "docs", "label": "Databricks – Spark", "url": "https://docs.databricks.com/aws/en/spark/" },
+        { "type": "course", "label": "Introduction to PySpark – DataCamp", "url": "https://datacamp.pxf.io/APAmLo" }
+      ]
+    },
+    {
+      "id": "platform",
+      "phase": "core",
+      "title": "Data Platform",
+      "tags": ["Platform"],
+      "weeks": 8,
+      "duration": "2 luni",
+      "notionStatus": "progress",
+      "what": "O platformă de date este locul unde datele sunt stocate, transformate și pregătite pentru analiză sau machine learning.",
+      "why": "Platforme ca Databricks, Snowflake sau BigQuery sunt inima stack-urilor moderne: rulezi SQL, gestionezi tabele, orchestrezi joburi.",
+      "tools": ["Databricks – big data, Spark, ML", "Snowflake – warehouse SQL rapid", "BigQuery – warehouse serverless Google Cloud"],
+      "recommendation": "Începe cu Databricks — modern, căutat și cu ediție gratuită pentru practică. BigQuery e o alternativă bună dacă preferi Google Cloud.",
+      "skills": [
+        "Notebooks și clustere — creezi notebook-uri și configurezi clustere",
+        "Databricks SQL — interogări de tip warehouse",
+        "Workflows — construiești și programezi joburi",
+        "Unity Catalog — concepte și construirea unui catalog"
+      ],
+      "resources": [
+        { "type": "course", "label": "Databricks – DataCamp", "url": "https://datacamp.pxf.io/N9ezAV" },
+        { "type": "docs", "label": "Databricks Docs", "url": "https://docs.databricks.com/aws/en/" },
+        { "type": "docs", "label": "Databricks – Get started with Data Engineering (ebook)", "url": "https://www.databricks.com/resources/ebook/get-started-data-engineering-databricks" },
+        { "type": "cert", "label": "Databricks Certified Data Engineer Associate", "url": "https://www.databricks.com/learn/certification/data-engineer-associate" }
+      ]
+    },
+    {
+      "id": "pipelines",
+      "phase": "core",
+      "title": "Data Pipelines",
+      "tags": ["Platform"],
+      "weeks": 4,
+      "duration": "1 lună",
+      "notionStatus": "progress",
+      "what": "Un pipeline de date mută, transformă și încarcă date dintr-un loc în altul.",
+      "why": "Este responsabilitatea principală a unui data engineer: pipeline-uri care livrează fiabil date curate din sursă în destinație.",
+      "tools": ["Apache Airflow – open-source", "Databricks Workflows", "Azure Data Factory"],
+      "recommendation": "Dacă ai Databricks Premium, explorează Workflows. Altfel începe cu Airflow — gratuit, răspândit și te învață conceptele de bază.",
+      "skills": [
+        "Procese ETL / ELT — diferența și când folosești fiecare",
+        "Construirea unui pipeline — din sursă în destinație",
+        "Tratarea erorilor și logging — detectezi și rezolvi rapid",
+        "Orchestrare — programare, reîncercări și alerte"
+      ],
+      "resources": [
+        { "type": "video", "label": "Apache Airflow – coder2j", "url": "https://youtu.be/K9AnJ9_ZAXE" },
+        { "type": "video", "label": "Azure Data Factory – Alex the Analyst", "url": "https://youtu.be/sge9qTf8GdY" },
+        { "type": "video", "label": "Databricks Workflows – Databricks", "url": "https://youtu.be/0TOrtVEYeV8" },
+        { "type": "docs", "label": "Apache Airflow Tutorial", "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html" },
+        { "type": "docs", "label": "Databricks Jobs – Microsoft Learn", "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/" },
+        { "type": "docs", "label": "Azure Data Factory – Microsoft Learn", "url": "https://learn.microsoft.com/en-us/training/modules/data-integration-azure-data-factory/1-introduction" }
+      ]
+    },
+    {
+      "id": "project",
+      "phase": "core",
+      "title": "Data Engineering Project",
+      "tags": ["Project"],
+      "weeks": 4,
+      "duration": "1 lună",
+      "notionStatus": "todo",
+      "what": "Proiectul leagă tot ce ai învățat: SQL, Python, PySpark și platforma aleasă.",
+      "why": "Un pipeline complet end-to-end este cea mai bună dovadă că aplici competențele și ești pregătit de job.",
+      "tools": ["Platforma aleasă (Databricks / SQL Server)", "Git & GitHub"],
+      "recommendation": "Idee Dashivo: folosește ca sursă setul tău industrial HUD (database_wh.xlsx) sau date publice, construit pe arhitectura medallion.",
+      "skillsAdded": true,
+      "skills": [
+        "Alege sursa de date și întrebarea de business",
+        "Proiectează arhitectura (Bronze → Silver → Gold)",
+        "Încărcare și transformări cu SQL / PySpark",
+        "Teste de calitate a datelor și logging",
+        "README cu diagramă, dicționar de date și instrucțiuni de rulare",
+        "Publică proiectul pe GitHub"
+      ],
+      "resources": [
+        { "type": "video", "label": "SQL Data Warehouse Full Project – Data With Baraa", "url": "https://youtu.be/9GVqKuTVANE" },
+        { "type": "repo", "label": "DataWithBaraa / sql-data-warehouse-project", "url": "https://github.com/DataWithBaraa/sql-data-warehouse-project" },
+        { "type": "repo", "label": "DataTalksClub / data-engineering-zoomcamp", "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp" },
+        { "type": "book", "label": "Building the Data Lakehouse – Bill Inmon", "url": "https://www.databricks.com/resources/ebook/building-the-data-lakehouse" },
+        { "type": "cert", "label": "Databricks Lakehouse Platform Fundamentals", "url": "https://www.databricks.com/learn/certification/lakehouse-platform-fundamentals" },
+        { "type": "cert", "label": "Data Engineering – DataCamp", "url": "https://datacamp.pxf.io/BnGxqy" }
+      ]
+    },
+    {
+      "id": "cv",
+      "phase": "hired",
+      "title": "Create Your CV",
+      "tags": ["Career"],
+      "weeks": 1,
+      "duration": "1 săptămână (estimat)",
+      "estimated": true,
+      "notionStatus": "progress",
+      "what": "CV-ul este prima impresie: curat, concentrat și 100% relevant pentru data engineering.",
+      "why": "Nu e o listă cu tot ce ai făcut, ci un pitch: arăți că poți construi, învăța și aduce valoare.",
+      "tools": [],
+      "recommendation": "Pune proiectul de data engineering în centru și leagă-l de GitHub.",
+      "skills": [
+        "Date de contact + GitHub + LinkedIn",
+        "Tech stack scurt în partea de sus (SQL, Python, PySpark, Databricks…)",
+        "2–3 bullet-uri per experiență (rezultate sau unelte folosite)",
+        "Secțiune Proiecte cu un proiect real de data engineering",
+        "Opțional: rezumat de 2–3 rânduri"
+      ],
+      "resources": [
+        { "type": "video", "label": "Sfaturi CV – Thomas Frank", "url": "https://www.youtube.com/watch?v=u75hUSShvnc" },
+        { "type": "docs", "label": "Reddit r/dataengineering – Rate my resume", "url": "https://www.reddit.com/r/dataengineering/comments/xzqyrh/rate_my_resume_for_data_engineering_position/" }
+      ]
+    },
+    {
+      "id": "linkedin",
+      "phase": "hired",
+      "title": "Build LinkedIn Profile",
+      "tags": ["Career"],
+      "weeks": 1,
+      "duration": "1 săptămână (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "LinkedIn nu e doar un CV digital, ci pagina ta profesională.",
+      "why": "E primul loc verificat de recrutori, chiar înaintea CV-ului. Un profil gol sau vag poate pierde oportunitatea.",
+      "tools": [],
+      "recommendation": "Tratează LinkedIn ca un mini-portofoliu, nu doar ca un CV.",
+      "skills": [
+        "Fotografie profesională (clară, fundal simplu)",
+        "Headline clar (ex. Data Engineer | Python | SQL)",
+        "Secțiunea About: cine ești, ce ai învățat, spre ce țintești",
+        "Experiență cu bullet-uri (oglindă a CV-ului)",
+        "Secțiunea Skills (SQL, Python, Git, Spark…)",
+        "Secțiunea Featured cu GitHub, proiect sau roadmap"
+      ],
+      "resources": [
+        { "type": "video", "label": "Sfaturi LinkedIn – Jeff Su", "url": "https://www.youtube.com/watch?v=B4OhuzwLc9o" }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "phase": "hired",
+      "title": "Build GIT Portfolio",
+      "tags": ["Career"],
+      "weeks": 2,
+      "duration": "2 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Dacă CV-ul spune ce știi, GitHub arată că poți construi.",
+      "why": "Aici verifică recrutorii dacă ești „the real deal”.",
+      "tools": ["GitHub"],
+      "recommendation": "Un proiect complet cu README bun valorează mai mult decât zece repo-uri neterminate.",
+      "skills": [
+        "Bio curat + fotografie de profil",
+        "1–2 proiecte complete urcate (cu README)",
+        "Tech stack vizibil (SQL, Python, Spark…)",
+        "Legat de CV și LinkedIn"
+      ],
+      "resources": [
+        { "type": "video", "label": "GitHub Repo Setup – Data With Baraa", "url": "https://www.youtube.com/watch?v=5266en9bae0" }
+      ]
+    },
+    {
+      "id": "apply",
+      "phase": "hired",
+      "title": "Apply for Jobs",
+      "tags": ["Career"],
+      "weeks": 4,
+      "duration": "continuu (estimat 1 lună+)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Aici se blochează cei mai mulți: învață, ajustează și așteaptă să se simtă „pregătiți”.",
+      "why": "Nu te vei simți niciodată 100% pregătit — și e în regulă. Baraa a trimis peste 100 de aplicări înainte de primul „da” în Germania.",
+      "tools": ["LinkedIn Jobs", "Indeed", "Glassdoor"],
+      "recommendation": "Nu te opri din învățat în timp ce aplici — începe Faza 3 devreme.",
+      "skills": [
+        "Aplică la minimum 5–10 joburi pe săptămână",
+        "Folosește filtrele pe LinkedIn, Indeed și Glassdoor",
+        "Personalizează puțin CV-ul pentru fiecare aplicare",
+        "Pornește Faza 3 în paralel cu aplicările"
+      ],
+      "resources": []
+    },
+    {
+      "id": "architectures",
+      "phase": "levelup",
+      "title": "Data Architectures",
+      "tags": ["Concept"],
+      "weeks": 3,
+      "duration": "3 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Arhitectura de date este planul de ansamblu al fluxului de date: ingestie, stocare, consum.",
+      "why": "Înțelegerea arhitecturii te ajută să construiești sisteme scalabile și ușor de întreținut — diferența dintre a scrie cod și a fi inginer.",
+      "tools": [],
+      "recommendation": "Începe cu arhitectura medallion (Bronze → Silver → Gold) — standardul în majoritatea lakehouse-urilor.",
+      "skills": ["Data Warehouse", "Data Lake", "Lakehouse"],
+      "resources": [
+        { "type": "video", "label": "What is a Data Warehouse", "url": "https://youtu.be/N9bzvre_jss" },
+        { "type": "video", "label": "SQL Data Warehouse Full Project – Data With Baraa", "url": "https://youtu.be/9GVqKuTVANE" },
+        { "type": "docs", "label": "Medallion Architecture – Databricks", "url": "https://www.databricks.com/glossary/medallion-architecture" }
+      ]
+    },
+    {
+      "id": "modeling",
+      "phase": "levelup",
+      "title": "Data Modeling",
+      "tags": ["Concept"],
+      "weeks": 3,
+      "duration": "3 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Modelarea datelor stabilește cum organizezi tabelele — fapte, dimensiuni, chei — astfel încât datele să fie corecte și ușor de interogat.",
+      "why": "Un model bun face rapoartele simple și rapide; unul slab produce dubluri, totaluri greșite și interogări fragile.",
+      "tools": [],
+      "recommendation": "Exersează star schema pe proiectul tău înainte de Data Vault.",
+      "skills": ["Modelare dimensională (fapte și dimensiuni)", "Modelare Data Vault", "Star schema vs Snowflake schema"],
+      "resources": [
+        { "type": "video", "label": "SQL Data Warehouse Full Project – Data With Baraa", "url": "https://youtu.be/9GVqKuTVANE" }
+      ]
+    },
+    {
+      "id": "processing",
+      "phase": "levelup",
+      "title": "Data Processing",
+      "tags": ["Concept"],
+      "weeks": 3,
+      "duration": "3 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Procesarea datelor transformă date brute în date curate, fiabile și utile — gata pentru analiză, dashboarduri sau ML.",
+      "why": "Alegerea corectă între batch și stream sau între încărcare completă și incrementală decide costul, latența și fiabilitatea.",
+      "tools": [],
+      "recommendation": "Implementează o încărcare incrementală și un SCD tip 2 în proiectul tău.",
+      "skills": ["Batch vs Stream processing", "Încărcare incrementală vs completă", "Slowly Changing Dimensions (SCD)"],
+      "resources": []
+    },
+    {
+      "id": "partitioning",
+      "phase": "levelup",
+      "title": "Data Partitioning",
+      "tags": ["Concept"],
+      "weeks": 2,
+      "duration": "2 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Partiționarea împarte seturi mari de date în bucăți gestionabile după o coloană (dată, regiune, ID).",
+      "why": "Este cheia pentru performanță și cost redus, mai ales cu big data în cloud.",
+      "tools": ["Parquet", "Delta", "ORC"],
+      "recommendation": "Partiționează după coloanele folosite efectiv în filtre și măsoară diferența.",
+      "skills": [
+        "Partiționare după dată sau ID în PySpark, SQL sau dbt",
+        "Evită supra-partiționarea (fișierele mici omoară performanța)",
+        "Folosește formate potrivite (Parquet, Delta, ORC)"
+      ],
+      "resources": []
+    },
+    {
+      "id": "cloud",
+      "phase": "levelup",
+      "title": "Cloud Platform: Azure / AWS / GCP",
+      "tags": ["Platform"],
+      "weeks": 8,
+      "duration": "2 luni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Azure, AWS și GCP oferă stocare, putere de calcul și servicii pentru sisteme de date scalabile, fără servere fizice.",
+      "why": "Aproape orice companie își rulează stack-ul de date în cloud: pipeline-uri, stocare, procesare.",
+      "tools": ["Azure – popular în Europa", "AWS – cel mai folosit global", "GCP – puternic pe analytics și ML"],
+      "recommendation": "Alege una singură. Fiind în Europa, Azure este recomandarea roadmap-ului; AWS e cel mai transferabil global.",
+      "skills": [
+        "Stocare în cloud (Blob, S3, GCS)",
+        "IAM / roluri / control acces",
+        "Un job de calcul de bază (Databricks, EMR etc.)",
+        "Conectezi Spark, Airflow sau dbt la cloud",
+        "Bazele optimizării costurilor"
+      ],
+      "resources": [
+        { "type": "video", "label": "Azure Fundamentals – Adam Marczak (gratuit)", "url": "https://youtu.be/NPEsD6n9A_I" },
+        { "type": "course", "label": "Azure Fundamentals – DataCamp", "url": "https://datacamp.pxf.io/kOka7z" },
+        { "type": "cert", "label": "Azure Fundamentals (AZ-900)", "url": "https://learn.microsoft.com/en-us/certifications/azure-fundamentals/" },
+        { "type": "cert", "label": "AWS Cloud Practitioner", "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
+      ]
+    },
+    {
+      "id": "cicd",
+      "phase": "levelup",
+      "title": "CI/CD",
+      "tags": ["DevOps"],
+      "weeks": 3,
+      "duration": "3 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "CI/CD automatizează fluxul de dezvoltare: de la cod la testare și livrare.",
+      "why": "Te ajută să livrezi mai repede, fără să strici nimic, și să duci pipeline-urile în producție în siguranță.",
+      "tools": ["GitHub Actions – gratuit, simplu", "Azure DevOps", "GitLab CI", "Jenkins"],
+      "recommendation": "Începe cu GitHub Actions — îți automatizezi propriul repo în câteva minute.",
+      "skills": [
+        "Ce înseamnă CI și CD",
+        "Un workflow simplu în GitHub Actions",
+        "Teste sau linting automat la push",
+        "Declanșezi un deploy sau un job de date după commit",
+        "Secrets și variabile de mediu"
+      ],
+      "resources": [
+        { "type": "video", "label": "GitHub Actions – TechWorld with Nana", "url": "https://www.youtube.com/watch?v=R8_veQiYBjI" },
+        { "type": "course", "label": "Introduction to DevOps – DataCamp", "url": "https://datacamp.pxf.io/JKjLga" },
+        { "type": "docs", "label": "GitHub Actions Docs", "url": "https://docs.github.com/en/actions" }
+      ]
+    },
+    {
+      "id": "logging",
+      "phase": "levelup",
+      "title": "Logging and Monitoring",
+      "tags": ["Concept"],
+      "weeks": 2,
+      "duration": "2 săptămâni (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Logging înseamnă să înregistrezi ce face pipeline-ul — fiecare pas, rulare și eroare. Monitorizarea urmărește sănătatea și performanța în timp.",
+      "why": "Când ceva se strică (și se va strica), așa detectezi și repari rapid.",
+      "tools": ["Python logging", "Alerte din orchestrator (Airflow / Workflows)", "Azure Monitor / CloudWatch", "Grafana"],
+      "recommendation": "Pagina din Notion nu avea checklist; sub-skill-urile de mai jos sunt adăugate de Dashivo.",
+      "skillsAdded": true,
+      "skills": [
+        "Logging structurat în Python (niveluri, format, fișiere)",
+        "Metrici de pipeline: durată, volum, rânduri respinse, prospețime",
+        "Alerte la eșec și reîncercări",
+        "Un dashboard simplu de monitorizare"
+      ],
+      "resources": [
+        { "type": "docs", "label": "Python Logging HOWTO", "url": "https://docs.python.org/3/howto/logging.html" }
+      ]
+    },
+    {
+      "id": "kafka",
+      "phase": "levelup",
+      "title": "Apache Kafka",
+      "tags": ["Big Data"],
+      "weeks": 4,
+      "duration": "1 lună (estimat)",
+      "estimated": true,
+      "notionStatus": "todo",
+      "what": "Kafka este un sistem distribuit pentru streaming de date în timp real — un sistem de mesagerie de mare viteză între servicii.",
+      "why": "Este coloana vertebrală a pipeline-urilor real-time: IoT, activitate utilizatori, loguri, sisteme event-driven.",
+      "tools": ["Confluent Cloud – Kafka gestionat (free tier)", "Redpanda – compatibil Kafka, mai simplu", "Docker local – pentru avansați"],
+      "recommendation": "Începe cu Confluent Cloud — pornește în câteva minute.",
+      "skills": [
+        "Arhitectura Kafka (topics, partiții, brokeri)",
+        "Rolul producătorilor și consumatorilor",
+        "Creezi un topic și trimiți mesaje",
+        "O aplicație simplă producer/consumer în Python"
+      ],
+      "resources": [
+        { "type": "video", "label": "Kafka for Beginners – TechWorld with Nana", "url": "https://www.youtube.com/watch?v=QkdkLdMBuL0" },
+        { "type": "video", "label": "Kafka explained – Ex-Meta", "url": "https://www.youtube.com/watch?v=DU8o-OTeoCc" },
+        { "type": "docs", "label": "Apache Kafka Docs", "url": "https://kafka.apache.org/documentation/" }
+      ]
+    }
+  ],
+  "courses": [
+    { "type": "video", "label": "SQL Full Course for Beginners (30h)", "url": "https://youtu.be/SSKVgrwhzus" },
+    { "type": "video", "label": "Python Bootcamp Playlist – Zero to Hero", "url": "https://www.youtube.com/playlist?list=PLNcg_FV9n7qZGfFl2ANI_zISzNp257Lwn" },
+    { "type": "video", "label": "SQL Data Warehouse from Scratch – proiect complet", "url": "https://youtu.be/9GVqKuTVANE" },
+    { "type": "video", "label": "PySpark Tutorial", "url": "https://youtu.be/_C8kWso4ne4" },
+    { "type": "video", "label": "AZ-900 Microsoft Azure Fundamentals", "url": "https://youtu.be/NPEsD6n9A_I" },
+    { "type": "course", "label": "The Complete SQL Bootcamp (Udemy)", "url": "https://bit.ly/4hH947P" },
+    { "type": "course", "label": "Learn Data Engineering – cursuri și coaching", "url": "https://learndataengineering.com/" },
+    { "type": "course", "label": "Associate Data Engineer in SQL – DataCamp", "url": "https://datacamp.pxf.io/LKLReM" },
+    { "type": "course", "label": "Python for Data Engineering – DataCamp", "url": "https://datacamp.pxf.io/raKJjv" },
+    { "type": "course", "label": "IBM Data Engineering", "url": "https://imp.i384100.net/LKQKRV" },
+    { "type": "course", "label": "Advanced Data Engineering with Databricks", "url": "https://www.databricks.com/training/catalog/advanced-data-engineering-with-databricks-971" }
+  ]
+}

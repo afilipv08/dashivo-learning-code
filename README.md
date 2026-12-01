@@ -40,6 +40,20 @@ Fiecare pagină explică rolul, competențele și colaborarea, apoi oferă șapt
 
 Sursele atribuite includ roadmap.sh, Google Machine Learning Crash Course, programele DataTalksClub Zoomcamp și descrierile rolurilor Google Cloud. Deschiderea surselor externe necesită internet. Ordinea propusă este o sinteză, nu un traseu universal sau o garanție de angajare; certificările sunt opționale, iar unele servicii externe pot costa.
 
+## Roadmap Data Engineer
+
+`data-engineer-roadmap.html` este dashboard-ul interactiv al roadmap-ului *Data Engineering* (Data With Baraa), importat din Notion: 3 faze, 19 pași, 79 de sub-skill-uri bifabile. Se deschide direct în browser (dublu-click), funcționează offline și are link și din meniul platformei (**CARIERĂ → Roadmap Data Engineer**).
+
+- **Panou** — progres total, faza curentă, timp rămas, „Continuă de aici”.
+- **Traseu complet / Faze / Pas** — descriere, checklist, unelte, resurse, notițe proprii.
+- **Board** — Kanban (De făcut / În lucru / Finalizat) cu drag & drop.
+- **Plan & termene** — Gantt calculat din duratele roadmap-ului și data de start.
+- **Resurse** — toate video-urile, documentațiile, cursurile și certificările.
+
+Progresul se salvează în browser (`localStorage`). Pentru backup sau mutare pe alt dispozitiv: **Panou → Export JSON**, apoi **Import JSON** pe celălalt dispozitiv. Opțional poți păstra exportul în repo, de ex. `progress/data-engineer-progress.json`.
+
+Conținutul se editează în `content/roadmap/data-engineer.json`; rulează `npm run build` (sau `node scripts/build-roadmap.mjs`) pentru a regenera pagina. Duratele Fazei 2 și 3 nu există în Notion și sunt estimări marcate „estimat”.
+
 ## Practică Pandas
 
 Butonul **Descarcă notebook Pandas** salvează notebook-ul original `.ipynb`. Deschide-l în Jupyter sau VS Code și urmează instrucțiunile de instalare Python din curs. Platforma nu execută cod Python în browser și nu necesită conturi.
