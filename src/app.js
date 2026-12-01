@@ -74,6 +74,7 @@ const App = {
       const active = this.route.course === 'path' && this.route.lesson === path.id;
       nav.append(this.link(path.title, 'path', path.id, { class: 'path-child' + (active ? ' on' : ''), ...(active ? { 'aria-current': 'page' } : {}) }));
     });
+    nav.append(h('a', { href: 'data-engineer-roadmap.html', class: 'path-child', 'data-roadmap-link': '' }, 'Roadmap Data Engineer ↗'));
     document.getElementById('side').replaceChildren(
       h('button', { class: 'ico-btn side-close', 'aria-label': 'Închide meniul', onclick: () => this.closeSide() }, icon('close')),
       h('div', { class: 'brand' }, h('div', { class: 'brand-logo' }, brandImg()), h('div', { class: 'brand-app' }, 'LEARNING CODE')),

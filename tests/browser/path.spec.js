@@ -13,7 +13,8 @@ test('Path is separate from courses and exposes both role subpages', async ({ pa
   await expect(page.getByRole('heading', { name: 'Ce diferă între cele două roluri?' })).toBeVisible();
   await expect(page.locator('#view').getByRole('link', { name: 'Explorează rolul și traseul' })).toHaveCount(2);
   await expect(page.locator('.nav').getByRole('link', { name: 'Path', exact: true })).toBeVisible();
-  await expect(page.locator('.nav .path-child')).toHaveCount(2);
+  await expect(page.locator('.nav .path-child:not([data-roadmap-link])')).toHaveCount(2);
+  await expect(page.locator('.nav [data-roadmap-link]')).toHaveAttribute('href', 'data-engineer-roadmap.html');
 });
 
 test('both role pages contain responsibilities, skills, seven learning stages and sources', async ({ page }) => {
