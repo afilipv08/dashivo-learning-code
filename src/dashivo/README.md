@@ -1,7 +1,6 @@
 # Sistemul vizual Dashivo original
 
-Fișiere copiate **fără modificări** din:
-`/Users/afilipv/0_Etsy/Claude_Code/Reusable_Skill_Dashboards/reference-app/`
+Fișiere copiate **fără modificări** din aplicația de referință Dashivo (`reference-app/`):
 
 - `src/styles.css`, `src/themes.css`, `src/themes.js`, `src/shell.css`
 - `assets/logo.png`, `assets/logo-white.png`, `assets/mark.png`
