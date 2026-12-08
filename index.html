@@ -662,6 +662,12 @@ html[data-theme=dashivo] .g-dy.off,html[data-theme=cream] .g-dy.off{color:var(--
 .tl-field{display:flex;align-items:center;gap:6px;color:var(--muted)}.tl-field input{width:70px;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 8px}.tl-deadline{font:700 18px var(--font);margin:4px 0 14px;color:var(--accent)}
 .chunk .progress-note{margin:0 0 8px}.chunk-when{font-size:13px;font-weight:600;line-height:1.6}
 .step.skipped{cursor:default;opacity:.55}.step.skipped .step-name{text-decoration:line-through}.step.skipped small{text-decoration:none;display:inline-block;width:100%}.step.skipped .dot{border-style:dashed}.skip-btn{display:block;margin:0 0 6px auto;padding:6px 2px;min-height:32px;background:none;border:0;color:var(--muted);font:600 12px var(--font);text-decoration:underline;cursor:pointer}.skip-note{font-size:13px;font-weight:600;line-height:1.6;margin:8px 0 0}
+.rm-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:10px}.rm-slider span{display:flex;justify-content:space-between;font-size:12px}.rm-slider input{width:100%;height:32px;accent-color:var(--accent)}
+.rm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}.rm-kpi{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.rm-kpi span,.rm-kpi small{font-size:11px;color:var(--muted)}.rm-kpi strong{font-size:18px}.rm-kpi.rm-late{border-color:var(--accent)}.rm-kpi.rm-late small{color:var(--accent);font-weight:700}.rm-kpi.rm-ahead small{color:var(--text);font-weight:700}
+.rm-boost{width:100%;margin-top:8px;min-height:40px;border:1px dashed var(--accent-line);border-radius:12px;background:var(--accent-soft);color:var(--text);font:600 12px var(--font);cursor:pointer}
+.rm-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.rm-goal{display:flex;align-items:center;gap:10px}.rm-goal strong{display:block;font-size:13px}.rm-goal small{font-size:12px;color:var(--muted)}.rm-ring{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--accent) var(--p),var(--track) 0)}.rm-ring b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel);font-size:11px}
+.rm-versus{margin-bottom:12px}
+.rm-gantt{border-top:1px solid var(--line);padding-top:6px}.rm-g-axis{position:relative;height:18px;font-size:11px;color:var(--muted)}.rm-g-axis span{position:absolute;white-space:nowrap}.rm-g-row{border-top:1px solid var(--line)}.rm-g-row.off{padding:8px 0;opacity:.55}.rm-g-btn,.rm-g-step{display:block;width:100%;padding:8px 0;background:none;border:0;color:var(--text);font-family:var(--font);text-align:left;cursor:pointer}.rm-g-step{padding:4px 0}.rm-g-step .rm-g-head{padding-left:14px}.rm-g-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}.rm-g-step .rm-g-head{font-weight:400;font-size:12px}.rm-g-head small{color:var(--muted);font-weight:400;white-space:nowrap}.rm-lane{display:block;position:relative;height:14px;margin-top:4px}.rm-lane b{position:absolute;top:2px;height:10px;border-radius:4px;background:var(--accent)}.rm-g-step .rm-lane{height:10px}.rm-g-step .rm-lane b{height:6px;opacity:.7}.rm-lane em{position:absolute;left:0;top:-2px;font-style:normal;font-size:12px;color:var(--accent)}.rm-goal-line{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed var(--muted)}.rm-g-progress{display:block;height:3px;margin-top:4px;background:var(--track);border-radius:3px;overflow:hidden}.rm-g-progress span{display:block;height:100%;background:var(--text)}.rm-g-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}.rm-g-legend i{height:12px;border-left:2px dashed var(--muted)}.rm-readout{margin-top:8px;min-height:36px;padding:8px 10px;border-radius:8px;background:var(--track);font-size:12px;line-height:1.5}
 </style></head><body>
 <a class="skip-link" href="#view">Sari la conținut</a>
 <div class="app"><div class="back" id="back"></div><aside class="side" id="side" aria-label="Navigare principală"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="view" tabindex="-1"></main></div></div>
@@ -1777,13 +1783,18 @@ const App = {
     const saved = out.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
     return h('p', { class: 'skip-note' }, `Pași anulați: ${out.length}. Impact: ${hrs(saved)} mai puțin de lucrat, adică ${wk(saved / weekly(r.id))} în ritmul tău.`);
   },
+  jump(s) {
+    this.open.add(s.id);
+    this.render();
+    const row = document.querySelector(`[data-id="${CSS.escape(s.id)}"]`);
+    row.scrollIntoView({ block: 'center' });
+    row.focus({ preventScroll: true });
+  },
   roadmap(r) {
     const t = timeline(r);
     return h('div', null,
       h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), this.skipNote(r), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
-      chunksCard(r),
-      h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Progres pe secțiuni'), r.phases.map((p) => h('div', { class: 'section-row' }, h('div', { class: 'section-name' }, p.name), bar(stats(leaves(r, [p])), p.name)))),
-      timelineCard(r, (sel) => this.rerender(sel)),
+      planCard(r, (sel) => this.rerender(sel), (s) => this.jump(s)),
       r.phases.map((p) => h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, p.name), bar(stats(leaves(r, [p])), p.name), p.steps.map((s) => this.step(s, false, r, t)))),
       h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Resurse'), h('ul', { class: 'res' }, r.links.map((l) => h('li', null, h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))))));
   },
@@ -1888,59 +1899,124 @@ const CHUNKS = {
   'ai-engineer': ['Până la CV și angajare', ['Foundations', 'LLM Model Interaction', 'Build and Run AI Systems', 'Career'], 'De la angajare la expert'],
   python: ['Până la nivel intermediar', ['Beginner Level', 'Intermediate Level'], 'Până la expert'],
 };
-const chunksCard = (r) => {
-  const [first, names, second] = CHUNKS[r.id];
-  const parts = [[first, r.phases.filter((p) => names.includes(p.name))], [second, r.phases.filter((p) => !names.includes(p.name))]].filter(([, phases]) => phases.length);
+// Interactive plan: key numbers, rhythm sliders and a phase/step Gantt chart.
+const openPhases = new Set();
+const monthFmt = (ms) => new Date(ms).toLocaleDateString('ro-RO', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+const span = (days) => (days >= 60 ? `${Math.round(days / 30.4)} luni` : days >= 14 ? `${Math.round(days / 7)} săptămâni` : `${days} ${days === 1 ? 'zi' : 'zile'}`);
+// Dates for the work still left, in roadmap order, at the real pace once it is measured.
+const schedule = (r) => {
   const t = timeline(r);
-  let before = 0;
-  return h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Obiective'), parts.map(([title, phases], i) => {
-    const steps = live(leaves(r, phases));
-    const left = steps.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
-    before += left;
-    const last = t?.dates[steps.at(-1)?.id];
-    const when = !steps.length ? 'Toți pașii sunt anulați.' : !left ? 'Atins.' : t
-      ? `Deadline ${last.planned ? fmt(last.planned) : '–'} · estimat ${fmt(last.forecast)}`
-      : `Deadline ${fmt(today() + (before / weekly(r.id)) * 7 * DAY)} dacă începi azi`;
-    return h('div', { class: 'section-row chunk' }, h('div', { class: 'section-name' }, `${i + 1}. ${title}`), h('p', { class: 'progress-note' }, phases.map((p) => p.name).join(' → ')), bar(stats(steps), title),
-      h('div', { class: 'chunk-when' }, `${left ? `Rămase ${hrs(left)}. ` : ''}${when}`));
-  }), parts.length === 1 ? h('p', { class: 'progress-note' }, 'Roadmap-ul acesta nu are în Notion o etapă separată după angajare.') : null);
+  const from = t ? Math.max(today(), t.start) : today();
+  const pace = t ? t.pace : 1;
+  const at = {};
+  let end = from;
+  for (const s of live(leaves(r))) {
+    const begin = end;
+    end += ((weeksOf(r.id, s) * (1 - fraction(s))) / pace) * 7 * DAY;
+    at[s.id] = [begin, end];
+  }
+  return { t, from, end, at };
+};
+const hoursLeft = (r, steps) => steps.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
+
+const planBody = (r, rerender, jump, redraw) => {
+  const { t, from, end, at } = schedule(r);
+  const all = live(leaves(r));
+  if (!all.length) return h('p', { class: 'tl-deadline' }, 'Toți pașii sunt anulați.');
+  const left = hoursLeft(r, all);
+  const axis = Math.max(end - from, DAY);
+  const x = (ms) => ((ms - from) / axis) * 100;
+  const tile = (label, value, note, kind = '') => h('div', { class: `rm-kpi ${kind && `rm-${kind}`}` }, h('span', null, label), h('strong', null, value), note ? h('small', null, note) : null);
+
+  const [first, names, second] = CHUNKS[r.id];
+  const goals = [[first.replace('Până la ', ''), r.phases.filter((p) => names.includes(p.name))], [second.replace(/^.*la /, ''), r.phases.filter((p) => !names.includes(p.name))]]
+    .map(([title, phases]) => ({ title: title[0].toUpperCase() + title.slice(1), steps: live(leaves(r, phases)) })).filter((g) => g.steps.length);
+  const goalEnd = goals.length > 1 ? at[goals[0].steps.at(-1).id][1] : null;
+
+  const status3 = !t || !t.left ? ['', ''] : !t.measured ? ['', t.elapsed >= 2 ? 'nimic bifat de la start' : 'ritm încă nemăsurat'] : t.delta > 7 ? ['late', `▲ ${span(t.delta)} întârziere`] : t.delta < -7 ? ['ahead', `▼ ${span(-t.delta)} avans`] : ['ahead', '✓ în grafic'];
+  const kpis = h('div', { class: 'rm-kpis' },
+    tile(t ? 'Deadline (plan)' : 'Gata dacă începi azi', !left ? 'Terminat' : fmt(t ? t.plannedEnd : end)),
+    t ? tile('Estimat', !t.left ? 'Terminat' : fmt(t.forecastEnd), status3[1], status3[0]) : tile('Durată', span(Math.round((end - from) / DAY))),
+    tile('Ore rămase', hrs(left)),
+    tile('Progres', pctText(stats(all).percent)));
+
+  const goalRow = h('div', { class: 'rm-goals' }, goals.map((g, i) => {
+    const rest = hoursLeft(r, g.steps);
+    const v = stats(g.steps);
+    return h('div', { class: 'rm-goal' }, h('span', { class: 'rm-ring', style: { '--p': `${v.percent}%` } }, h('b', null, `${Math.floor(v.percent)}%`)),
+      h('div', null, h('strong', null, `${i + 1}. ${g.title}`), h('small', null, rest ? `${fmt(at[g.steps.at(-1).id][1])} · ${hrs(rest)}` : '✓ atins')));
+  }));
+
+  const { h: perDay, d } = rhythm(r.id);
+  const more = perDay + 0.5;
+  const gain = Math.round((left / (perDay * d) - left / (more * d)) * 7);
+  const boost = left && gain > 0 && more <= 16 ? h('button', { class: 'rm-boost', onclick: () => { plan.rhythm[r.id] = { ...rhythm(r.id), h: more }; savePlan(); rerender('#hours-day'); } }, `+30 min pe zi → termini cu ${span(gain)} mai devreme`) : null;
+
+  const readout = h('div', { class: 'rm-readout', 'aria-live': 'polite' }, 'Atinge o etapă ca să-i vezi pașii.');
+  const lane = (a, b, done, text) => {
+    const show = () => { readout.textContent = text; };
+    return h('span', { class: 'rm-lane', onmouseenter: show, onclick: show },
+      goalEnd === null ? null : h('i', { class: 'rm-goal-line', style: { left: `${x(goalEnd)}%` } }),
+      done ? h('em', null, '✓') : h('b', { style: { left: `min(${x(a)}%, calc(100% - 6px))`, width: `max(6px, ${x(b) - x(a)}%)` } }));
+  };
+  const months = Math.max(1, Math.ceil(axis / (30.4 * DAY)));
+  const step = [1, 2, 3, 6, 12, 24].find((n) => months / n <= 4) || 24;
+  const ticks = [];
+  for (let m = 0; m * step * 30.4 * DAY <= axis * 0.85; m += 1) ticks.push(from + m * step * 30.4 * DAY);
+
+  const rows = r.phases.map((p) => {
+    const steps = live(leaves(r, [p]));
+    if (!steps.length) return h('div', { class: 'rm-g-row off' }, h('div', { class: 'rm-g-head' }, h('span', null, p.name), h('small', null, 'anulată')));
+    const v = stats(steps);
+    const rest = hoursLeft(r, steps);
+    const a = at[steps[0].id][0];
+    const b = at[steps.at(-1).id][1];
+    const key = `${r.id}/${p.name}`;
+    const open = openPhases.has(key);
+    const toggle = () => { openPhases[open ? 'delete' : 'add'](key); redraw(`[data-phase="${CSS.escape(p.name)}"]`); };
+    return h('div', { class: 'rm-g-row' },
+      h('button', { class: 'rm-g-btn', 'data-phase': p.name, 'aria-expanded': String(open), onclick: toggle },
+        h('span', { class: 'rm-g-head' }, h('span', null, `${open ? '▾' : '▸'} ${p.name}`), h('small', null, `${v.done}/${v.total} · ${pctText(v.percent)} · ${rest ? monthFmt(b) : 'gata'}`)),
+        lane(a, b, !rest, rest ? `${p.name}: ${fmt(a)} → ${fmt(b)} · ${hrs(rest)}` : `${p.name}: gata`),
+        h('span', { class: 'rm-g-progress' }, h('span', { style: { width: `${v.percent}%` } }))),
+      open ? steps.map((s) => {
+        const [from1, to] = at[s.id];
+        const need = totalHours(r.id, s) * (1 - fraction(s));
+        return h('button', { class: 'rm-g-step', onclick: () => jump(s) },
+          h('span', { class: 'rm-g-head' }, h('span', null, s.name), h('small', null, need ? `${hrs(need)} · ${fmt(to)} ›` : 'gata ›')),
+          lane(from1, to, !need, need ? `${s.name}: ${fmt(from1)} → ${fmt(to)} · ${hrs(need)}` : `${s.name}: gata`));
+      }) : null);
+  });
+
+  return h('div', null, kpis, boost, goalRow,
+    t ? h('div', { class: 'rm-versus' }, track('Planificat până azi', t.expected, 'planned'), track('Realizat', t.actual, 'real')) : null,
+    h('div', { class: 'rm-gantt' },
+      h('div', { class: 'rm-g-axis', 'aria-hidden': 'true' }, ticks.map((ms) => h('span', { style: { left: `${x(ms)}%` } }, monthFmt(ms)))),
+      rows),
+    goalEnd === null ? null : h('div', { class: 'rm-g-legend' }, h('i'), `Linia punctată: ${goals[0].title}, ${fmt(goalEnd)}`),
+    readout);
 };
 
-const timelineCard = (r, rerender) => {
-  const t = timeline(r);
-  const all = live(leaves(r));
-  const sum = (f) => all.reduce((a, s) => a + f(s), 0);
-  const learn = sum((s) => hoursOf(r.id, s)[0]);
-  const practice = sum((s) => hoursOf(r.id, s)[1]);
-  const left = sum((s) => totalHours(r.id, s) * (1 - fraction(s)));
-  const field = (id, label, key, max, step) => h('label', { class: 'tl-field' }, label, h('input', { type: 'number', id, min: step, max, step, inputmode: 'decimal', value: rhythm(r.id)[key], onchange: (e) => {
-    const v = Number(e.target.value);
-    if (v > 0 && v <= max) plan.rhythm[r.id] = { ...rhythm(r.id), [key]: v };
-    savePlan();
-    rerender(`#${id}`);
-  } }));
-  const input = h('input', { type: 'date', id: 'start-date', value: plan.start[r.id] || '', onchange: (e) => { setStart(r, e.target.value); rerender('#start-date'); } });
-  const head = [h('h3', { class: 'phase-title' }, 'Cronologie și ore'),
-    h('div', { class: 'tl-start' }, field('hours-day', 'Ore pe zi', 'h', 16, 0.5), field('days-week', 'Zile pe săptămână', 'd', 7, 1)),
-    h('div', { class: 'tl-start' }, h('label', { for: 'start-date' }, 'Data de start'), input,
-      t ? null : h('button', { class: 'btn pri', onclick: () => { setStart(r, iso(today())); rerender('#start-date'); } }, 'Începe de azi')),
-    h('p', { class: 'tl-left' }, `Total ${hrs(learn + practice)}: ${hrs(learn)} învățare + ${hrs(practice)} practică. Rămase: ${hrs(left)}.`),
-    h('p', { class: 'tl-deadline' }, !all.length ? 'Toți pașii sunt anulați.' : !left ? 'Roadmap terminat.' : `Deadline: ${fmt(t ? t.plannedEnd : today() + (left / weekly(r.id)) * 7 * DAY)}`, t || !left ? '' : ' dacă începi azi')];
-  if (!t) return h('section', { class: 'card mt' }, head, h('p', { class: 'progress-note' }, 'Orele sunt estimări, le poți schimba la fiecare pas. Cu o dată de start apar planul și ritmul real.'));
-  const verdict = !all.length ? '' : !t.left ? 'Roadmap terminat.' : !t.measured ? 'Estimarea folosește ritmul din plan până ai cel puțin 2 săptămâni și ceva progres.' : t.delta > 7 ? `Ești în urmă: cu ${t.delta} zile peste plan.` : t.delta < -7 ? `Ești înaintea planului cu ${-t.delta} zile.` : 'Ești în grafic.';
-  const phases = r.phases.map((p) => {
-    const steps = live(leaves(r, [p]));
-    if (!steps.length) return h('tr', null, h('td', null, p.name), h('td', null, '–'), h('td', null, 'Anulată'));
-    const last = steps.at(-1);
-    const done = steps.every((s) => status(s) === 'done');
-    return h('tr', null, h('td', null, p.name), h('td', null, t.dates[last.id].planned ? fmt(t.dates[last.id].planned) : '–'), h('td', null, done ? 'Gata' : fmt(t.dates[last.id].forecast)));
-  });
-  return h('section', { class: 'card mt' }, head,
-    track(`Planificat până azi · final ${fmt(t.plannedEnd)}`, t.expected, 'planned'),
-    track(`Realizat · final estimat ${fmt(t.forecastEnd)}`, t.actual, 'real'),
-    h('p', { class: 'tl-left' }, t.left ? `Mai sunt ${wk(t.left / t.pace)}${wk(t.left / t.pace) === wk(t.left) ? '' : ` (${wk(t.left)} de conținut)`}.` : '', ' ', verdict),
-    h('table', { class: 'tl-table' }, h('thead', null, h('tr', null, h('th', null, 'Etapă'), h('th', null, 'Plan'), h('th', null, 'Estimat'))), h('tbody', null, phases)),
-    h('p', { class: 'progress-note' }, 'Deadline-ul vine din orele planificate; „final estimat” din ritmul bifelor. Procentele se raportează la ce mai era de învățat la start. Orele sunt estimări, le poți schimba la fiecare pas.'));
+const planCard = (r, rerender, jump) => {
+  const body = h('div');
+  const redraw = (focus) => {
+    body.replaceChildren(planBody(r, rerender, jump, redraw));
+    if (focus) body.querySelector(focus)?.focus({ preventScroll: true });
+  };
+  const slider = (id, label, key, min, max, step, unit) => {
+    const value = rhythm(r.id)[key];
+    const out = h('strong', null, unit(value));
+    return h('label', { class: 'rm-slider' }, h('span', null, label, out), h('input', { type: 'range', id, min, max: Math.max(max, value), step, value,
+      oninput: (e) => { const v = Number(e.target.value); plan.rhythm[r.id] = { ...rhythm(r.id), [key]: v }; out.textContent = unit(v); savePlan(); redraw(); },
+      onchange: () => rerender(`#${id}`) }));
+  };
+  const date = h('input', { type: 'date', id: 'start-date', value: plan.start[r.id] || '', onchange: (e) => { setStart(r, e.target.value); rerender('#start-date'); } });
+  redraw();
+  return h('section', { class: 'card mt rm-plan' }, h('h3', { class: 'phase-title' }, 'Planul tău'),
+    h('div', { class: 'rm-sliders' }, slider('hours-day', 'Ore pe zi', 'h', 0.5, 8, 0.5, hrs), slider('days-week', 'Zile pe săptămână', 'd', 1, 7, 1, String)),
+    h('div', { class: 'tl-start' }, h('label', { for: 'start-date' }, 'Start'), date,
+      plan.start[r.id] ? null : h('button', { class: 'btn pri', onclick: () => { setStart(r, iso(today())); rerender('#start-date'); } }, 'Începe de azi')),
+    body);
 };
 
 App.boot();

@@ -169,13 +169,18 @@ const App = {
     const saved = out.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
     return h('p', { class: 'skip-note' }, `Pași anulați: ${out.length}. Impact: ${hrs(saved)} mai puțin de lucrat, adică ${wk(saved / weekly(r.id))} în ritmul tău.`);
   },
+  jump(s) {
+    this.open.add(s.id);
+    this.render();
+    const row = document.querySelector(`[data-id="${CSS.escape(s.id)}"]`);
+    row.scrollIntoView({ block: 'center' });
+    row.focus({ preventScroll: true });
+  },
   roadmap(r) {
     const t = timeline(r);
     return h('div', null,
       h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), this.skipNote(r), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
-      chunksCard(r),
-      h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Progres pe secțiuni'), r.phases.map((p) => h('div', { class: 'section-row' }, h('div', { class: 'section-name' }, p.name), bar(stats(leaves(r, [p])), p.name)))),
-      timelineCard(r, (sel) => this.rerender(sel)),
+      planCard(r, (sel) => this.rerender(sel), (s) => this.jump(s)),
       r.phases.map((p) => h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, p.name), bar(stats(leaves(r, [p])), p.name), p.steps.map((s) => this.step(s, false, r, t)))),
       h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Resurse'), h('ul', { class: 'res' }, r.links.map((l) => h('li', null, h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))))));
   },
