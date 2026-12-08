@@ -70,10 +70,18 @@ const App = {
   step(s, child = false) {
     if (s.sub) return h('div', null, h('div', { class: 'step-group' }, s.name), s.sub.map((c) => this.step(c, true)));
     const st = status(s);
-    return h('button', { class: `step ${st}${child ? ' child' : ''}`, 'data-id': s.id, 'aria-label': `${s.name}: ${LABEL[st]}`, onclick: () => this.cycle(s) },
+    const row = h('button', { class: `step ${st}${child ? ' child' : ''}`, 'data-id': s.id, 'aria-label': `${s.name}: ${LABEL[st]}`, onclick: () => this.cycle(s) },
       h('span', { class: 'dot' }, st === 'done' ? icon('check', 14) : null),
       h('span', { class: 'step-name' }, s.name, s.note ? h('small', null, s.note) : null),
       h('span', { class: 'badge-st' }, LABEL[st]));
+    return s.learn || s.links ? [row, this.details(s)] : row;
+  },
+  open: new Set(),
+  details(s) {
+    return h('details', { class: 'info', open: this.open.has(s.id), ontoggle: (e) => { this.open[e.target.open ? 'add' : 'delete'](s.id); } },
+      h('summary', null, s.links ? `Resurse (${s.links.length})` : 'De învățat'),
+      s.learn ? [h('h4', null, 'De învățat'), h('ul', null, s.learn.map((t) => h('li', null, t)))] : null,
+      s.links ? [h('h4', null, 'Resurse'), h('ul', null, s.links.map((l) => h('li', null, h('span', { class: 'tag' }, l.type), h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))))] : null);
   },
   cycle(s) {
     saved[s.id] = NEXT[status(s)];

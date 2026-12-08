@@ -36,37 +36,277 @@
      {
       "name": "Python",
       "status": "done",
-      "note": "3 luni"
+      "note": "3 luni",
+      "learn": [
+       "Variables & Data Types",
+       "Data Structures",
+       "Functions",
+       "Working with Files"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Python by Data with Baraa",
+        "url": "https://www.youtube.com/playlist?list=PLNcg_FV9n7qZGfFl2ANI_zISzNp257Lwn"
+       },
+       {
+        "type": "YouTube",
+        "title": "Python Course by Mosh",
+        "url": "https://youtu.be/_uQrJ0TkZlc"
+       },
+       {
+        "type": "Docs",
+        "title": "PythonTutor",
+        "url": "https://pythontutor.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools Python",
+        "url": "https://www.w3schools.com/python/"
+       },
+       {
+        "type": "Carte",
+        "title": "Python Crash Course (Eric Matthes)",
+        "url": "https://amzn.eu/d/eqHHQqi"
+       },
+       {
+        "type": "Plătit",
+        "title": "Data Engineer in Python (DataCamp)",
+        "url": "https://datacamp.pxf.io/mOaz91"
+       }
+      ]
      },
      {
       "name": "SQL",
       "status": "done",
-      "note": "2 luni"
+      "note": "2 luni",
+      "learn": [
+       "Queries: SELECT, WHERE, GROUP BY, ORDER BY",
+       "Joins",
+       "Window Functions",
+       "CTE"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "SQL 30 ore (Baraa)",
+        "url": "https://youtu.be/SSKVgrwhzus"
+       },
+       {
+        "type": "Docs",
+        "title": "LeetCode",
+        "url": "https://leetcode.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools Try-It",
+        "url": "https://www.w3schools.com/sql/trysql.asp?filename=trysql_select_all"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools SQL",
+        "url": "https://www.w3schools.com/sql/default.asp"
+       },
+       {
+        "type": "Plătit",
+        "title": "Udemy SQL Bootcamp (Baraa)",
+        "url": "https://www.udemy.com/course/the-complete-sql-bootcamp-30-hours-go-from-zero-to-hero/?referralCode=D20781228C2EB8B98339"
+       }
+      ]
      },
      {
       "name": "Spark & PySpark",
       "status": "progress",
-      "note": "2 luni"
+      "note": "2 luni",
+      "learn": [
+       "Spark Architecture",
+       "RDDs & DataFrames",
+       "Transformations & Actions",
+       "Spark SQL"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "PySpark (freeCodeCamp)",
+        "url": "https://youtu.be/_C8kWso4ne4"
+       },
+       {
+        "type": "Docs",
+        "title": "Databricks Academy: Apache Spark",
+        "url": "https://www.databricks.com/training/catalog/apache-spark-programming-with-databricks-1875"
+       },
+       {
+        "type": "Docs",
+        "title": "PySpark Getting Started",
+        "url": "https://spark.apache.org/docs/latest/api/python/getting_started/index.html"
+       },
+       {
+        "type": "Docs",
+        "title": "Databricks Spark",
+        "url": "https://docs.databricks.com/aws/en/spark/"
+       },
+       {
+        "type": "Plătit",
+        "title": "Introduction to PySpark (DataCamp)",
+        "url": "https://datacamp.pxf.io/APAmLo"
+       }
+      ]
      },
      {
       "name": "Git & GitHub",
       "status": "done",
-      "note": "1 lună"
+      "note": "1 lună",
+      "learn": [
+       "Repositories & Commits",
+       "Branching & Merging",
+       "Push, Pull & Clone",
+       "Resolving Conflicts"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "GitHub Repo Setup (Baraa)",
+        "url": "https://www.youtube.com/watch?v=5266en9bae0"
+       },
+       {
+        "type": "YouTube",
+        "title": "Git by Mosh",
+        "url": "https://youtu.be/8JJ101D3knE"
+       },
+       {
+        "type": "Plătit",
+        "title": "GitHub Foundations (DataCamp)",
+        "url": "https://datacamp.pxf.io/gOrDyA"
+       },
+       {
+        "type": "Docs",
+        "title": "Learn Git Branching",
+        "url": "https://learngitbranching.js.org/"
+       },
+       {
+        "type": "Docs",
+        "title": "Git Docs",
+        "url": "https://git-scm.com/doc"
+       },
+       {
+        "type": "Docs",
+        "title": "GitHub Docs",
+        "url": "https://docs.github.com/en/get-started/start-your-journey"
+       }
+      ]
      },
      {
       "name": "Data Pipelines",
       "status": "progress",
-      "note": "1 lună"
+      "note": "1 lună",
+      "learn": [
+       "ETL / ELT",
+       "Building a Data Pipeline",
+       "Error Handling & Logging",
+       "Data Orchestration"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Apache Airflow (Coder2j)",
+        "url": "https://youtu.be/K9AnJ9_ZAXE"
+       },
+       {
+        "type": "YouTube",
+        "title": "Azure Data Factory (Alex the Analyst)",
+        "url": "https://youtu.be/sge9qTf8GdY"
+       },
+       {
+        "type": "YouTube",
+        "title": "Databricks Workflows",
+        "url": "https://youtu.be/0TOrtVEYeV8"
+       },
+       {
+        "type": "Docs",
+        "title": "Apache Airflow Tutorial",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html"
+       },
+       {
+        "type": "Docs",
+        "title": "Databricks Workflows (Microsoft)",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/"
+       },
+       {
+        "type": "Docs",
+        "title": "Azure Data Factory (Microsoft)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/data-integration-azure-data-factory/1-introduction"
+       }
+      ]
      },
      {
       "name": "Data Platform",
       "status": "progress",
-      "note": "2 luni"
+      "note": "2 luni",
+      "learn": [
+       "Notebooks & Clusters",
+       "Databricks SQL",
+       "Workflows",
+       "Unity Catalog"
+      ],
+      "links": [
+       {
+        "type": "Plătit",
+        "title": "Databricks (DataCamp)",
+        "url": "https://datacamp.pxf.io/N9ezAV"
+       },
+       {
+        "type": "Docs",
+        "title": "Databricks Docs",
+        "url": "https://docs.databricks.com/aws/en/"
+       },
+       {
+        "type": "Docs",
+        "title": "Get Started: Data Engineering on Databricks",
+        "url": "https://www.databricks.com/resources/ebook/get-started-data-engineering-databricks"
+       },
+       {
+        "type": "Certificare",
+        "title": "Databricks Data Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/data-engineer-associate"
+       }
+      ]
      },
      {
       "name": "Data Engineering Project",
       "status": "todo",
-      "note": "1 lună"
+      "note": "1 lună",
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "SQL Data Warehouse Full Project (Baraa)",
+        "url": "https://youtu.be/9GVqKuTVANE"
+       },
+       {
+        "type": "Repo",
+        "title": "Proiectul lui Baraa",
+        "url": "https://github.com/DataWithBaraa/sql-data-warehouse-project"
+       },
+       {
+        "type": "Repo",
+        "title": "DataTalksClub Zoomcamp",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main"
+       },
+       {
+        "type": "Carte",
+        "title": "Building the Data Lakehouse (Bill Inmon)",
+        "url": "https://www.databricks.com/resources/ebook/building-the-data-lakehouse"
+       },
+       {
+        "type": "Certificare",
+        "title": "Lakehouse Platform Fundamentals",
+        "url": "https://www.databricks.com/learn/certification/lakehouse-platform-fundamentals"
+       },
+       {
+        "type": "Certificare",
+        "title": "Data Engineering (DataCamp)",
+        "url": "https://datacamp.pxf.io/BnGxqy"
+       }
+      ]
      }
     ]
    },
@@ -75,19 +315,72 @@
     "steps": [
      {
       "name": "Create Your CV",
-      "status": "progress"
+      "status": "progress",
+      "learn": [
+       "Date de contact, GitHub, LinkedIn",
+       "Tech stack scurt sus",
+       "2–3 puncte per experiență",
+       "Secțiune de proiecte",
+       "Rezumat scurt (opțional)"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Sfaturi CV (Thomas Frank)",
+        "url": "https://www.youtube.com/watch?v=u75hUSShvnc"
+       },
+       {
+        "type": "Docs",
+        "title": "Discuție Reddit: CV de Data Engineer",
+        "url": "https://www.reddit.com/r/dataengineering/comments/xzqyrh/rate_my_resume_for_data_engineering_position/"
+       }
+      ]
      },
      {
       "name": "Build LinkedIn Profile",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Fotografie profesională",
+       "Headline",
+       "About",
+       "Experience",
+       "Skills",
+       "Featured"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Sfaturi LinkedIn (Jeff Su)",
+        "url": "https://www.youtube.com/watch?v=B4OhuzwLc9o"
+       }
+      ]
      },
      {
       "name": "Build GIT Portfolio",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Bio și poză",
+       "1–2 proiecte complete cu README",
+       "Tech stack",
+       "Link în CV și LinkedIn"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "GitHub Repo Setup (Baraa)",
+        "url": "https://www.youtube.com/watch?v=5266en9bae0"
+       }
+      ]
      },
      {
       "name": "Apply for Jobs",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "5–10 aplicații pe săptămână",
+       "Filtre pe LinkedIn, Indeed, Glassdoor",
+       "CV adaptat fiecărei aplicații",
+       "Continuă să înveți în timp ce aplici"
+      ]
      }
     ]
    },
@@ -96,31 +389,144 @@
     "steps": [
      {
       "name": "Cloud Platform: Azure / AWS / GCP",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Cloud storage (Blob, S3, GCS)",
+       "IAM, roluri, acces",
+       "Un job de compute",
+       "Conectare Spark / Airflow / dbt",
+       "Optimizarea costurilor"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Azure Fundamentals (Adam Marczak)",
+        "url": "https://youtu.be/NPEsD6n9A_I"
+       },
+       {
+        "type": "Plătit",
+        "title": "Azure Fundamentals (DataCamp)",
+        "url": "https://datacamp.pxf.io/kOka7z"
+       },
+       {
+        "type": "Certificare",
+        "title": "Azure Fundamentals AZ-900",
+        "url": "https://learn.microsoft.com/en-us/certifications/azure-fundamentals/"
+       },
+       {
+        "type": "Certificare",
+        "title": "AWS Cloud Practitioner",
+        "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+       }
+      ]
      },
      {
       "name": "CI/CD",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Ce înseamnă CI și CD",
+       "Un workflow GitHub Actions",
+       "Teste / linting la push",
+       "Deploy după commit",
+       "Secrets și variabile de mediu"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "GitHub Actions (Nana)",
+        "url": "https://www.youtube.com/watch?v=R8_veQiYBjI"
+       },
+       {
+        "type": "Plătit",
+        "title": "Introduction to DevOps (DataCamp)",
+        "url": "https://datacamp.pxf.io/JKjLga"
+       },
+       {
+        "type": "Docs",
+        "title": "GitHub Actions Docs",
+        "url": "https://docs.github.com/en/actions"
+       }
+      ]
      },
      {
       "name": "Apache Kafka",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Arhitectura: topics, partitions, brokers",
+       "Producers și consumers",
+       "Topic și stream de mesaje",
+       "Aplicație producer/consumer în Python"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Kafka for Beginners (Nana)",
+        "url": "https://www.youtube.com/watch?v=QkdkLdMBuL0"
+       },
+       {
+        "type": "YouTube",
+        "title": "Kafka by Ex-Meta",
+        "url": "https://www.youtube.com/watch?v=DU8o-OTeoCc"
+       },
+       {
+        "type": "Docs",
+        "title": "Apache Kafka Docs",
+        "url": "https://kafka.apache.org/documentation/"
+       }
+      ]
      },
      {
       "name": "Data Architectures",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Data Warehouse",
+       "Data Lake",
+       "Lakehouse"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "What is a Data Warehouse",
+        "url": "https://youtu.be/N9bzvre_jss"
+       },
+       {
+        "type": "YouTube",
+        "title": "SQL Data Warehouse Full Project (Baraa)",
+        "url": "https://youtu.be/9GVqKuTVANE"
+       },
+       {
+        "type": "Docs",
+        "title": "Medallion Architecture (Databricks)",
+        "url": "https://www.databricks.com/glossary/medallion-architecture"
+       }
+      ]
      },
      {
       "name": "Data Processing",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Batch vs Stream",
+       "Incremental vs Full Load",
+       "Slowly Changing Dimensions"
+      ]
      },
      {
       "name": "Data Modeling",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Dimensional Modeling",
+       "Data Vault",
+       "Star vs Snowflake Schema"
+      ]
      },
      {
       "name": "Data Partitioning",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Partiționare după dată / ID",
+       "Evitarea supra-partiționării",
+       "Formate: Parquet, Delta, ORC"
+      ]
      },
      {
       "name": "Logging and Monitoring",
