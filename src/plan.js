@@ -1,6 +1,6 @@
 // Milestone checklist and timeline: planned (start date + what was already known) vs forecast (real pace).
 const PKEY = 'dashivo-plan-v1';
-let plan = { checks: {}, start: {}, base: {}, hours: {}, rhythm: {}, doneOn: {} };
+let plan = { checks: {}, start: {}, base: {}, hours: {}, rhythm: {}, doneOn: {}, skipped: {} };
 try { const v = JSON.parse(localStorage.getItem(PKEY)); if (v && typeof v === 'object') plan = { ...plan, ...v }; } catch { storageFailed = true; }
 const savePlan = () => { try { localStorage.setItem(PKEY, JSON.stringify(plan)); } catch { storageFailed = true; } };
 
@@ -59,7 +59,7 @@ const timeline = (r) => {
   const start = Date.parse(plan.start[r.id]);
   const now = today();
   const base = plan.base[r.id] || {};
-  const items = leaves(r).map((s) => {
+  const items = live(leaves(r)).map((s) => {
     const w = weeksOf(r.id, s);
     const b = base[s.id] || 0;
     return { s, total: w * (1 - b), earned: w * Math.max(0, fraction(s) - b), left: w * (1 - fraction(s)) };
@@ -103,11 +103,11 @@ const chunksCard = (r) => {
   const t = timeline(r);
   let before = 0;
   return h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Obiective'), parts.map(([title, phases], i) => {
-    const steps = leaves(r, phases);
+    const steps = live(leaves(r, phases));
     const left = steps.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
     before += left;
-    const last = t?.dates[steps.at(-1).id];
-    const when = !left ? 'Atins.' : t
+    const last = t?.dates[steps.at(-1)?.id];
+    const when = !steps.length ? 'Toți pașii sunt anulați.' : !left ? 'Atins.' : t
       ? `Deadline ${last.planned ? fmt(last.planned) : '–'} · estimat ${fmt(last.forecast)}`
       : `Deadline ${fmt(today() + (before / weekly(r.id)) * 7 * DAY)} dacă începi azi`;
     return h('div', { class: 'section-row chunk' }, h('div', { class: 'section-name' }, `${i + 1}. ${title}`), h('p', { class: 'progress-note' }, phases.map((p) => p.name).join(' → ')), bar(stats(steps), title),
@@ -117,7 +117,7 @@ const chunksCard = (r) => {
 
 const timelineCard = (r, rerender) => {
   const t = timeline(r);
-  const all = leaves(r);
+  const all = live(leaves(r));
   const sum = (f) => all.reduce((a, s) => a + f(s), 0);
   const learn = sum((s) => hoursOf(r.id, s)[0]);
   const practice = sum((s) => hoursOf(r.id, s)[1]);
@@ -134,12 +134,14 @@ const timelineCard = (r, rerender) => {
     h('div', { class: 'tl-start' }, h('label', { for: 'start-date' }, 'Data de start'), input,
       t ? null : h('button', { class: 'btn pri', onclick: () => { setStart(r, iso(today())); rerender('#start-date'); } }, 'Începe de azi')),
     h('p', { class: 'tl-left' }, `Total ${hrs(learn + practice)}: ${hrs(learn)} învățare + ${hrs(practice)} practică. Rămase: ${hrs(left)}.`),
-    h('p', { class: 'tl-deadline' }, !left ? 'Roadmap terminat.' : `Deadline: ${fmt(t ? t.plannedEnd : today() + (left / weekly(r.id)) * 7 * DAY)}`, t || !left ? '' : ' dacă începi azi')];
+    h('p', { class: 'tl-deadline' }, !all.length ? 'Toți pașii sunt anulați.' : !left ? 'Roadmap terminat.' : `Deadline: ${fmt(t ? t.plannedEnd : today() + (left / weekly(r.id)) * 7 * DAY)}`, t || !left ? '' : ' dacă începi azi')];
   if (!t) return h('section', { class: 'card mt' }, head, h('p', { class: 'progress-note' }, 'Orele sunt estimări, le poți schimba la fiecare pas. Cu o dată de start apar planul și ritmul real.'));
-  const verdict = !t.left ? 'Roadmap terminat.' : !t.measured ? 'Estimarea folosește ritmul din plan până ai cel puțin 2 săptămâni și ceva progres.' : t.delta > 7 ? `Ești în urmă: cu ${t.delta} zile peste plan.` : t.delta < -7 ? `Ești înaintea planului cu ${-t.delta} zile.` : 'Ești în grafic.';
+  const verdict = !all.length ? '' : !t.left ? 'Roadmap terminat.' : !t.measured ? 'Estimarea folosește ritmul din plan până ai cel puțin 2 săptămâni și ceva progres.' : t.delta > 7 ? `Ești în urmă: cu ${t.delta} zile peste plan.` : t.delta < -7 ? `Ești înaintea planului cu ${-t.delta} zile.` : 'Ești în grafic.';
   const phases = r.phases.map((p) => {
-    const last = leaves(r, [p]).at(-1);
-    const done = leaves(r, [p]).every((s) => status(s) === 'done');
+    const steps = live(leaves(r, [p]));
+    if (!steps.length) return h('tr', null, h('td', null, p.name), h('td', null, '–'), h('td', null, 'Anulată'));
+    const last = steps.at(-1);
+    const done = steps.every((s) => status(s) === 'done');
     return h('tr', null, h('td', null, p.name), h('td', null, t.dates[last.id].planned ? fmt(t.dates[last.id].planned) : '–'), h('td', null, done ? 'Gata' : fmt(t.dates[last.id].forecast)));
   });
   return h('section', { class: 'card mt' }, head,

@@ -16,9 +16,13 @@ const points = (s) => {
   return { need, got: status(s) === 'done' ? need : milestone(s).got };
 };
 const pctText = (v) => `${(Math.floor(v * 10) / 10).toLocaleString('ro-RO')}%`;
-const stats = (steps) => {
+// Steps cancelled by the learner stay on the page but count nowhere.
+const skipped = (s) => !!plan.skipped[s.id];
+const live = (steps) => steps.filter((s) => !skipped(s));
+const stats = (all) => {
+  const steps = live(all);
   const done = steps.filter((s) => status(s) === 'done').length;
-  const percent = (steps.reduce((a, s) => a + fraction(s), 0) * 100) / steps.length;
+  const percent = (steps.reduce((a, s) => a + fraction(s), 0) * 100) / (steps.length || 1);
   const sum = (k) => steps.reduce((a, s) => a + points(s)[k], 0);
   return { done, total: steps.length, percent, got: sum('got'), need: sum('need') };
 };
@@ -76,19 +80,26 @@ const App = {
       timeline(r) ? h('p', { class: 'progress-note' }, `Deadline ${fmt(timeline(r).plannedEnd)} · estimat ${fmt(timeline(r).forecastEnd)}`) : null,
       this.link(['Deschide', icon('right', 15)], r.id, { class: 'btn pri' }))));
   },
+  skip(s) {
+    if (skipped(s)) delete plan.skipped[s.id]; else plan.skipped[s.id] = 1;
+    savePlan();
+    this.rerender(`[data-skip="${CSS.escape(s.id)}"]`);
+  },
   step(s, child = false, r = this.current, t = null) {
     if (s.sub) return h('div', null, h('div', { class: 'step-group' }, s.name), s.sub.map((c) => this.step(c, true, r, t)));
     const st = status(s);
+    const off = skipped(s);
     const m = milestone(s);
     const d = t?.dates[s.id];
     const when = st === 'done' ? (plan.doneOn[s.id] ? `Gata pe ${fmt(Date.parse(plan.doneOn[s.id]))}` : '') : d ? `Plan ${d.planned ? fmt(d.planned) : '–'} · Estimat ${fmt(d.forecast)}` : '';
     const ticked = (s.links || []).filter((l) => plan.checks[lKey(s, l)]).length;
-    const row = h('button', { class: `step ${st}${child ? ' child' : ''}`, 'data-id': s.id, 'aria-label': `${s.name}: ${LABEL[st]}`, onclick: () => this.cycle(s) },
-      h('span', { class: 'dot' }, st === 'done' ? icon('check', 14) : null),
-      h('span', { class: 'step-name' }, s.name, h('small', null, [`${hrs(totalHours(r.id, s))} (${hrs(hoursOf(r.id, s)[0])} învățare + ${hrs(hoursOf(r.id, s)[1])} practică)`, m.need ? `${points(s).got}/${m.need} puncte` : '', ticked ? `${ticked}/${s.links.length} resurse` : '', when].filter(Boolean).join(' · ')),
-        m.need ? h('span', { class: 'mini', 'aria-hidden': 'true' }, h('span', { style: { width: `${fraction(s) * 100}%` } })) : null),
-      h('span', { class: 'badge-st' }, LABEL[st]));
-    return [row, this.details(s, r, m)];
+    const row = h('button', { class: `step ${off ? 'skipped' : st}${child ? ' child' : ''}`, disabled: off, 'data-id': s.id, 'aria-label': `${s.name}: ${off ? 'Anulat' : LABEL[st]}`, onclick: () => this.cycle(s) },
+      h('span', { class: 'dot' }, st === 'done' && !off ? icon('check', 14) : null),
+      h('span', { class: 'step-name' }, s.name, h('small', null, off ? `Anulat: ${hrs(totalHours(r.id, s))} scoase din total, progres și termene` : [`${hrs(totalHours(r.id, s))} (${hrs(hoursOf(r.id, s)[0])} învățare + ${hrs(hoursOf(r.id, s)[1])} practică)`, m.need ? `${points(s).got}/${m.need} puncte` : '', ticked ? `${ticked}/${s.links.length} resurse` : '', when].filter(Boolean).join(' · ')),
+        m.need && !off ? h('span', { class: 'mini', 'aria-hidden': 'true' }, h('span', { style: { width: `${fraction(s) * 100}%` } })) : null),
+      h('span', { class: 'badge-st' }, off ? 'Anulat' : LABEL[st]));
+    const toggle = h('button', { class: 'skip-btn', 'data-skip': s.id, 'aria-label': `${off ? 'Readu' : 'Anulează'} pasul ${s.name}`, onclick: () => this.skip(s) }, off ? 'Readu pasul' : 'Anulează pasul');
+    return [row, toggle, off ? null : this.details(s, r, m)];
   },
   open: new Set(),
   explain(entry) {
@@ -152,10 +163,16 @@ const App = {
     savePlan();
     this.rerender(`[data-id="${CSS.escape(s.id)}"]`);
   },
+  skipNote(r) {
+    const out = leaves(r).filter(skipped);
+    if (!out.length) return null;
+    const saved = out.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
+    return h('p', { class: 'skip-note' }, `Pași anulați: ${out.length}. Impact: ${hrs(saved)} mai puțin de lucrat, adică ${wk(saved / weekly(r.id))} în ritmul tău.`);
+  },
   roadmap(r) {
     const t = timeline(r);
     return h('div', null,
-      h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
+      h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), this.skipNote(r), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
       chunksCard(r),
       h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Progres pe secțiuni'), r.phases.map((p) => h('div', { class: 'section-row' }, h('div', { class: 'section-name' }, p.name), bar(stats(leaves(r, [p])), p.name)))),
       timelineCard(r, (sel) => this.rerender(sel)),
