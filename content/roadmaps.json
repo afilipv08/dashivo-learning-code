@@ -1361,11 +1361,78 @@
     "steps": [
      {
       "name": "Python",
-      "status": "done"
+      "status": "done",
+      "learn": [
+       "Structuri de date și bucle",
+       "Funcții și module",
+       "Fișiere și JSON",
+       "Cereri API"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Python Bootcamp (Baraa)",
+        "url": "https://www.youtube.com/playlist?list=PLNcg_FV9n7qZGfFl2ANI_zISzNp257Lwn"
+       },
+       {
+        "type": "Plătit",
+        "title": "Python for Data Engineering (DataCamp)",
+        "url": "https://datacamp.pxf.io/mOaz91"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools Python",
+        "url": "https://www.w3schools.com/python/"
+       },
+       {
+        "type": "Docs",
+        "title": "PythonTutor",
+        "url": "https://pythontutor.com/"
+       },
+       {
+        "type": "Carte",
+        "title": "Python Crash Course (Eric Matthes)",
+        "url": "https://amzn.eu/d/eqHHQqi"
+       }
+      ]
      },
      {
       "name": "Git & GitHub",
-      "status": "done"
+      "status": "done",
+      "learn": [
+       "Creare repository",
+       "Push de pe calculator pe GitHub",
+       "Mesaje de commit clare",
+       "Pull și merge",
+       "Branches"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "Git Docs",
+        "url": "https://git-scm.com/doc"
+       },
+       {
+        "type": "Docs",
+        "title": "GitHub Docs",
+        "url": "https://docs.github.com/en/get-started/start-your-journey"
+       },
+       {
+        "type": "YouTube",
+        "title": "GitHub Repo Setup (Baraa)",
+        "url": "https://www.youtube.com/watch?v=5266en9bae0"
+       },
+       {
+        "type": "YouTube",
+        "title": "Git by Mosh",
+        "url": "https://youtu.be/8JJ101D3knE"
+       },
+       {
+        "type": "Plătit",
+        "title": "GitHub Foundations (DataCamp)",
+        "url": "https://datacamp.pxf.io/gOrDyA"
+       }
+      ]
      }
     ]
    },
@@ -1374,15 +1441,92 @@
     "steps": [
      {
       "name": "Prompt Engineering",
-      "status": "progress"
+      "status": "progress",
+      "learn": [
+       "Instrucțiuni clare și detaliate",
+       "Rolul și scopul modelului",
+       "Context și date relevante",
+       "Exemple de format",
+       "Revizuire și îmbunătățire pas cu pas"
+      ],
+      "links": [
+       {
+        "type": "Plătit",
+        "title": "Understanding Prompt Engineering (DataCamp)",
+        "url": "https://www.datacamp.com/courses/understanding-prompt-engineering"
+       },
+       {
+        "type": "Repo",
+        "title": "Prompt Engineering Guide (dair-ai)",
+        "url": "https://github.com/dair-ai/Prompt-Engineering-Guide"
+       },
+       {
+        "type": "Docs",
+        "title": "Prompt Engineering (Lilian Weng)",
+        "url": "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/"
+       },
+       {
+        "type": "Docs",
+        "title": "Prompting Guide",
+        "url": "https://www.promptingguide.ai/"
+       }
+      ]
      },
      {
       "name": "OpenAI API",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Cheia API și securitatea ei",
+       "Prompturi structurate",
+       "Parsarea răspunsurilor",
+       "Tokens și costuri",
+       "Erori și limite"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "OpenAI Platform",
+        "url": "https://platform.openai.com/docs"
+       },
+       {
+        "type": "Repo",
+        "title": "OpenAI Cookbook",
+        "url": "https://github.com/openai/openai-cookbook"
+       },
+       {
+        "type": "Plătit",
+        "title": "Prompt Engineering with the OpenAI API (DataCamp)",
+        "url": "https://www.datacamp.com/courses/prompt-engineering-with-the-openai-api"
+       }
+      ]
      },
      {
       "name": "Hugging Face",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Hugging Face Hub",
+       "Biblioteca transformers",
+       "Pipelines",
+       "Fine-tuning",
+       "Deploy în siguranță"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Hugging Face",
+        "url": "https://www.youtube.com/@HuggingFace"
+       },
+       {
+        "type": "Plătit",
+        "title": "Working with Hugging Face (DataCamp)",
+        "url": "https://www.datacamp.com/courses/working-with-hugging-face"
+       },
+       {
+        "type": "Docs",
+        "title": "Hugging Face Learn",
+        "url": "https://huggingface.co/learn"
+       }
+      ]
      }
     ]
    },
@@ -1391,23 +1535,133 @@
     "steps": [
      {
       "name": "LangChain",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Chains, tools, memory, agents",
+       "Mai multe modele într-un workflow",
+       "Date între pași și context",
+       "Logică de business",
+       "Proiect mic multi-pas"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "LangChain",
+        "url": "https://www.langchain.com/"
+       },
+       {
+        "type": "Repo",
+        "title": "LangChain Tutorials",
+        "url": "https://github.com/gkamradt/langchain-tutorials"
+       },
+       {
+        "type": "YouTube",
+        "title": "LangChain",
+        "url": "https://www.youtube.com/@LangChain"
+       },
+       {
+        "type": "Plătit",
+        "title": "RAG with LangChain (DataCamp)",
+        "url": "https://www.datacamp.com/courses/retrieval-augmented-generation-rag-with-langchain"
+       }
+      ]
      },
      {
       "name": "RAG",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Chunking",
+       "Embeddings",
+       "Vector database",
+       "Rezultatele în prompt"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "What is RAG (AWS)",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+       },
+       {
+        "type": "YouTube",
+        "title": "RAG Full Course",
+        "url": "https://www.youtube.com/watch?v=ea2W8IogX80"
+       },
+       {
+        "type": "Docs",
+        "title": "LangChain RAG Tutorial",
+        "url": "https://python.langchain.com/docs/tutorials/rag/"
+       }
+      ]
      },
      {
       "name": "AI Agents",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "API-uri și baze de date",
+       "Agent cu RAG",
+       "Mai mulți agenți colaborativi",
+       "Memorie și context",
+       "Automatizarea sarcinilor repetitive"
+      ],
+      "links": [
+       {
+        "type": "Repo",
+        "title": "OpenAI Cookbook",
+        "url": "https://github.com/openai/openai-cookbook"
+       },
+       {
+        "type": "YouTube",
+        "title": "Data with Baraa: playlists",
+        "url": "https://www.youtube.com/@DataWithBaraa/playlists"
+       }
+      ]
      },
      {
       "name": "MCP",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Comunicarea agent – server MCP",
+       "Baze de date și API prin MCP",
+       "Permisiuni",
+       "Logare și monitorizare",
+       "Politici de securitate"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "modelcontextprotocol.io",
+        "url": "https://modelcontextprotocol.io/"
+       },
+       {
+        "type": "Docs",
+        "title": "OpenAI: MCP",
+        "url": "https://platform.openai.com/docs/mcp/overview"
+       },
+       {
+        "type": "Docs",
+        "title": "LangChain: MCP",
+        "url": "https://docs.langchain.com/oss/python/langchain/mcp"
+       }
+      ]
      },
      {
       "name": "LLMOps",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Ciclul de viață până în producție",
+       "Urmărirea prompturilor și răspunsurilor",
+       "Testarea RAG",
+       "CI/CD",
+       "Cost, latență, satisfacție",
+       "Alerte și dashboard-uri"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "LangChain Docs",
+        "url": "https://python.langchain.com/docs"
+       }
+      ]
      }
     ]
    },
@@ -1416,15 +1670,50 @@
     "steps": [
      {
       "name": "Build AI Portfolio Projects",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Proiect: asistent RAG pentru documente",
+       "Proiect: asistent SQL în limbaj natural",
+       "Proiect: agent de email",
+       "README-uri îngrijite și repo-uri fixate"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "GitHub Setup (Baraa)",
+        "url": "https://www.youtube.com/watch?v=5266en9bae0"
+       }
+      ]
      },
      {
       "name": "Build LinkedIn Profile",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Fotografie",
+       "Headline",
+       "About",
+       "Experience",
+       "Featured",
+       "Skills",
+       "Certifications"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Sfaturi LinkedIn (Jeff Su)",
+        "url": "https://www.youtube.com/watch?v=B4OhuzwLc9o"
+       }
+      ]
      },
      {
       "name": "Get Certified",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Azure AI Engineer (AI-102)",
+       "Databricks Generative AI Engineer",
+       "DataCamp AI Fundamentals",
+       "AI Engineer for Data Scientists (Associate)"
+      ]
      }
     ]
    }
