@@ -1,4 +1,0 @@
-lot,data,linie,schimb,produs,produse,defecte,oprire_min,timp_planificat_min,ciclu_ideal_sec,operator,observatii,este_duplicat
-LOT003,2026-11-01,L2,A,HUD-B,,10,29.0,480,105,OP3,Normal,False
-LOT004,2026-11-01,L2,B,HUD-B,205.0,9999,36.0,480,105,OP4,Normal,False
-LOT001,2026-11-01,L1,A,HUD-A,183.0,3,,480,105,,,True
