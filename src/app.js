@@ -91,18 +91,29 @@ const App = {
     return [row, this.details(s, r, m)];
   },
   open: new Set(),
+  explain(entry) {
+    if (!entry) return null;
+    return h('span', { class: 'why', tabindex: '0', title: `Conține: ${entry[1]}` }, entry[0], h('span', { class: 'tip', role: 'tooltip' }, `Conține: ${entry[1]}`));
+  },
+  group(title, keys) {
+    const done = keys.filter((k) => plan.checks[k]).length;
+    const percent = Math.round((done * 100) / keys.length);
+    return h('div', { class: 'group-head' }, h('div', { class: 'progress-caption' }, h('h4', null, title), h('strong', null, `${done}/${keys.length} · ${percent}%`)), h('span', { class: 'mini' }, h('span', { style: { width: `${percent}%` } })));
+  },
   details(s, r, m) {
-    const box = (key, label, extra) => {
+    const own = r.id === 'python' ? EXPLAIN.steps[s.name] : null;
+    const box = (key, label, extra, note) => {
       const id = `c-${key}`;
-      return h('li', null, h('input', { type: 'checkbox', id, checked: !!plan.checks[key], onchange: (e) => this.check(s, key, e.target.checked, id) }), extra || h('label', { for: id }, label), extra ? h('label', { for: id, class: 'sr' }, `Bifează: ${label}`) : null);
+      return h('li', null, h('input', { type: 'checkbox', id, checked: !!plan.checks[key], onchange: (e) => this.check(s, key, e.target.checked, id) }), extra || h('div', null, h('label', { for: id }, label), note), extra ? h('label', { for: id, class: 'sr' }, `Bifează: ${label}`) : null);
     };
     const links = s.links || [];
     return h('details', { class: 'info', open: this.open.has(s.id), ontoggle: (e) => { this.open[e.target.open ? 'add' : 'delete'](s.id); } },
-      h('summary', null, links.length ? `Milestone și resurse (${links.length})` : s.learn ? 'Milestone' : 'Durată'),
-      s.learn ? [h('h4', null, 'De învățat'), h('ul', { class: 'checks' }, s.learn.map((x) => box(tKey(s, x), x)))] : null,
+      h('summary', null, links.length ? `Milestone și resurse (${links.length})` : s.learn ? 'Milestone' : 'Detalii'),
+      own ? h('p', null, this.explain(own)) : null,
+      s.learn ? [this.group('De învățat', s.learn.map((x) => tKey(s, x))), h('ul', { class: 'checks' }, s.learn.map((x) => box(tKey(s, x), x, null, this.explain(EXPLAIN.topics[x]))))] : null,
       GROUPS.map(([title, test]) => {
         const list = links.filter(test);
-        return list.length ? [h('h4', null, m.courses ? title : title.replace(' (alege cel puțin unul)', '')), h('ul', { class: 'checks' }, list.map((l) => box(lKey(s, l), l.title, h('span', null, h('span', { class: 'tag' }, l.type), h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title)))))] : null;
+        return list.length ? [this.group(m.courses ? title : title.replace(' (alege cel puțin unul)', ''), list.map((l) => lKey(s, l))), h('ul', { class: 'checks' }, list.map((l) => box(lKey(s, l), l.title, h('span', null, h('span', { class: 'tag' }, l.type), h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title)))))] : null;
       }),
       m.need ? h('p', { class: 'progress-note' }, `Pasul devine „Gata” când bifezi toate subiectele${links.length ? (m.courses ? ' și cel puțin un curs' : ' și cel puțin o resursă') : ''}.`) : h('p', { class: 'progress-note' }, 'Pasul se marchează manual: atinge rândul lui.'),
       h('label', { class: 'weeks' }, 'Durată planificată (săptămâni) ', h('input', { type: 'number', min: '0.5', step: '0.5', inputmode: 'decimal', id: `w-${s.id}`, value: weeksOf(r.id, s), onchange: (e) => { const v = Number(e.target.value); if (v > 0) plan.weeks[s.id] = v; else delete plan.weeks[s.id]; savePlan(); this.rerender(`#${CSS.escape(`w-${s.id}`)}`); } })));
@@ -138,6 +149,7 @@ const App = {
     const t = timeline(r);
     return h('div', null,
       h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
+      h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Progres pe secțiuni'), r.phases.map((p) => h('div', { class: 'section-row' }, h('div', { class: 'section-name' }, p.name), bar(stats(leaves(r, [p])), p.name)))),
       timelineCard(r, (sel) => this.rerender(sel)),
       r.phases.map((p) => h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, p.name), bar(stats(leaves(r, [p])), p.name), p.steps.map((s) => this.step(s, false, r, t)))),
       h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Resurse'), h('ul', { class: 'res' }, r.links.map((l) => h('li', null, h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))))));
