@@ -10,13 +10,21 @@ let saved = {};
 let storageFailed = false;
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') saved = v; } catch { storageFailed = true; }
 const status = (step) => (LABEL[saved[step.id]] ? saved[step.id] : step.status);
+// Progress counts every ticked milestone point, not only finished steps.
+const points = (s) => {
+  const need = milestone(s).need || 1;
+  return { need, got: status(s) === 'done' ? need : milestone(s).got };
+};
+const pctText = (v) => `${(Math.floor(v * 10) / 10).toLocaleString('ro-RO')}%`;
 const stats = (steps) => {
   const done = steps.filter((s) => status(s) === 'done').length;
-  return { done, total: steps.length, percent: Math.round((done * 100) / steps.length) };
+  const percent = (steps.reduce((a, s) => a + fraction(s), 0) * 100) / steps.length;
+  const sum = (k) => steps.reduce((a, s) => a + points(s)[k], 0);
+  return { done, total: steps.length, percent, got: sum('got'), need: sum('need') };
 };
 const bar = (v, label) => h('div', { class: 'progress-summary' },
-  h('div', { class: 'progress-caption' }, h('span', null, `${v.done} / ${v.total} pași`), h('strong', null, `${v.percent}%`)),
-  h('div', { class: 'learning-progress-track', role: 'progressbar', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': v.total, 'aria-valuenow': v.done }, h('span', { style: { width: `${v.percent}%` } })));
+  h('div', { class: 'progress-caption' }, h('span', null, `${v.done} / ${v.total} pași · ${v.got} / ${v.need} puncte`), h('strong', null, pctText(v.percent))),
+  h('div', { class: 'learning-progress-track', role: 'progressbar', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.floor(v.percent) }, h('span', { style: { width: `${v.percent}%` } })));
 
 const App = {
   current: null,
@@ -74,9 +82,11 @@ const App = {
     const m = milestone(s);
     const d = t?.dates[s.id];
     const when = st === 'done' ? (plan.doneOn[s.id] ? `Gata pe ${fmt(Date.parse(plan.doneOn[s.id]))}` : '') : d ? `Plan ${d.planned ? fmt(d.planned) : '–'} · Estimat ${fmt(d.forecast)}` : '';
+    const ticked = (s.links || []).filter((l) => plan.checks[lKey(s, l)]).length;
     const row = h('button', { class: `step ${st}${child ? ' child' : ''}`, 'data-id': s.id, 'aria-label': `${s.name}: ${LABEL[st]}`, onclick: () => this.cycle(s) },
       h('span', { class: 'dot' }, st === 'done' ? icon('check', 14) : null),
-      h('span', { class: 'step-name' }, s.name, h('small', null, [wk(weeksOf(r.id, s)), m.need && st !== 'done' ? `milestone ${m.got}/${m.need}` : '', when].filter(Boolean).join(' · '))),
+      h('span', { class: 'step-name' }, s.name, h('small', null, [wk(weeksOf(r.id, s)), m.need ? `${points(s).got}/${m.need} puncte` : '', ticked ? `${ticked}/${s.links.length} resurse` : '', when].filter(Boolean).join(' · ')),
+        m.need ? h('span', { class: 'mini', 'aria-hidden': 'true' }, h('span', { style: { width: `${fraction(s) * 100}%` } })) : null),
       h('span', { class: 'badge-st' }, LABEL[st]));
     return [row, this.details(s, r, m)];
   },
