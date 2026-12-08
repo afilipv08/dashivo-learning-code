@@ -745,19 +745,172 @@
     "steps": [
      {
       "name": "Statistics",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Statistică descriptivă",
+       "Distribuții",
+       "Corelații și relații",
+       "Bazele probabilităților"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Statistics (Organic Chemistry Tutor)",
+        "url": "https://www.youtube.com/watch?v=XZo4xyJXCak&list=PL0o_zxa4K1BVsziIRdfv4Hl4UIqDZhXWV"
+       },
+       {
+        "type": "YouTube",
+        "title": "Statistics (LearnFree)",
+        "url": "https://www.youtube.com/watch?v=Ge9je05uYJ0&list=PLpQQipWcxwt-LnZR2SAFoD0-iQBNDa_2k"
+       },
+       {
+        "type": "Plătit",
+        "title": "Introduction to Statistics (DataCamp)",
+        "url": "https://datacamp.pxf.io/XmrQNa"
+       },
+       {
+        "type": "Plătit",
+        "title": "Statistics with Python (DataCamp)",
+        "url": "https://datacamp.pxf.io/RGaLRy"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools Statistics",
+        "url": "https://www.w3schools.com/statistics/"
+       }
+      ]
      },
      {
       "name": "SQL",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "SELECT, WHERE, ORDER BY",
+       "GROUP BY și agregări",
+       "Joins",
+       "Window Functions",
+       "CTE și subqueries"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "SQL 30 ore (Baraa)",
+        "url": "https://youtu.be/SSKVgrwhzus"
+       },
+       {
+        "type": "Plătit",
+        "title": "Udemy SQL Bootcamp (Baraa)",
+        "url": "https://www.udemy.com/course/the-complete-sql-bootcamp-30-hours-go-from-zero-to-hero/?referralCode=D20781228C2EB8B98339"
+       },
+       {
+        "type": "Plătit",
+        "title": "SQL (DataCamp)",
+        "url": "https://datacamp.pxf.io/3JLJaA"
+       },
+       {
+        "type": "Docs",
+        "title": "LeetCode",
+        "url": "https://leetcode.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools SQL",
+        "url": "https://www.w3schools.com/sql/default.asp"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools Try-It",
+        "url": "https://www.w3schools.com/sql/trysql.asp?filename=trysql_select_all"
+       }
+      ]
      },
      {
       "name": "Excel",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Formule și funcții",
+       "PivotTables",
+       "Curățarea datelor",
+       "Grafice și dashboard-uri"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Excel Course (Technology for Teachers and Students)",
+        "url": "https://www.youtube.com/watch?v=wbJcJCkBcMg"
+       },
+       {
+        "type": "YouTube",
+        "title": "excelisfun",
+        "url": "https://www.youtube.com/@excelisfun"
+       },
+       {
+        "type": "Plătit",
+        "title": "Introduction to Excel (DataCamp)",
+        "url": "https://datacamp.pxf.io/55LqjD"
+       }
+      ]
      },
      {
       "name": "Data Visualization",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Model de date și star schema",
+       "Calcule (coloane, agregări)",
+       "Alegerea graficelor",
+       "Dashboard-uri interactive"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Tableau 21 ore (Baraa)",
+        "url": "https://youtu.be/K3pXnbniUcM"
+       },
+       {
+        "type": "Plătit",
+        "title": "Udemy Tableau (Baraa)",
+        "url": "https://www.udemy.com/course/the-tableau-ultimate-course-from-zero-to-hero/?referralCode=6544726FDC491A6B25EC"
+       },
+       {
+        "type": "Plătit",
+        "title": "Power BI (DataCamp)",
+        "url": "https://datacamp.pxf.io/YR0RYq"
+       },
+       {
+        "type": "YouTube",
+        "title": "Data with Baraa",
+        "url": "https://www.youtube.com/@DataWithBaraa"
+       },
+       {
+        "type": "YouTube",
+        "title": "Tableau Tim",
+        "url": "https://www.youtube.com/@TableauTim"
+       },
+       {
+        "type": "YouTube",
+        "title": "Guy in a Cube",
+        "url": "https://www.youtube.com/@GuyInACube"
+       },
+       {
+        "type": "Docs",
+        "title": "Tableau Docs",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+       },
+       {
+        "type": "Docs",
+        "title": "Tableau Public",
+        "url": "https://public.tableau.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "Profilul lui Baraa pe Tableau Public",
+        "url": "https://public.tableau.com/app/profile/baraa.salkini/vizzes"
+       },
+       {
+        "type": "Docs",
+        "title": "Tableau Cheat Sheets",
+        "url": "https://www.datawithbaraa.com/tableau/tableau-course-downloads/"
+       }
+      ]
      }
     ]
    },
@@ -766,11 +919,83 @@
     "steps": [
      {
       "name": "Dashboard Project",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Cerințe și întrebări de business",
+       "Graficul potrivit pentru fiecare cerință",
+       "Mockup",
+       "Conectare date și transformări",
+       "Dashboard interactiv final"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Tableau Project: Sales & Customers",
+        "url": "https://youtu.be/dahrmqT5GD4"
+       },
+       {
+        "type": "YouTube",
+        "title": "Tableau Project: HR",
+        "url": "https://youtu.be/UcGF09Awm4Y"
+       },
+       {
+        "type": "Date",
+        "title": "Kaggle",
+        "url": "https://www.kaggle.com/"
+       },
+       {
+        "type": "Date",
+        "title": "Google Dataset Search",
+        "url": "https://datasetsearch.research.google.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "Tableau Public",
+        "url": "https://public.tableau.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "Profilul lui Baraa pe Tableau Public",
+        "url": "https://public.tableau.com/app/profile/baraa.salkini/vizzes"
+       },
+       {
+        "type": "Docs",
+        "title": "Tableau Cheat Sheets",
+        "url": "https://www.datawithbaraa.com/tableau/tableau-course-downloads/"
+       }
+      ]
      },
      {
       "name": "Exploratory Data Analysis (EDA) Project",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Pornește de la date brute",
+       "Analizează pas cu pas",
+       "Înțelege business-ul",
+       "Răspunde la întrebările importante"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "SQL Project: EDA",
+        "url": "https://youtu.be/6cJ5Ji8zSDg"
+       },
+       {
+        "type": "YouTube",
+        "title": "SQL Project: Build DWH",
+        "url": "https://youtu.be/9GVqKuTVANE"
+       },
+       {
+        "type": "Date",
+        "title": "Kaggle",
+        "url": "https://www.kaggle.com/"
+       },
+       {
+        "type": "Date",
+        "title": "Google Dataset Search",
+        "url": "https://datasetsearch.research.google.com/"
+       }
+      ]
      }
     ]
    },
@@ -779,19 +1004,56 @@
     "steps": [
      {
       "name": "Create Your CV",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Skill-uri principale",
+       "Proiecte reale cu rezultate",
+       "Tool-uri și tehnologii",
+       "Studii sau certificări relevante"
+      ]
      },
      {
       "name": "Build LinkedIn Profile",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Headline",
+       "About",
+       "Featured: dashboard-uri și repo-uri",
+       "Experience: ce ai făcut concret"
+      ]
      },
      {
       "name": "Build Portfolios",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "2–3 proiecte solide",
+       "Problema clar descrisă",
+       "Tool-urile folosite",
+       "Dashboard sau notebook",
+       "Procesul și concluziile"
+      ],
+      "links": [
+       {
+        "type": "Docs",
+        "title": "GitHub",
+        "url": "https://github.com/"
+       },
+       {
+        "type": "Docs",
+        "title": "Tableau Public",
+        "url": "https://public.tableau.com/"
+       }
+      ]
      },
      {
       "name": "Apply for Jobs",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "5–10 aplicații pe săptămână",
+       "Filtre pe LinkedIn, Indeed, Glassdoor",
+       "CV adaptat fiecărei aplicații",
+       "Continuă să înveți în timp ce aplici"
+      ]
      }
     ]
    },
@@ -800,19 +1062,116 @@
     "steps": [
      {
       "name": "Python & Libraries",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Variabile, tipuri, structuri de date, funcții",
+       "Pandas: curățare, grupare, filtrare",
+       "Plotly: grafice interactive și dashboard-uri"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "Python by Data with Baraa",
+        "url": "https://www.youtube.com/playlist?list=PLNcg_FV9n7qZGfFl2ANI_zISzNp257Lwn"
+       },
+       {
+        "type": "Plătit",
+        "title": "Python Data Fundamentals (DataCamp)",
+        "url": "https://datacamp.pxf.io/bOyqNM"
+       },
+       {
+        "type": "Plătit",
+        "title": "Data Analyst in Python (DataCamp)",
+        "url": "https://www.datacamp.com/tracks/data-analyst-with-python"
+       },
+       {
+        "type": "Carte",
+        "title": "Python Crash Course (Eric Matthes)",
+        "url": "https://amzn.eu/d/eqHHQqi"
+       },
+       {
+        "type": "Docs",
+        "title": "W3Schools Python",
+        "url": "https://www.w3schools.com/python/"
+       },
+       {
+        "type": "Docs",
+        "title": "PythonTutor",
+        "url": "https://pythontutor.com/"
+       }
+      ]
      },
      {
       "name": "Git & GitHub",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Repositories & Commits",
+       "Branching & Merging",
+       "Push, Pull & Clone",
+       "Resolving Conflicts"
+      ],
+      "links": [
+       {
+        "type": "YouTube",
+        "title": "GitHub Repo Setup (Baraa)",
+        "url": "https://www.youtube.com/watch?v=5266en9bae0"
+       },
+       {
+        "type": "YouTube",
+        "title": "Git by Mosh",
+        "url": "https://youtu.be/8JJ101D3knE"
+       },
+       {
+        "type": "Plătit",
+        "title": "Git Foundation (DataCamp)",
+        "url": "https://datacamp.pxf.io/55LqZb"
+       },
+       {
+        "type": "Plătit",
+        "title": "GitHub Foundations (DataCamp)",
+        "url": "https://www.datacamp.com/tracks/github-foundations"
+       },
+       {
+        "type": "Docs",
+        "title": "Learn Git Branching",
+        "url": "https://learngitbranching.js.org/"
+       },
+       {
+        "type": "Docs",
+        "title": "Git Docs",
+        "url": "https://git-scm.com/doc"
+       },
+       {
+        "type": "Docs",
+        "title": "GitHub Docs",
+        "url": "https://docs.github.com/en/get-started/start-your-journey"
+       }
+      ]
      },
      {
       "name": "AI Tools & Assistants",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "AI pentru SQL, debugging și explicații",
+       "AI pentru curățare date și rapoarte",
+       "AI în Excel, Power BI, notebooks",
+       "Verifică mereu rezultatele",
+       "Prompturi mai bune",
+       "Copilot pentru scripturi Python",
+       "NLP: sentiment, cuvinte cheie, topic modeling",
+       "Unelte GenAI: sumarizare, rapoarte, chatbot"
+      ]
      },
      {
       "name": "Business Domain Knowledge",
-      "status": "todo"
+      "status": "todo",
+      "learn": [
+       "Alege un dataset dintr-un domeniu care îți place",
+       "Ce probleme contează acolo",
+       "Explorează în Tableau / Power BI",
+       "Postează concluziile pe LinkedIn",
+       "Experți, lideri și rapoarte din industrie"
+      ]
      }
     ]
    }
