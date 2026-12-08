@@ -90,6 +90,31 @@ const track = (label, percent, kind) => h('div', { class: `tl-row ${kind}` },
   h('div', { class: 'progress-caption' }, h('span', null, label), h('strong', null, `${percent}%`)),
   h('div', { class: 'learning-progress-track' }, h('span', { style: { width: `${percent}%` } })));
 
+// Two chunks per roadmap: [title, phase names]. The rest of the phases form the second one.
+const CHUNKS = {
+  'data-engineer': ['Până la CV și angajare', ['Core Skills', 'Get Hired'], 'De la angajare la expert'],
+  'data-analyst': ['Până la CV și angajare', ['Core Skills', 'Analytic Projects', 'Get Hired'], 'De la angajare la expert'],
+  'ai-engineer': ['Până la CV și angajare', ['Foundations', 'LLM Model Interaction', 'Build and Run AI Systems', 'Career'], 'De la angajare la expert'],
+  python: ['Până la nivel intermediar', ['Beginner Level', 'Intermediate Level'], 'Până la expert'],
+};
+const chunksCard = (r) => {
+  const [first, names, second] = CHUNKS[r.id];
+  const parts = [[first, r.phases.filter((p) => names.includes(p.name))], [second, r.phases.filter((p) => !names.includes(p.name))]].filter(([, phases]) => phases.length);
+  const t = timeline(r);
+  let before = 0;
+  return h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Obiective'), parts.map(([title, phases], i) => {
+    const steps = leaves(r, phases);
+    const left = steps.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
+    before += left;
+    const last = t?.dates[steps.at(-1).id];
+    const when = !left ? 'Atins.' : t
+      ? `Deadline ${last.planned ? fmt(last.planned) : '–'} · estimat ${fmt(last.forecast)}`
+      : `Deadline ${fmt(today() + (before / weekly(r.id)) * 7 * DAY)} dacă începi azi`;
+    return h('div', { class: 'section-row chunk' }, h('div', { class: 'section-name' }, `${i + 1}. ${title}`), h('p', { class: 'progress-note' }, phases.map((p) => p.name).join(' → ')), bar(stats(steps), title),
+      h('div', { class: 'chunk-when' }, `${left ? `Rămase ${hrs(left)}. ` : ''}${when}`));
+  }), parts.length === 1 ? h('p', { class: 'progress-note' }, 'Roadmap-ul acesta nu are în Notion o etapă separată după angajare.') : null);
+};
+
 const timelineCard = (r, rerender) => {
   const t = timeline(r);
   const all = leaves(r);

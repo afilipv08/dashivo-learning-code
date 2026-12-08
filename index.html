@@ -660,6 +660,7 @@ html[data-theme=dashivo] .g-dy.off,html[data-theme=cream] .g-dy.off{color:var(--
 .step-name .mini{display:block;height:4px;margin-top:6px;background:var(--track);border-radius:4px;overflow:hidden}.mini span{display:block;height:100%;background:var(--accent)}
 .why{display:block;position:relative;color:var(--muted);font-size:12px;line-height:1.5;cursor:help}.why .tip{display:none;position:absolute;left:0;top:100%;z-index:20;width:max-content;max-width:min(280px,70vw);padding:8px 10px;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.why:hover .tip,.why:focus .tip{display:block}.group-head{margin:12px 0 6px}.group-head .progress-caption{align-items:baseline;margin-bottom:4px}.group-head h4{margin:0}.group-head .mini{display:block;height:4px;background:var(--track);border-radius:4px;overflow:hidden}.section-row{padding:8px 0;border-top:1px solid var(--line)}.section-name{font-weight:600;font-size:13px;margin-bottom:4px}
 .tl-field{display:flex;align-items:center;gap:6px;color:var(--muted)}.tl-field input{width:70px;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 8px}.tl-deadline{font:700 18px var(--font);margin:4px 0 14px;color:var(--accent)}
+.chunk .progress-note{margin:0 0 8px}.chunk-when{font-size:13px;font-weight:600;line-height:1.6}
 </style></head><body>
 <a class="skip-link" href="#view">Sari la conținut</a>
 <div class="app"><div class="back" id="back"></div><aside class="side" id="side" aria-label="Navigare principală"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="view" tabindex="-1"></main></div></div>
@@ -1762,6 +1763,7 @@ const App = {
     const t = timeline(r);
     return h('div', null,
       h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
+      chunksCard(r),
       h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Progres pe secțiuni'), r.phases.map((p) => h('div', { class: 'section-row' }, h('div', { class: 'section-name' }, p.name), bar(stats(leaves(r, [p])), p.name)))),
       timelineCard(r, (sel) => this.rerender(sel)),
       r.phases.map((p) => h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, p.name), bar(stats(leaves(r, [p])), p.name), p.steps.map((s) => this.step(s, false, r, t)))),
@@ -1860,6 +1862,31 @@ const timeline = (r) => {
 const track = (label, percent, kind) => h('div', { class: `tl-row ${kind}` },
   h('div', { class: 'progress-caption' }, h('span', null, label), h('strong', null, `${percent}%`)),
   h('div', { class: 'learning-progress-track' }, h('span', { style: { width: `${percent}%` } })));
+
+// Two chunks per roadmap: [title, phase names]. The rest of the phases form the second one.
+const CHUNKS = {
+  'data-engineer': ['Până la CV și angajare', ['Core Skills', 'Get Hired'], 'De la angajare la expert'],
+  'data-analyst': ['Până la CV și angajare', ['Core Skills', 'Analytic Projects', 'Get Hired'], 'De la angajare la expert'],
+  'ai-engineer': ['Până la CV și angajare', ['Foundations', 'LLM Model Interaction', 'Build and Run AI Systems', 'Career'], 'De la angajare la expert'],
+  python: ['Până la nivel intermediar', ['Beginner Level', 'Intermediate Level'], 'Până la expert'],
+};
+const chunksCard = (r) => {
+  const [first, names, second] = CHUNKS[r.id];
+  const parts = [[first, r.phases.filter((p) => names.includes(p.name))], [second, r.phases.filter((p) => !names.includes(p.name))]].filter(([, phases]) => phases.length);
+  const t = timeline(r);
+  let before = 0;
+  return h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Obiective'), parts.map(([title, phases], i) => {
+    const steps = leaves(r, phases);
+    const left = steps.reduce((a, s) => a + totalHours(r.id, s) * (1 - fraction(s)), 0);
+    before += left;
+    const last = t?.dates[steps.at(-1).id];
+    const when = !left ? 'Atins.' : t
+      ? `Deadline ${last.planned ? fmt(last.planned) : '–'} · estimat ${fmt(last.forecast)}`
+      : `Deadline ${fmt(today() + (before / weekly(r.id)) * 7 * DAY)} dacă începi azi`;
+    return h('div', { class: 'section-row chunk' }, h('div', { class: 'section-name' }, `${i + 1}. ${title}`), h('p', { class: 'progress-note' }, phases.map((p) => p.name).join(' → ')), bar(stats(steps), title),
+      h('div', { class: 'chunk-when' }, `${left ? `Rămase ${hrs(left)}. ` : ''}${when}`));
+  }), parts.length === 1 ? h('p', { class: 'progress-note' }, 'Roadmap-ul acesta nu are în Notion o etapă separată după angajare.') : null);
+};
 
 const timelineCard = (r, rerender) => {
   const t = timeline(r);
