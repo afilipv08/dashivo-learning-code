@@ -1,0 +1,897 @@
+{
+ "Variables & Data Types": [
+  "Cum păstrezi valori și ce fel sunt ele",
+  "int, float, text, boolean, conversii între tipuri",
+  "Citești o coloană de prețuri ca text și o transformi în număr ca să poți calcula."
+ ],
+ "Data Structures": [
+  "Colecții în care grupezi mai multe valori",
+  "liste, tupluri, dicționare, seturi",
+  "Ții setări într-un dicționar și liste de fișiere de procesat."
+ ],
+ "Functions": [
+  "Bucăți de cod cu nume pe care le refolosești",
+  "parametri, return, valori implicite",
+  "Scrii o funcție de curățare și o aplici la fiecare tabel."
+ ],
+ "Working with Files": [
+  "Citești și scrii date din fișiere",
+  "CSV, JSON, text",
+  "Încarci zilnic exporturi CSV sau JSON venite din alte sisteme."
+ ],
+ "Queries: SELECT, WHERE, GROUP BY, ORDER BY": [
+  "Alegi, filtrezi, grupezi și ordonezi rânduri",
+  "coloane, condiții, agregări, sortare",
+  "Extragi vânzările pe ultima lună, grupate pe regiune."
+ ],
+ "Joins": [
+  "Combini tabele după o coloană comună",
+  "inner, left, right, full",
+  "Legi comenzile de clienți ca să știi cine a cumpărat ce."
+ ],
+ "Window Functions": [
+  "Calcule pe un grup de rânduri fără să le comasezi",
+  "ROW_NUMBER, RANK, LAG, totaluri cumulate",
+  "Calculezi totaluri cumulate, clasamente și diferența față de luna trecută."
+ ],
+ "CTE": [
+  "Rezultate temporare cu nume, pentru interogări clare",
+  "WITH, pași succesivi, recursivitate",
+  "Scrii transformări lungi în pași clari, ușor de verificat de colegi."
+ ],
+ "Spark Architecture": [
+  "Cum împarte Spark munca între mai multe mașini",
+  "driver, executori, partiții, joburi și stagii",
+  "Înțelegi de ce un job e lent și unde îl optimizezi."
+ ],
+ "RDDs & DataFrames": [
+  "Cele două moduri de a reprezenta date distribuite",
+  "tabele cu coloane, schemă, nivelul de jos RDD",
+  "Procesezi tabele de milioane de rânduri cu DataFrame-uri."
+ ],
+ "Transformations & Actions": [
+  "Pași care se pregătesc și pași care pornesc calculul",
+  "select, filter, groupBy; count, show, write",
+  "Eviți calcule repetate inutil, care cresc timpul și costul."
+ ],
+ "Spark SQL": [
+  "Interoghezi DataFrame-uri cu SQL",
+  "view-uri temporare, funcții SQL, optimizare",
+  "Scrii transformări în SQL peste date mari, în același job."
+ ],
+ "Repositories & Commits": [
+  "Proiectul și fotografiile succesive ale modificărilor",
+  "init, add, commit, istoric",
+  "Fiecare modificare a pipeline-ului e salvată și poate fi revăzută."
+ ],
+ "Branching & Merging": [
+  "Lucrezi separat, apoi unești",
+  "ramuri, merge, pull request",
+  "Lucrezi la ceva nou fără să strici codul din producție."
+ ],
+ "Push, Pull & Clone": [
+  "Sincronizezi calculatorul cu GitHub",
+  "remote, copiere, trimitere, aducere",
+  "Iei codul echipei și trimiți modificările tale în fiecare zi."
+ ],
+ "Resolving Conflicts": [
+  "Alegi ce rămâne când două modificări se ciocnesc",
+  "marcaje de conflict, editare, commit final",
+  "Unești munca ta cu a unui coleg care a schimbat același fișier."
+ ],
+ "ETL / ELT": [
+  "Ordinea în care extragi, transformi și încarci datele",
+  "surse, curățare, încărcare în depozit",
+  "Alegi dacă transformi datele înainte sau după ce ajung în depozit."
+ ],
+ "Building a Data Pipeline": [
+  "Un flux automat de la sursă la destinație",
+  "ingestie, transformare, validare, scriere",
+  "Aduci automat, în fiecare noapte, datele din aplicații în depozit."
+ ],
+ "Error Handling & Logging": [
+  "Prinzi erorile și notezi ce s-a întâmplat",
+  "reîncercări, mesaje de log, alerte",
+  "Când o sursă pică, afli repede ce și unde, fără să ghicești."
+ ],
+ "Data Orchestration": [
+  "Programezi pașii în ordinea corectă",
+  "DAG-uri, dependențe, orar",
+  "Programezi încărcarea, transformarea și raportul să ruleze în ordine."
+ ],
+ "Notebooks & Clusters": [
+  "Unde scrii codul și mașinile care îl rulează",
+  "celule, pornire cluster, dimensionare",
+  "Explorezi date și rulezi cod pe mașini pornite doar cât e nevoie."
+ ],
+ "Databricks SQL": [
+  "Interogări și dashboard-uri SQL în Databricks",
+  "SQL warehouse, interogări salvate",
+  "Pui la dispoziția analiștilor tabele curate și dashboard-uri."
+ ],
+ "Workflows": [
+  "Joburi programate în platformă",
+  "task-uri, dependențe, orar",
+  "Programezi joburile zilnice și primești alertă la eșec."
+ ],
+ "Unity Catalog": [
+  "Catalogul central pentru date și permisiuni",
+  "cataloage, scheme, drepturi, trasabilitate",
+  "Controlezi cine vede ce date și de unde provin ele."
+ ],
+ "Date de contact, GitHub, LinkedIn": [
+  "Recrutorul trebuie să te poată contacta și verifica",
+  "email, telefon, linkuri",
+  "Recrutorul te contactează sau îți vede codul în câteva secunde."
+ ],
+ "Tech stack scurt sus": [
+  "Tehnologiile principale, vizibile imediat",
+  "limbaje, platforme, unelte",
+  "Filtrele recrutorilor caută întâi cuvintele-cheie."
+ ],
+ "2–3 puncte per experiență": [
+  "Ce ai făcut și cu ce rezultat",
+  "verb de acțiune, cifre",
+  "Arăți rezultate măsurabile, nu doar sarcini."
+ ],
+ "Secțiune de proiecte": [
+  "Dovada practică a competențelor",
+  "nume, tehnologii, link",
+  "Fără experiență în domeniu, proiectele țin loc de dovadă."
+ ],
+ "Rezumat scurt (opțional)": [
+  "Câteva rânduri despre tine și direcția ta",
+  "rol dorit, puncte forte",
+  "Explici în două rânduri trecerea ta spre date."
+ ],
+ "Fotografie profesională": [
+  "Prima impresie pe profil",
+  "fundal simplu, față clară",
+  "Profilurile cu poză sunt deschise mai des."
+ ],
+ "Headline": [
+  "Rândul de sub nume",
+  "rol vizat, tehnologii",
+  "Apare în căutări: pune rolul vizat și uneltele principale."
+ ],
+ "About": [
+  "Povestea ta pe scurt",
+  "ce știi, ce construiești, ce cauți",
+  "Spui ce probleme rezolvi și ce cauți."
+ ],
+ "Experience": [
+  "Joburile și realizările tale",
+  "responsabilități, rezultate, unelte",
+  "Legi experiența de acum de munca cu date."
+ ],
+ "Skills": [
+  "Competențele pentru care vrei să fii găsit",
+  "tehnologii relevante",
+  "Recrutorii filtrează după skill-uri; pune-le pe cele din anunțuri."
+ ],
+ "Featured": [
+  "Lucrările fixate în vitrină",
+  "proiecte, articole, linkuri",
+  "Proiectele tale sunt la un click distanță."
+ ],
+ "Bio și poză": [
+  "Cine ești, pe profilul GitHub",
+  "descriere scurtă, imagine",
+  "Profilul GitHub arată că ești activ."
+ ],
+ "1–2 proiecte complete cu README": [
+  "Puține proiecte, dar duse la capăt",
+  "scop, pași de rulare, rezultate",
+  "Intervievatorul deschide repo-ul și înțelege proiectul în două minute."
+ ],
+ "Tech stack": [
+  "Ce tehnologii folosești",
+  "listă pe profil și în proiecte",
+  "Arăți exact uneltele cerute în anunț."
+ ],
+ "Link în CV și LinkedIn": [
+  "Portofoliul trebuie să fie ușor de găsit",
+  "adresă GitHub în ambele",
+  "Recrutorul ajunge la cod fără să caute."
+ ],
+ "5–10 aplicații pe săptămână": [
+  "Un ritm constant de aplicare",
+  "țintă săptămânală, evidență",
+  "Ritmul constant aduce interviuri, chiar dacă răspunsurile vin rar."
+ ],
+ "Filtre pe LinkedIn, Indeed, Glassdoor": [
+  "Găsești joburile potrivite mai repede",
+  "rol, nivel, locație, alerte",
+  "Găsești repede joburile junior sau remote potrivite."
+ ],
+ "CV adaptat fiecărei aplicații": [
+  "Pui în față ce cere anunțul",
+  "cuvinte cheie, ordinea proiectelor",
+  "Treci de filtrele automate care caută cuvintele din anunț."
+ ],
+ "Continuă să înveți în timp ce aplici": [
+  "Nu te opri cât aștepți răspunsuri",
+  "pașii următori din roadmap",
+  "Ai ceva nou de arătat la fiecare interviu."
+ ],
+ "Cloud storage (Blob, S3, GCS)": [
+  "Stocarea de fișiere în cloud",
+  "containere sau bucket-uri, încărcare, acces",
+  "Păstrezi datele brute și procesate în S3, Blob sau GCS."
+ ],
+ "IAM, roluri, acces": [
+  "Cine are voie să facă ce",
+  "utilizatori, roluri, permisiuni minime",
+  "Dai fiecărui job doar accesul de care are nevoie."
+ ],
+ "Un job de compute": [
+  "Rulezi cod pe resurse din cloud",
+  "pornire, execuție, oprire",
+  "Rulezi transformări pe mașini din cloud, nu pe laptop."
+ ],
+ "Conectare Spark / Airflow / dbt": [
+  "Legi uneltele de date la cloud",
+  "credențiale, conexiuni, test",
+  "Legi uneltele echipei de datele din cloud."
+ ],
+ "Optimizarea costurilor": [
+  "Plătești doar ce folosești",
+  "oprire automată, dimensionare, bugete",
+  "Factura de cloud contează; o ții sub control."
+ ],
+ "Ce înseamnă CI și CD": [
+  "Testare și livrare automate",
+  "integrare continuă, livrare continuă",
+  "Codul ajunge în producție testat, fără pași manuali."
+ ],
+ "Un workflow GitHub Actions": [
+  "Pași care rulează singuri în GitHub",
+  "fișier YAML, declanșatori, job-uri",
+  "Rulezi teste automat la fiecare pull request."
+ ],
+ "Teste / linting la push": [
+  "Codul se verifică la fiecare trimitere",
+  "teste, reguli de stil",
+  "Prinzi greșelile înainte să strice datele."
+ ],
+ "Deploy după commit": [
+  "Publicare automată după modificare",
+  "condiții, pași de livrare",
+  "Pipeline-ul nou intră în producție automat după aprobare."
+ ],
+ "Secrets și variabile de mediu": [
+  "Parole și setări ținute în afara codului",
+  "secrete în repo, variabile",
+  "Parolele bazelor de date nu ajung niciodată în cod."
+ ],
+ "Arhitectura: topics, partitions, brokers": [
+  "Cum organizează Kafka mesajele",
+  "subiecte, partiții, servere",
+  "Înțelegi cum circulă evenimentele în timp real între sisteme."
+ ],
+ "Producers și consumers": [
+  "Cine trimite și cine citește mesajele",
+  "grupuri de consumatori, offset",
+  "O aplicație trimite comenzi, alta le procesează imediat."
+ ],
+ "Topic și stream de mesaje": [
+  "Creezi un topic și trimiți date continuu",
+  "creare, publicare, citire",
+  "Primești date continuu, de exemplu clickuri sau senzori."
+ ],
+ "Aplicație producer/consumer în Python": [
+  "Exercițiu practic de la cap la coadă",
+  "bibliotecă client, trimitere, procesare",
+  "Un exercițiu pe care îl poți pune în portofoliu."
+ ],
+ "Data Warehouse": [
+  "Depozit de date structurate pentru analiză",
+  "tabele modelate, raportare",
+  "Locul din care rapoartele și analiștii iau datele curate."
+ ],
+ "Data Lake": [
+  "Stocare ieftină de date brute, în orice format",
+  "fișiere, zone de organizare",
+  "Păstrezi ieftin tot ce vine din surse, inclusiv fișiere brute."
+ ],
+ "Lakehouse": [
+  "Combină lacul de date cu depozitul",
+  "straturi Bronze, Silver, Gold",
+  "Arhitectura folosită azi în Databricks și platforme similare."
+ ],
+ "Batch vs Stream": [
+  "Procesare în loturi sau continuă",
+  "latență, cost, cazuri de folosire",
+  "Alegi între rapoarte zilnice și date în timp real."
+ ],
+ "Incremental vs Full Load": [
+  "Încarci doar noutățile sau totul",
+  "marcaj de timp, suprascriere, upsert",
+  "Încarci doar ce s-a schimbat, ca să fie rapid și ieftin."
+ ],
+ "Slowly Changing Dimensions": [
+  "Cum păstrezi istoricul când datele se schimbă",
+  "tip 1 suprascrie, tip 2 păstrează versiuni",
+  "Păstrezi istoricul, de exemplu adresa veche a unui client."
+ ],
+ "Dimensional Modeling": [
+  "Organizezi datele în fapte și dimensiuni",
+  "granularitate, chei, măsuri",
+  "Construiești tabele ușor de folosit în rapoarte."
+ ],
+ "Data Vault": [
+  "Model gândit pentru istoric și surse multiple",
+  "hub, link, satellite",
+  "Integrezi multe surse care se schimbă des, cu istoric complet."
+ ],
+ "Star vs Snowflake Schema": [
+  "Dimensiuni plate sau normalizate",
+  "simplitate vs redundanță",
+  "Alegi structura tabelelor pentru rapoarte rapide."
+ ],
+ "Partiționare după dată / ID": [
+  "Împarți datele ca să citești mai puțin",
+  "alegerea cheii, filtre",
+  "Interogarea citește doar luna cerută, nu tot istoricul."
+ ],
+ "Evitarea supra-partiționării": [
+  "Prea multe fișiere mici încetinesc",
+  "dimensiunea partițiilor, compactare",
+  "Eviți joburi lente din cauza a mii de fișiere mici."
+ ],
+ "Formate: Parquet, Delta, ORC": [
+  "Formate pe coloane pentru volume mari",
+  "compresie, schemă, tranzacții în Delta",
+  "Stochezi date mari compact și rapid de citit."
+ ],
+ "Statistică descriptivă": [
+  "Rezumi datele în câteva cifre",
+  "medie, mediană, dispersie",
+  "Raportezi media, mediana și variația vânzărilor."
+ ],
+ "Distribuții": [
+  "Cum se împrăștie valorile",
+  "histogramă, distribuția normală, asimetrie",
+  "Vezi valorile neobișnuite și alegi analiza potrivită."
+ ],
+ "Corelații și relații": [
+  "Cum variază două mărimi împreună",
+  "coeficient de corelație, corelație vs cauzalitate",
+  "Verifici dacă reducerile chiar cresc vânzările."
+ ],
+ "Bazele probabilităților": [
+  "Cât de probabil este un eveniment",
+  "evenimente, probabilitate condiționată",
+  "Evaluezi riscuri și rezultatele testelor A/B."
+ ],
+ "SELECT, WHERE, ORDER BY": [
+  "Alegi, filtrezi și ordonezi",
+  "coloane, condiții, sortare",
+  "Scoți rapid datele pentru o întrebare a managerului."
+ ],
+ "GROUP BY și agregări": [
+  "Rezumi pe grupuri",
+  "COUNT, SUM, AVG, HAVING",
+  "Calculezi vânzări pe lună, produs sau regiune."
+ ],
+ "CTE și subqueries": [
+  "Împarți o interogare în pași",
+  "WITH, interogări imbricate",
+  "Construiești analize în pași clari, ușor de verificat."
+ ],
+ "Formule și funcții": [
+  "Calcule automate în celule",
+  "referințe, IF, căutări",
+  "Calcule rapide pentru rapoarte și verificări."
+ ],
+ "PivotTables": [
+  "Rezumate pe categorii fără formule",
+  "rânduri, coloane, valori",
+  "Rezumate pe categorii în câteva minute."
+ ],
+ "Curățarea datelor": [
+  "Repari datele înainte de analiză",
+  "duplicate, separare coloane, formate",
+  "Elimini duplicate și erori înainte să tragi concluzii."
+ ],
+ "Grafice și dashboard-uri": [
+  "Arăți vizual indicatorii",
+  "grafice, KPI, tendințe",
+  "Raportul săptămânal pentru echipă."
+ ],
+ "Model de date și star schema": [
+  "Legi tabelele pentru raportare",
+  "relații, fapte, dimensiuni",
+  "Rapoarte corecte și rapide în Power BI sau Tableau."
+ ],
+ "Calcule (coloane, agregări)": [
+  "Indicatori noi din datele existente",
+  "coloane calculate, măsuri",
+  "Creezi indicatori ca marja sau creșterea față de anul trecut."
+ ],
+ "Alegerea graficelor": [
+  "Graficul potrivit pentru întrebare",
+  "bare, linii, scatter, hartă",
+  "Mesajul se înțelege dintr-o privire."
+ ],
+ "Dashboard-uri interactive": [
+  "Utilizatorul explorează singur",
+  "filtre, acțiuni, drill-down",
+  "Managerii filtrează singuri, fără să-ți ceară rapoarte noi."
+ ],
+ "Cerințe și întrebări de business": [
+  "Stabilești ce trebuie să răspundă lucrarea",
+  "public, indicatori, întrebări",
+  "Afli ce decizie trebuie să sprijine dashboard-ul."
+ ],
+ "Graficul potrivit pentru fiecare cerință": [
+  "Legi fiecare întrebare de o vizualizare",
+  "comparație, evoluție, structură",
+  "Fiecare grafic răspunde la o întrebare reală."
+ ],
+ "Mockup": [
+  "Schița dashboard-ului înainte de construit",
+  "așezare, ierarhie",
+  "Validezi ideea cu cei care o cer înainte de muncă."
+ ],
+ "Conectare date și transformări": [
+  "Aduci și pregătești datele",
+  "surse, curățare, model",
+  "Datele ajung curate și se actualizează singure."
+ ],
+ "Dashboard interactiv final": [
+  "Pui totul într-o pagină folosibilă",
+  "filtre, verificare, publicare",
+  "Livrabilul pe care colegii îl folosesc zilnic."
+ ],
+ "Pornește de la date brute": [
+  "Începi cu setul neprelucrat",
+  "import, prima inspecție",
+  "Așa vin datele în realitate: incomplete și dezordonate."
+ ],
+ "Analizează pas cu pas": [
+  "Explorezi metodic",
+  "structură, valori lipsă, distribuții",
+  "Analiza poate fi verificată și repetată."
+ ],
+ "Înțelege business-ul": [
+  "Ce înseamnă datele în realitate",
+  "procese, termeni, indicatori",
+  "Recomandările tale au sens pentru echipă."
+ ],
+ "Răspunde la întrebările importante": [
+  "Transformi analiza în concluzii",
+  "dovezi, recomandări",
+  "Concluzii pe baza cărora cineva poate acționa."
+ ],
+ "Skill-uri principale": [
+  "Competențele cerute de rol",
+  "SQL, Power BI, Python",
+  "Recrutorul vede din prima că ai ce cere rolul."
+ ],
+ "Proiecte reale cu rezultate": [
+  "Ce ai construit și ce a produs",
+  "problemă, soluție, cifre",
+  "Arăți impactul, nu doar unealta."
+ ],
+ "Tool-uri și tehnologii": [
+  "Cu ce ai lucrat concret",
+  "listă pe categorii",
+  "Treci de filtrele după cuvinte-cheie."
+ ],
+ "Studii sau certificări relevante": [
+  "Doar ce susține rolul vizat",
+  "diplome, certificate",
+  "Susțin rolul, nu umplu spațiul."
+ ],
+ "Featured: dashboard-uri și repo-uri": [
+  "Fixezi cele mai bune lucrări",
+  "linkuri, capturi",
+  "Recrutorul îți vede munca fără s-o ceară."
+ ],
+ "Experience: ce ai făcut concret": [
+  "Acțiuni și rezultate, nu doar titluri",
+  "exemple, cifre",
+  "Experiența din alt domeniu contează și pentru date."
+ ],
+ "2–3 proiecte solide": [
+  "Calitate înaintea numărului",
+  "subiecte diferite, complete",
+  "Discuția de la interviu pornește de la ele."
+ ],
+ "Problema clar descrisă": [
+  "Cititorul înțelege de ce există proiectul",
+  "context, obiectiv",
+  "Arăți că gândești ca un analist, nu doar că știi unelte."
+ ],
+ "Tool-urile folosite": [
+  "Arăți tehnologiile din proiect",
+  "listă și rolul fiecăreia",
+  "Potrivești proiectele cu anunțurile."
+ ],
+ "Dashboard sau notebook": [
+  "Rezultatul care se poate vedea",
+  "vizualizări, cod curat",
+  "Rezultatul se vede fără să rulezi cod."
+ ],
+ "Procesul și concluziile": [
+  "Cum ai ajuns la rezultat",
+  "pași, decizii, învățături",
+  "La interviu explici deciziile luate."
+ ],
+ "Variabile, tipuri, structuri de date, funcții": [
+  "Baza limbajului Python",
+  "valori, colecții, cod refolosibil",
+  "Baza oricărui script de analiză."
+ ],
+ "Pandas: curățare, grupare, filtrare": [
+  "Lucrezi cu tabele în Python",
+  "DataFrame, valori lipsă, agregări",
+  "Curățare și analiză pe date prea mari pentru Excel."
+ ],
+ "Plotly: grafice interactive și dashboard-uri": [
+  "Vizualizări din cod",
+  "bare, linii, hover, layout",
+  "Grafice interactive în rapoarte și aplicații."
+ ],
+ "AI pentru SQL, debugging și explicații": [
+  "Folosești asistentul ca ajutor la cod",
+  "generare, depanare, clarificări",
+  "Scrii și depanezi interogări mai repede."
+ ],
+ "AI pentru curățare date și rapoarte": [
+  "Accelerezi munca repetitivă",
+  "reguli de curățare, sumarizare",
+  "Scurtezi munca repetitivă din rapoarte."
+ ],
+ "AI în Excel, Power BI, notebooks": [
+  "Funcțiile AI din unelte",
+  "sugestii, întrebări în limbaj natural",
+  "Folosești funcțiile AI din uneltele pe care le ai deja."
+ ],
+ "Verifică mereu rezultatele": [
+  "AI poate greși convingător",
+  "testare, comparare cu sursa",
+  "O cifră greșită într-un raport costă încredere."
+ ],
+ "Prompturi mai bune": [
+  "Ceri clar ca să primești util",
+  "context, format, exemple",
+  "Primești din prima cod și explicații utile."
+ ],
+ "Copilot pentru scripturi Python": [
+  "Completare de cod în editor",
+  "generare, optimizare, revizuire",
+  "Scrii mai repede scripturi de automatizare."
+ ],
+ "NLP: sentiment, cuvinte cheie, topic modeling": [
+  "Scoți informații din text",
+  "recenzii, tichete, teme",
+  "Analizezi recenzii sau tichete de suport."
+ ],
+ "Unelte GenAI: sumarizare, rapoarte, chatbot": [
+  "Mici aplicații cu model de limbaj",
+  "API, prompt, interfață",
+  "Rezumi rapoarte sau construiești un chatbot intern."
+ ],
+ "Alege un dataset dintr-un domeniu care îți place": [
+  "Un subiect care te ține motivat",
+  "industrie, sursă de date",
+  "Proiect de portofoliu în domeniul pe care îl vizezi."
+ ],
+ "Ce probleme contează acolo": [
+  "Deciziile pe care datele le pot ajuta",
+  "indicatori, obiective",
+  "Pui întrebările pe care le-ar pune un manager."
+ ],
+ "Explorează în Tableau / Power BI": [
+  "Descoperi tipare vizual",
+  "grafice, filtre",
+  "Găsești tipare pe care le prezinți echipei."
+ ],
+ "Postează concluziile pe LinkedIn": [
+  "Îți faci munca vizibilă",
+  "imagine, concluzie scurtă",
+  "Recrutorii te găsesc după lucrările tale."
+ ],
+ "Experți, lideri și rapoarte din industrie": [
+  "Înveți de la cei din domeniu",
+  "urmărire, contact, lectură",
+  "Vorbești limba domeniului la interviu."
+ ],
+ "Structuri de date și bucle": [
+  "Colecții și repetarea operațiilor",
+  "liste, dicționare, for, while",
+  "Procesezi liste de documente sau răspunsuri de la model."
+ ],
+ "Funcții și module": [
+  "Cod împărțit și refolosibil",
+  "definire, import",
+  "Organizezi codul aplicației AI ca să poată crește."
+ ],
+ "Fișiere și JSON": [
+  "Citești și salvezi date",
+  "open, parsare JSON",
+  "Modelele și API-urile comunică prin JSON."
+ ],
+ "Cereri API": [
+  "Ceri date de la un serviciu web",
+  "GET, POST, răspunsuri, erori",
+  "Orice model din cloud se folosește prin API."
+ ],
+ "Creare repository": [
+  "Locul proiectului pe GitHub",
+  "nume, README, .gitignore",
+  "Fiecare proiect AI are un loc versionat."
+ ],
+ "Push de pe calculator pe GitHub": [
+  "Trimiți codul local",
+  "remote, push",
+  "Codul tău ajunge la echipă și în portofoliu."
+ ],
+ "Mesaje de commit clare": [
+  "Se înțelege ce ai schimbat",
+  "titlu scurt, motiv",
+  "Colegii înțeleg istoricul fără să te întrebe."
+ ],
+ "Pull și merge": [
+  "Aduci și unești modificările altora",
+  "pull, conflicte",
+  "Lucrezi în echipă pe aceeași aplicație."
+ ],
+ "Branches": [
+  "Ramuri pentru funcții noi",
+  "creare, comutare, unire",
+  "Testezi separat un prompt sau un model nou."
+ ],
+ "Instrucțiuni clare și detaliate": [
+  "Spui exact ce vrei",
+  "sarcină, constrângeri",
+  "Răspunsuri previzibile în aplicații reale."
+ ],
+ "Rolul și scopul modelului": [
+  "Cine este modelul și ce urmărește",
+  "rol, public, obiectiv",
+  "Asistentul se poartă la fel cu toți utilizatorii."
+ ],
+ "Context și date relevante": [
+  "Dai informația de care are nevoie",
+  "documente, presupuneri",
+  "Modelul răspunde din datele firmei, nu din imaginație."
+ ],
+ "Exemple de format": [
+  "Arăți cum să arate răspunsul",
+  "exemple, structură",
+  "Primești JSON pe care programul îl poate citi."
+ ],
+ "Revizuire și îmbunătățire pas cu pas": [
+  "Ajustezi promptul după rezultat",
+  "testare, corecții",
+  "Îmbunătățești calitatea măsurat, nu după impresie."
+ ],
+ "Cheia API și securitatea ei": [
+  "Accesul la serviciu, ținut secret",
+  "variabile de mediu, rotație",
+  "O cheie scăpată pe GitHub poate costa bani reali."
+ ],
+ "Prompturi structurate": [
+  "Mesaje cu rol și context",
+  "system, user, format",
+  "Separi instrucțiunile de datele utilizatorului."
+ ],
+ "Parsarea răspunsurilor": [
+  "Folosești răspunsul în program",
+  "JSON, validare",
+  "Răspunsul modelului devine date folosibile în aplicație."
+ ],
+ "Tokens și costuri": [
+  "Plătești după cât text procesezi",
+  "numărare, limite, buget",
+  "Estimezi factura înainte de lansare."
+ ],
+ "Erori și limite": [
+  "Tratezi eșecurile API-ului",
+  "rate limit, reîncercări, timeout",
+  "Aplicația nu cade când API-ul refuză sau întârzie."
+ ],
+ "Hugging Face Hub": [
+  "Biblioteca de modele deschise",
+  "căutare, fișa modelului, licență",
+  "Alegi un model deschis în loc să plătești pe API."
+ ],
+ "Biblioteca transformers": [
+  "Încarci și rulezi modele în Python",
+  "tokenizer, model",
+  "Rulezi modele pe serverele firmei."
+ ],
+ "Pipelines": [
+  "Cale scurtă pentru sarcini comune",
+  "clasificare, sumarizare",
+  "Prototip rapid pentru clasificare sau rezumat."
+ ],
+ "Fine-tuning": [
+  "Adaptezi un model la datele tale",
+  "set de antrenare, evaluare",
+  "Modelul învață termenii și stilul firmei."
+ ],
+ "Deploy în siguranță": [
+  "Rulezi modelul în mediul tău",
+  "server, acces, confidențialitate",
+  "Datele sensibile nu pleacă din firmă."
+ ],
+ "Chains, tools, memory, agents": [
+  "Conceptele de bază LangChain",
+  "lanțuri, unelte, memorie, agenți",
+  "Construiești aplicații cu mai mulți pași și unelte."
+ ],
+ "Mai multe modele într-un workflow": [
+  "Fiecare pas cu modelul potrivit",
+  "rutare, cost",
+  "Model ieftin pentru pașii simpli, puternic pentru cei grei."
+ ],
+ "Date între pași și context": [
+  "Rezultatul unui pas intră în următorul",
+  "stare, istoric",
+  "Fluxul ține minte ce a aflat la pasul anterior."
+ ],
+ "Logică de business": [
+  "Reguli proprii în flux",
+  "condiții, validări",
+  "Respecți regulile firmei, nu doar ce sugerează modelul."
+ ],
+ "Proiect mic multi-pas": [
+  "Automatizezi o sarcină reală",
+  "design, implementare, test",
+  "Primul flux automat pe care îl arăți la interviu."
+ ],
+ "Chunking": [
+  "Împarți documentele în bucăți",
+  "mărime, suprapunere",
+  "Calitatea răspunsurilor depinde mult de cum tai documentele."
+ ],
+ "Embeddings": [
+  "Transformi textul în vectori de sens",
+  "model de embedding, similaritate",
+  "Cauți după sens, nu doar după cuvinte exacte."
+ ],
+ "Vector database": [
+  "Cauți rapid bucăți asemănătoare",
+  "indexare, top-k",
+  "Găsești pasajele relevante printre milioane de documente."
+ ],
+ "Rezultatele în prompt": [
+  "Dai modelului pasajele găsite",
+  "context, citare surse",
+  "Răspunsuri bazate pe documentele firmei, cu surse."
+ ],
+ "API-uri și baze de date": [
+  "Agentul acționează în sisteme reale",
+  "apeluri de unelte, interogări",
+  "Agentul creează tichete sau citește comenzi singur."
+ ],
+ "Agent cu RAG": [
+  "Agent care caută în documente",
+  "retrieval, răspuns cu surse",
+  "Asistent intern care caută în proceduri și răspunde."
+ ],
+ "Mai mulți agenți colaborativi": [
+  "Roluri împărțite între agenți",
+  "coordonare, transfer",
+  "Împarți o sarcină complexă între roluri."
+ ],
+ "Memorie și context": [
+  "Ține minte pe parcursul sarcinii",
+  "istoric, rezumate",
+  "Agentul nu uită ce i-ai spus cu trei pași în urmă."
+ ],
+ "Automatizarea sarcinilor repetitive": [
+  "Aplici agentul în proiectele tale",
+  "declanșatori, confirmări",
+  "Scapi echipa de sarcini repetitive."
+ ],
+ "Comunicarea agent – server MCP": [
+  "Cum cere și primește agentul unelte",
+  "client, server, protocol",
+  "Legi agenții de unelte într-un mod standard."
+ ],
+ "Baze de date și API prin MCP": [
+  "Conectezi surse printr-un strat standard",
+  "unelte expuse, resurse",
+  "O singură integrare, folosită de mai mulți agenți."
+ ],
+ "Permisiuni": [
+  "Limitezi ce poate face agentul",
+  "scopuri, aprobări",
+  "Agentul nu poate șterge sau trimite ce nu trebuie."
+ ],
+ "Logare și monitorizare": [
+  "Știi ce a făcut agentul",
+  "jurnale, audit",
+  "Poți explica oricând ce a făcut agentul."
+ ],
+ "Politici de securitate": [
+  "Reguli pentru protejarea datelor",
+  "acces minim, secrete",
+  "Respecți regulile de protecție a datelor și GDPR."
+ ],
+ "Ciclul de viață până în producție": [
+  "De la idee la sistem folosit",
+  "prototip, test, lansare",
+  "Duci un prototip până la un produs folosit."
+ ],
+ "Urmărirea prompturilor și răspunsurilor": [
+  "Vezi ce primește și produce modelul",
+  "trasare, versiuni",
+  "Afli de ce a răspuns greșit modelul."
+ ],
+ "Testarea RAG": [
+  "Verifici căutarea și răspunsurile",
+  "set de test, acuratețe",
+  "Măsori dacă răspunsurile sunt corecte înainte de lansare."
+ ],
+ "CI/CD": [
+  "Actualizări testate și livrate automat",
+  "pipeline, evaluare înainte de lansare",
+  "Schimbi un prompt sau un model fără să strici producția."
+ ],
+ "Cost, latență, satisfacție": [
+  "Cei trei indicatori de urmărit",
+  "măsurare, praguri",
+  "Cifrele după care e judecat un produs AI."
+ ],
+ "Alerte și dashboard-uri": [
+  "Afli repede când ceva nu merge",
+  "grafice, notificări",
+  "Afli de probleme înaintea utilizatorilor."
+ ],
+ "Proiect: asistent RAG pentru documente": [
+  "Întrebi fișiere și primești răspunsuri cu surse",
+  "upload, bază vectorială, chat",
+  "Cel mai cerut tip de proiect AI în firme."
+ ],
+ "Proiect: asistent SQL în limbaj natural": [
+  "Întrebare în cuvinte, răspuns din date",
+  "generare SQL, grafic, rezumat",
+  "Colegii fără SQL pun întrebări direct datelor."
+ ],
+ "Proiect: agent de email": [
+  "Din sarcini în emailuri trimise",
+  "detectare termene, confirmare, Gmail API",
+  "Arată că știi să legi un agent de unelte reale."
+ ],
+ "README-uri îngrijite și repo-uri fixate": [
+  "Prezentarea proiectelor",
+  "arhitectură, demo, pin",
+  "Recrutorul înțelege proiectul fără să ruleze cod."
+ ],
+ "Fotografie": [
+  "Prima impresie pe profil",
+  "fundal simplu, față clară",
+  "Profilurile cu poză sunt deschise mai des."
+ ],
+ "Certifications": [
+  "Certificatele afișate pe profil",
+  "doar cele relevante",
+  "Unii recrutori filtrează după certificări."
+ ],
+ "Azure AI Engineer (AI-102)": [
+  "Certificare Microsoft pentru soluții AI în Azure",
+  "verifică dacă examenul mai este disponibil",
+  "Cerută des în firmele care folosesc Azure."
+ ],
+ "Databricks Generative AI Engineer": [
+  "Certificare pentru AI generativ pe Databricks",
+  "examen online",
+  "Contează în firmele care folosesc Databricks."
+ ],
+ "DataCamp AI Fundamentals": [
+  "Certificare de început în AI",
+  "noțiuni de bază",
+  "Dovadă de bază, utilă la început."
+ ],
+ "AI Engineer for Data Scientists (Associate)": [
+  "Certificare pentru cei cu bază de data science",
+  "inginerie AI",
+  "Arată că poți trece de la date la produse AI."
+ ]
+}

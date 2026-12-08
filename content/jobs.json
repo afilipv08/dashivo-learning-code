@@ -1,0 +1,595 @@
+{
+ "data-engineer": {
+  "title": "Data Engineer",
+  "summary": "Construiește și întreține sistemele prin care datele unei firme ajung din aplicații, fișiere și senzori acolo unde pot fi analizate. Analiștii, data scientiștii și aplicațiile AI depind de munca lui: fără date corecte și la timp nu există rapoarte sau modele.",
+  "tasks": [
+   "Construiește pipeline-uri care aduc date din baze de date, API-uri și fișiere",
+   "Transformă și curăță datele în tabele gata de analiză",
+   "Programează și monitorizează joburile zilnice; le repară când pică",
+   "Proiectează modelul de date și arhitectura (warehouse, lakehouse)",
+   "Asigură calitatea, securitatea și accesul corect la date",
+   "Optimizează viteza și costurile în cloud",
+   "Află de la analiști și data scientiști de ce date au nevoie"
+  ],
+  "day": [
+   "Verifici dacă joburile de peste noapte au rulat și dacă au sosit datele",
+   "Ședință scurtă cu echipa (standup)",
+   "Construiești sau modifici un pipeline în SQL, Python sau Spark",
+   "Revizuiești codul unui coleg (pull request)",
+   "Discuți cu un analist despre un tabel nou de care are nevoie"
+  ],
+  "skills": [
+   [
+    "SQL foarte bun",
+    [
+     "SQL"
+    ],
+    "Cea mai folosită unealtă; apare în aproape toate anunțurile"
+   ],
+   [
+    "Python pentru date",
+    [
+     "Python"
+    ],
+    "Scripturi, transformări și automatizare"
+   ],
+   [
+    "Procesare distribuită",
+    [
+     "Spark & PySpark"
+    ],
+    "Pentru volume mari de date"
+   ],
+   [
+    "Pipeline-uri și monitorizare",
+    [
+     "Data Pipelines",
+     "Logging and Monitoring"
+    ],
+    "Datele trebuie să circule automat și sigur"
+   ],
+   [
+    "Platformă și cloud",
+    [
+     "Data Platform",
+     "Cloud Platform: Azure / AWS / GCP"
+    ],
+    "Locul unde rulează totul"
+   ],
+   [
+    "Modelare și arhitectură",
+    [
+     "Data Modeling",
+     "Data Architectures",
+     "Data Processing",
+     "Data Partitioning"
+    ],
+    "Ce deosebește un junior de un senior"
+   ],
+   [
+    "Cod în echipă",
+    [
+     "Git & GitHub",
+     "CI/CD"
+    ],
+    "Codul se revizuiește și se livrează automat"
+   ],
+   [
+    "Streaming (avantaj)",
+    [
+     "Apache Kafka"
+    ],
+    "Cerut în firmele cu date în timp real"
+   ],
+   [
+    "Dovada practică",
+    [
+     "Data Engineering Project",
+     "Build GIT Portfolio"
+    ],
+    "Ce arăți la interviu"
+   ]
+  ],
+  "tools": [
+   "SQL",
+   "Python",
+   "Spark / PySpark",
+   "Databricks",
+   "Snowflake",
+   "Airflow",
+   "dbt",
+   "Kafka",
+   "Azure / AWS / GCP",
+   "Git și GitHub",
+   "Docker",
+   "Terraform"
+  ],
+  "team": [
+   "Data Analysts și BI",
+   "Data Scientists și ML Engineers",
+   "Programatorii aplicațiilor sursă",
+   "Product owner sau manager de date",
+   "Securitate și infrastructură"
+  ],
+  "career": [
+   [
+    "Junior",
+    "Lucrezi pe pipeline-uri existente, cu îndrumare; SQL și Python solide"
+   ],
+   [
+    "Mid",
+    "Construiești singur pipeline-uri, de la cerință la producție"
+   ],
+   [
+    "Senior",
+    "Proiectezi soluții, alegi uneltele, îndrumi colegii"
+   ],
+   [
+    "Lead / Data Architect",
+    "Decizi arhitectura de date și standardele firmei"
+   ]
+  ],
+  "keywords": [
+   "ETL / ELT",
+   "Data Pipeline",
+   "Data Warehouse",
+   "Lakehouse",
+   "Databricks",
+   "Spark",
+   "Airflow",
+   "dbt",
+   "Azure Data Factory",
+   "Medallion architecture",
+   "Data Modeling",
+   "CI/CD"
+  ],
+  "interview": [
+   "Exerciții SQL live: JOIN, GROUP BY, window functions",
+   "Întrebări de Python și procesare de date",
+   "Design: cum ai construi un pipeline pentru un caz dat",
+   "Modelare: desenezi o schemă stea",
+   "Discuție despre proiectul tău: decizii și probleme"
+  ],
+  "fit": [
+   "Îți place să construiești sisteme care merg singure",
+   "Ești atent la detalii și la calitatea datelor",
+   "Preferi logica și codul în locul prezentărilor"
+  ]
+ },
+ "data-analyst": {
+  "title": "Data Analyst",
+  "summary": "Transformă datele în răspunsuri pentru decizii: ce s-a vândut, de ce a scăzut un indicator, unde sunt problemele. Lucrează aproape de business și prezintă concluziile prin rapoarte și dashboard-uri.",
+  "tasks": [
+   "Extrage date cu SQL din bazele firmei",
+   "Curăță și verifică datele înainte de analiză",
+   "Construiește și întreține dashboard-uri în Power BI sau Tableau",
+   "Analizează tendințe, abateri și cauze",
+   "Prezintă concluzii și recomandări pe înțelesul colegilor",
+   "Definește indicatorii (KPI) împreună cu business-ul",
+   "Automatizează rapoartele repetitive"
+  ],
+  "day": [
+   "Verifici dashboard-urile și indicatorii zilei",
+   "Primești o întrebare: de ce au scăzut vânzările în regiunea X?",
+   "Scrii interogări SQL și explorezi datele",
+   "Actualizezi un dashboard sau construiești unul nou",
+   "Prezinți pe scurt concluziile și pașii recomandați"
+  ],
+  "skills": [
+   [
+    "SQL",
+    [
+     "SQL"
+    ],
+    "Cerut în aproape orice anunț"
+   ],
+   [
+    "Vizualizare și dashboard-uri",
+    [
+     "Data Visualization",
+     "Dashboard Project"
+    ],
+    "Livrabilul principal"
+   ],
+   [
+    "Excel",
+    [
+     "Excel"
+    ],
+    "Folosit de toată lumea din jurul tău"
+   ],
+   [
+    "Statistică",
+    [
+     "Statistics"
+    ],
+    "Concluzii corecte, nu impresii"
+   ],
+   [
+    "Analiză de la cap la coadă",
+    [
+     "Exploratory Data Analysis (EDA) Project"
+    ],
+    "Din date brute în recomandări"
+   ],
+   [
+    "Portofoliu",
+    [
+     "Build Portfolios"
+    ],
+    "Ce arăți la interviu"
+   ],
+   [
+    "Python (avantaj)",
+    [
+     "Python & Libraries"
+    ],
+    "Tot mai des cerut"
+   ],
+   [
+    "Înțelegerea business-ului",
+    [
+     "Business Domain Knowledge"
+    ],
+    "Recomandări care contează"
+   ],
+   [
+    "Unelte AI",
+    [
+     "AI Tools & Assistants"
+    ],
+    "Lucrezi mai repede, cu verificare"
+   ]
+  ],
+  "tools": [
+   "SQL",
+   "Excel",
+   "Power BI",
+   "Tableau",
+   "DAX",
+   "Python (pandas)",
+   "Google Sheets",
+   "Git"
+  ],
+  "team": [
+   "Manageri și echipe de vânzări, marketing, operațiuni, financiar",
+   "Data Engineers",
+   "Alți analiști și BI developers",
+   "Product managers"
+  ],
+  "career": [
+   [
+    "Junior",
+    "Rapoarte și dashboard-uri după cerințe clare"
+   ],
+   [
+    "Mid",
+    "Analize proprii, de la întrebare la recomandare"
+   ],
+   [
+    "Senior",
+    "Definești indicatori, influențezi decizii, îndrumi colegii"
+   ],
+   [
+    "Mai departe",
+    "BI lead, Analytics Engineer sau Data Scientist"
+   ]
+  ],
+  "keywords": [
+   "SQL",
+   "Power BI",
+   "Tableau",
+   "DAX",
+   "Excel",
+   "KPI",
+   "Dashboard",
+   "Data Visualization",
+   "Reporting",
+   "Stakeholder management",
+   "Python",
+   "A/B testing"
+  ],
+  "interview": [
+   "Test SQL",
+   "Studiu de caz: primești un set de date și prezinți concluzii",
+   "Întrebări de statistică de bază",
+   "Prezinți un dashboard din portofoliu",
+   "Explici o cifră unui manager fără pregătire tehnică"
+  ],
+  "fit": [
+   "Îți place să afli „de ce”-ul din spatele cifrelor",
+   "Îți place să explici și să prezinți",
+   "Vrei să fii aproape de deciziile de business"
+  ]
+ },
+ "ai-engineer": {
+  "title": "AI Engineer",
+  "summary": "Construiește produse care folosesc modele de limbaj (LLM): asistenți pe documente, chatboturi, agenți care automatizează sarcini. Leagă modelele de datele și aplicațiile firmei și le face să meargă sigur, ieftin și corect în producție.",
+  "tasks": [
+   "Construiește aplicații pe modele LLM, prin API sau cu modele deschise",
+   "Proiectează sisteme RAG peste documentele firmei",
+   "Construiește agenți care folosesc unelte, API-uri și baze de date",
+   "Scrie și testează prompturi; măsoară calitatea răspunsurilor",
+   "Urmărește costul, latența și erorile în producție",
+   "Asigură securitatea datelor și permisiunile agenților",
+   "Alege, împreună cu produsul, unde aduce AI valoare reală"
+  ],
+  "day": [
+   "Verifici dashboard-ul: cost, latență, feedback de la utilizatori",
+   "Investighezi un răspuns greșit al asistentului",
+   "Îmbunătățești căutarea RAG sau un prompt și rulezi testele",
+   "Conectezi o unealtă nouă pentru un agent",
+   "Prezinți un demo echipei de produs"
+  ],
+  "skills": [
+   [
+    "Python și API-uri",
+    [
+     "Python",
+     "OpenAI API"
+    ],
+    "Baza oricărei aplicații AI"
+   ],
+   [
+    "Prompturi bune",
+    [
+     "Prompt Engineering"
+    ],
+    "Calitatea răspunsurilor"
+   ],
+   [
+    "RAG",
+    [
+     "RAG"
+    ],
+    "Cel mai cerut tip de proiect"
+   ],
+   [
+    "Agenți și unelte",
+    [
+     "AI Agents",
+     "MCP",
+     "LangChain"
+    ],
+    "Automatizare reală"
+   ],
+   [
+    "Modele deschise",
+    [
+     "Hugging Face"
+    ],
+    "Când datele nu pot pleca din firmă"
+   ],
+   [
+    "Producție",
+    [
+     "LLMOps"
+    ],
+    "Cost, calitate, monitorizare"
+   ],
+   [
+    "Cod în echipă",
+    [
+     "Git & GitHub"
+    ],
+    "Colaborare și istoric"
+   ],
+   [
+    "Portofoliu",
+    [
+     "Build AI Portfolio Projects"
+    ],
+    "Dovada că poți livra"
+   ]
+  ],
+  "tools": [
+   "Python",
+   "API OpenAI / Anthropic",
+   "LangChain / LlamaIndex",
+   "Hugging Face",
+   "Baze vectoriale (pgvector, Pinecone, Chroma)",
+   "FastAPI",
+   "Docker",
+   "Azure AI / AWS Bedrock",
+   "Git"
+  ],
+  "team": [
+   "Product managers",
+   "Programatori",
+   "Data Engineers (datele pentru RAG)",
+   "Data Scientists",
+   "Securitate și juridic (date, GDPR)"
+  ],
+  "career": [
+   [
+    "Junior",
+    "Conectezi API-uri și construiești funcții mici, cu îndrumare"
+   ],
+   [
+    "Mid",
+    "Livrezi singur aplicații RAG sau agenți în producție"
+   ],
+   [
+    "Senior",
+    "Proiectezi sisteme AI, alegi modele, stabilești evaluarea"
+   ],
+   [
+    "Lead / AI Architect",
+    "Strategia AI a produsului, standarde de calitate și securitate"
+   ]
+  ],
+  "keywords": [
+   "LLM",
+   "RAG",
+   "Prompt Engineering",
+   "LangChain",
+   "Vector database",
+   "Embeddings",
+   "AI Agents",
+   "MCP",
+   "Fine-tuning",
+   "LLMOps",
+   "Python",
+   "Azure OpenAI"
+  ],
+  "interview": [
+   "Python și API-uri",
+   "Design: cum ai construi un asistent pe documentele firmei",
+   "Cum măsori și îmbunătățești calitatea răspunsurilor",
+   "Costuri, securitate și halucinații",
+   "Demo din portofoliu"
+  ],
+  "fit": [
+   "Îți place să construiești produse pe care oamenii le folosesc",
+   "Ești curios și urmărești noutățile",
+   "Te interesează calitatea, nu doar demo-ul"
+  ]
+ },
+ "python": {
+  "title": "Python la job",
+  "summary": "Python nu e un job în sine, ci limbajul comun al mai multor joburi: analiză de date, inginerie de date, automatizare, backend și AI. Roadmap-ul acesta e baza pentru toate.",
+  "roles": [
+   [
+    "Data Analyst",
+    "pandas, grafice, automatizarea rapoartelor"
+   ],
+   [
+    "Data Engineer",
+    "pipeline-uri, Spark, orchestrare"
+   ],
+   [
+    "AI Engineer",
+    "API-uri de modele, RAG, agenți"
+   ],
+   [
+    "Backend developer",
+    "servicii web cu Django sau FastAPI"
+   ],
+   [
+    "Automatizare și testare",
+    "scripturi, teste automate"
+   ]
+  ],
+  "tasks": [
+   "Automatizezi sarcini repetitive: fișiere, rapoarte, emailuri",
+   "Cureți și analizezi date",
+   "Construiești pipeline-uri de date",
+   "Scrii servicii web și API-uri",
+   "Construiești aplicații AI",
+   "Scrii teste pentru alte sisteme"
+  ],
+  "day": [
+   "Rulezi scriptul care îți pregătește raportul de dimineață",
+   "Corectezi o eroare dintr-un script",
+   "Scrii o funcție nouă și testul ei",
+   "Iei date dintr-un API și le salvezi",
+   "Revizuiești codul unui coleg"
+  ],
+  "skills": [
+   [
+    "Bazele limbajului",
+    [
+     "Variables",
+     "Intro to Data Types",
+     "If Conditional Statements",
+     "Loops"
+    ],
+    "Fără ele nu poți citi niciun cod"
+   ],
+   [
+    "Colecții",
+    [
+     "Lists",
+     "Dictionary",
+     "Sets",
+     "Tuples"
+    ],
+    "Așa ții datele în program"
+   ],
+   [
+    "Cod organizat",
+    [
+     "Functions",
+     "Modules & Packages",
+     "OOP / Classes"
+    ],
+    "Proiecte care pot crește"
+   ],
+   [
+    "Lucrul cu date",
+    [
+     "File Handling",
+     "Data Handling",
+     "Standard Library"
+    ],
+    "Ce faci zilnic în joburile de date"
+   ],
+   [
+    "Cod de încredere",
+    [
+     "Error Handling",
+     "Basic Testing"
+    ],
+    "Scripturi care nu cad și pot fi verificate"
+   ],
+   [
+    "Legătura cu exteriorul",
+    [
+     "Calling API",
+     "Web Scraping",
+     "Regular Expressions"
+    ],
+    "Date din servicii și pagini web"
+   ]
+  ],
+  "tools": [
+   "VS Code",
+   "Jupyter",
+   "pip și venv",
+   "pandas",
+   "requests",
+   "pytest",
+   "Git"
+  ],
+  "career": [
+   [
+    "Începător",
+    "Scripturi mici și automatizări"
+   ],
+   [
+    "Intermediar",
+    "Proiecte organizate, cu teste și date reale"
+   ],
+   [
+    "Avansat",
+    "Integrări cu API-uri, cod reutilizabil"
+   ],
+   [
+    "Apoi",
+    "Specializare: date, AI sau backend"
+   ]
+  ],
+  "keywords": [
+   "Python",
+   "pandas",
+   "NumPy",
+   "requests",
+   "pytest",
+   "OOP",
+   "REST API",
+   "Automation",
+   "Scripting"
+  ],
+  "interview": [
+   "Exerciții de cod cu liste, dicționare și funcții",
+   "Citești și explici un cod existent",
+   "Tratarea erorilor și testare",
+   "Prezinți un proiect mic de-al tău"
+  ],
+  "fit": [
+   "Vrei un limbaj care deschide mai multe drumuri",
+   "Îți place să automatizezi ce faci de mână",
+   "Vrei să înțelegi codul din spatele uneltelor de date"
+  ]
+ }
+}

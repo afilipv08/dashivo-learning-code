@@ -1,0 +1,670 @@
+{
+ "data-engineer": {
+  "phases": {
+   "Core Skills": "Uneltele de bază: Python, SQL, Spark, Git, pipeline-uri și o platformă de date, legate într-un proiect.",
+   "Get Hired": "CV, LinkedIn, portofoliu GitHub și aplicații.",
+   "Level Up": "Ce te duce de la junior spre mediu și senior: cloud, CI/CD, streaming, arhitectură și modelare."
+  },
+  "steps": {
+   "Python": {
+    "what": "Limbajul principal al inginerului de date: scripturi, transformări, automatizări.",
+    "ready": [
+     "Citești un CSV, îl cureți și îl salvezi în alt format",
+     "Scrii funcții pe care le refolosești",
+     "Tratezi erorile fără ca scriptul să se oprească"
+    ],
+    "job": "Scrii codul pipeline-urilor: citești din surse, transformi și încarci date, automatizezi sarcini."
+   },
+   "SQL": {
+    "what": "Limbajul bazelor de date; îl folosești zilnic.",
+    "ready": [
+     "Scrii interogări cu JOIN, GROUP BY și window functions",
+     "Împarți o interogare lungă în CTE-uri clare",
+     "Verifici rezultatul: număr de rânduri, duplicate"
+    ],
+    "job": "Transformi date în depozit, construiești tabele pentru raportare și verifici calitatea datelor."
+   },
+   "Spark & PySpark": {
+    "what": "Motorul pentru procesarea datelor mari pe mai multe mașini.",
+    "ready": [
+     "Citești, transformi și scrii un set mare cu DataFrame-uri",
+     "Explici diferența dintre transformări și acțiuni",
+     "Găsești pasul lent dintr-un job"
+    ],
+    "job": "Procesezi volume prea mari pentru o singură mașină, de obicei în Databricks."
+   },
+   "Git & GitHub": {
+    "what": "Sistemul de versiuni pentru cod și locul unde îl publici.",
+    "ready": [
+     "Lucrezi pe un branch și deschizi un pull request",
+     "Rezolvi un conflict",
+     "Ai proiectele pe GitHub"
+    ],
+    "job": "Tot codul echipei trece prin Git: revizuiri, istoric, livrare."
+   },
+   "Data Pipelines": {
+    "what": "Fluxuri automate care mută și transformă date de la sursă la destinație.",
+    "ready": [
+     "Construiești un pipeline ETL de la cap la coadă",
+     "Îl programezi să ruleze singur",
+     "Afli din loguri de ce a eșuat"
+    ],
+    "job": "Miezul jobului: datele trebuie să ajungă la timp, complete și corecte, în fiecare zi."
+   },
+   "Data Platform": {
+    "what": "Platforma în care lucrează echipa de date; aici, Databricks.",
+    "ready": [
+     "Rulezi un notebook pe un cluster",
+     "Programezi un workflow",
+     "Dai acces la un tabel prin Unity Catalog"
+    ],
+    "job": "Locul unde scrii, rulezi și programezi tot; anunțurile cer des Databricks, Snowflake sau Fabric."
+   },
+   "Data Engineering Project": {
+    "what": "Un proiect complet care leagă tot ce ai învățat.",
+    "ready": [
+     "Ai un pipeline de la surse la tabele finale",
+     "Proiectul are README clar și o diagramă",
+     "Îl poți explica în 5 minute la interviu"
+    ],
+    "job": "Principala dovadă pentru angajare când nu ai încă experiență ca Data Engineer."
+   },
+   "Create Your CV": {
+    "what": "CV-ul pentru roluri de date.",
+    "ready": [
+     "Încape pe o pagină, cu tehnologiile sus",
+     "Proiectele au link și rezultat",
+     "Îl adaptezi după fiecare anunț"
+    ],
+    "job": "Treci de filtrele automate și de primele secunde ale recrutorului."
+   },
+   "Build LinkedIn Profile": {
+    "what": "Profilul pe care te găsesc recrutorii.",
+    "ready": [
+     "Headline cu rolul vizat",
+     "About și proiecte în Featured",
+     "Skill-urile din anunțuri"
+    ],
+    "job": "Mulți recrutori te contactează direct de aici."
+   },
+   "Build GIT Portfolio": {
+    "what": "Profilul GitHub ca vitrină.",
+    "ready": [
+     "1–2 proiecte fixate, cu README",
+     "Bio completat și link în CV"
+    ],
+    "job": "Intervievatorii îl deschid înainte sau în timpul interviului."
+   },
+   "Apply for Jobs": {
+    "what": "Căutarea propriu-zisă a jobului.",
+    "ready": [
+     "Aplici constant, 5–10 pe săptămână",
+     "Ții evidența aplicațiilor",
+     "Adaptezi CV-ul pentru fiecare"
+    ],
+    "job": "Etapa care transformă munca de până acum într-o ofertă."
+   },
+   "Cloud Platform: Azure / AWS / GCP": {
+    "what": "Serviciile cloud pe care rulează platformele de date.",
+    "ready": [
+     "Stochezi date în S3, Blob sau GCS",
+     "Setezi accesul cu roluri",
+     "Rulezi un job și îi cunoști costul"
+    ],
+    "job": "Aproape toate firmele țin datele în cloud; apare în majoritatea anunțurilor de nivel mediu."
+   },
+   "CI/CD": {
+    "what": "Testarea și livrarea automată a codului.",
+    "ready": [
+     "Un workflow rulează teste la fiecare push",
+     "Deploy automat după merge",
+     "Parolele stau în secrets"
+    ],
+    "job": "Modificările ajung în producție sigur, fără pași manuali."
+   },
+   "Apache Kafka": {
+    "what": "Platformă pentru date în timp real (evenimente).",
+    "ready": [
+     "Explici topics, partiții și brokeri",
+     "Scrii un producer și un consumer în Python"
+    ],
+    "job": "Pentru date care trebuie procesate imediat: plăți, clickuri, senzori."
+   },
+   "Data Architectures": {
+    "what": "Marile moduri de a organiza datele unei firme.",
+    "ready": [
+     "Explici warehouse, lake și lakehouse",
+     "Alegi una pentru un caz dat și spui de ce"
+    ],
+    "job": "Discuțiile de design și interviurile de nivel mediu pornesc de aici."
+   },
+   "Data Processing": {
+    "what": "Cum și cât de des procesezi datele.",
+    "ready": [
+     "Alegi batch sau stream pentru un caz",
+     "Scrii o încărcare incrementală",
+     "Păstrezi istoricul cu SCD tip 2"
+    ],
+    "job": "Ține timpii și costurile mici; istoricul corect contează în rapoarte."
+   },
+   "Data Modeling": {
+    "what": "Cum organizezi tabelele pentru analiză.",
+    "ready": [
+     "Desenezi o schemă stea cu fapte și dimensiuni",
+     "Explici când merită Data Vault"
+    ],
+    "job": "Analiștii și dashboard-urile depind de un model bun; e subiect sigur la interviu."
+   },
+   "Data Partitioning": {
+    "what": "Împarți datele ca să citești mai puțin.",
+    "ready": [
+     "Partiționezi un tabel după dată",
+     "Alegi formatul (Parquet, Delta)",
+     "Eviți fișierele mici"
+    ],
+    "job": "Interogări mai rapide și facturi de cloud mai mici."
+   },
+   "Logging and Monitoring": {
+    "what": "Vezi în orice moment dacă pipeline-urile merg.",
+    "ready": [
+     "Joburile scriu loguri clare",
+     "Primești alertă la eșec sau la date lipsă",
+     "Ai un dashboard cu starea joburilor"
+    ],
+    "job": "Afli de probleme înaintea utilizatorilor; face parte din tura de suport (on-call)."
+   }
+  }
+ },
+ "data-analyst": {
+  "phases": {
+   "Core Skills": "Statistică, SQL, Excel și vizualizare: setul cerut în aproape orice anunț.",
+   "Analytic Projects": "Două proiecte care arată că poți face munca de zi cu zi.",
+   "Get Hired": "CV, LinkedIn, portofoliu și aplicații.",
+   "Keep Growing": "Ce te face mai valoros după angajare: Python, Git, AI și cunoașterea domeniului."
+  },
+  "steps": {
+   "Statistics": {
+    "what": "Matematica din spatele concluziilor.",
+    "ready": [
+     "Calculezi și explici media, mediana, deviația",
+     "Recunoști o distribuție asimetrică",
+     "Nu confunzi corelația cu cauza"
+    ],
+    "job": "Spui dacă o schimbare e reală sau doar zgomot."
+   },
+   "SQL": {
+    "what": "Limbajul cu care scoți date din baze.",
+    "ready": [
+     "Folosești JOIN și GROUP BY fără ezitare",
+     "Faci clasamente și totaluri cu window functions",
+     "Construiești analize în pași cu CTE"
+    ],
+    "job": "Cea mai cerută competență în anunțurile de Data Analyst; o folosești zilnic."
+   },
+   "Excel": {
+    "what": "Unealta universală pentru calcule și rapoarte rapide.",
+    "ready": [
+     "Folosești XLOOKUP, SUMIFS și IF",
+     "Faci un PivotTable cu grafic",
+     "Cureți un set de date dezordonat"
+    ],
+    "job": "Colegii și managerii îți trimit și îți cer fișiere Excel."
+   },
+   "Data Visualization": {
+    "what": "Power BI sau Tableau: transformi date în dashboard-uri.",
+    "ready": [
+     "Construiești un model de date cu star schema",
+     "Scrii măsuri calculate",
+     "Livrezi un dashboard interactiv cu filtre"
+    ],
+    "job": "Livrabilul principal: dashboard-urile pe baza cărora se iau decizii."
+   },
+   "Dashboard Project": {
+    "what": "Primul proiect complet de portofoliu.",
+    "ready": [
+     "Pornești de la întrebări de business",
+     "Ai mockup și dashboard final publicat",
+     "Poți prezenta concluziile"
+    ],
+    "job": "Simulează exact munca de zi cu zi a unui analist."
+   },
+   "Exploratory Data Analysis (EDA) Project": {
+    "what": "Analiză exploratorie pe date brute.",
+    "ready": [
+     "Cureți și explorezi un set necunoscut",
+     "Ajungi la 3–5 concluzii clare",
+     "Le prezinți într-un notebook sau raport"
+    ],
+    "job": "Așa începe orice analiză nouă la job."
+   },
+   "Create Your CV": {
+    "what": "CV-ul pentru roluri de date.",
+    "ready": [
+     "Încape pe o pagină, cu tehnologiile sus",
+     "Proiectele au link și rezultat",
+     "Îl adaptezi după fiecare anunț"
+    ],
+    "job": "Treci de filtrele automate și de primele secunde ale recrutorului."
+   },
+   "Build LinkedIn Profile": {
+    "what": "Profilul pe care te găsesc recrutorii.",
+    "ready": [
+     "Headline cu rolul vizat",
+     "About și proiecte în Featured",
+     "Skill-urile din anunțuri"
+    ],
+    "job": "Mulți recrutori te contactează direct de aici."
+   },
+   "Build Portfolios": {
+    "what": "Locul unde îți arăți proiectele.",
+    "ready": [
+     "2–3 proiecte solide, cu problemă și concluzii",
+     "Fiecare are dashboard sau notebook vizibil"
+    ],
+    "job": "Discuția de la interviu pornește de la portofoliu."
+   },
+   "Apply for Jobs": {
+    "what": "Căutarea propriu-zisă a jobului.",
+    "ready": [
+     "Aplici constant, 5–10 pe săptămână",
+     "Ții evidența aplicațiilor",
+     "Adaptezi CV-ul pentru fiecare"
+    ],
+    "job": "Etapa care transformă munca de până acum într-o ofertă."
+   },
+   "Python & Libraries": {
+    "what": "Python pentru analiză, cu pandas și Plotly.",
+    "ready": [
+     "Cureți și grupezi date cu pandas",
+     "Faci un grafic interactiv"
+    ],
+    "job": "Pentru date prea mari sau sarcini repetitive; cerut tot mai des."
+   },
+   "Git & GitHub": {
+    "what": "Versionezi interogări, notebook-uri și proiecte.",
+    "ready": [
+     "Ai proiectele pe GitHub",
+     "Lucrezi pe branch-uri"
+    ],
+    "job": "Echipele mature țin SQL-ul și rapoartele în Git."
+   },
+   "AI Tools & Assistants": {
+    "what": "Asistenți AI ca ajutor la analiză.",
+    "ready": [
+     "Folosești AI pentru SQL și cod și verifici rezultatul",
+     "Scrii un prompt clar"
+    ],
+    "job": "Lucrezi mai repede; firmele se așteaptă tot mai des să știi aceste unelte."
+   },
+   "Business Domain Knowledge": {
+    "what": "Înțelegi industria în care analizezi.",
+    "ready": [
+     "Ai un proiect într-un domeniu ales",
+     "Știi indicatorii importanți ai domeniului"
+    ],
+    "job": "Diferența dintre un raport și o recomandare utilă."
+   }
+  }
+ },
+ "ai-engineer": {
+  "phases": {
+   "Foundations": "Python și Git: baza peste care construiești.",
+   "LLM Model Interaction": "Cum lucrezi cu modelele: prompturi, API și modele deschise.",
+   "Build and Run AI Systems": "Construiești și rulezi sisteme: fluxuri, RAG, agenți, MCP și LLMOps.",
+   "Career": "Portofoliu, profil și certificare."
+  },
+  "steps": {
+   "Python": {
+    "what": "Limbajul aplicațiilor AI.",
+    "ready": [
+     "Lucrezi cu liste, dicționare și funcții",
+     "Citești și scrii JSON",
+     "Faci o cerere către un API"
+    ],
+    "job": "Tot codul care leagă modelele de date și de aplicații."
+   },
+   "Git & GitHub": {
+    "what": "Versiuni pentru cod și portofoliul public.",
+    "ready": [
+     "Proiectele pe GitHub, cu commit-uri clare",
+     "Lucrezi pe branch-uri"
+    ],
+    "job": "Colaborare în echipă și dovada muncii tale."
+   },
+   "Prompt Engineering": {
+    "what": "Cum dai instrucțiuni clare unui model.",
+    "ready": [
+     "Scrii prompturi cu rol, context și format",
+     "Îmbunătățești un prompt pe exemple de test"
+    ],
+    "job": "Calitatea oricărei aplicații cu LLM începe aici."
+   },
+   "OpenAI API": {
+    "what": "Folosești modelele din cod.",
+    "ready": [
+     "Apelezi API-ul cu cheia ținută secret",
+     "Primești și citești răspunsuri JSON",
+     "Estimezi costul în tokens"
+    ],
+    "job": "Majoritatea produselor AI pornesc de la API-ul unui model."
+   },
+   "Hugging Face": {
+    "what": "Modele deschise pe care le rulezi tu.",
+    "ready": [
+     "Rulezi un model cu pipeline",
+     "Știi când merită fine-tuning"
+    ],
+    "job": "Când datele nu pot pleca din firmă sau API-ul e prea scump."
+   },
+   "LangChain": {
+    "what": "Framework pentru aplicații LLM cu mai mulți pași.",
+    "ready": [
+     "Construiești un flux cu unelte și memorie",
+     "Legi două modele într-un workflow"
+    ],
+    "job": "Construiești asistenți și fluxuri automate."
+   },
+   "RAG": {
+    "what": "Modelul răspunde din documentele tale.",
+    "ready": [
+     "Tai documente în bucăți și creezi embeddings",
+     "Cauți într-o bază vectorială și pui rezultatele în prompt",
+     "Verifici calitatea răspunsurilor"
+    ],
+    "job": "Cel mai des proiect AI din firme: asistenți pe documente interne."
+   },
+   "AI Agents": {
+    "what": "Modele care decid pași și folosesc unelte.",
+    "ready": [
+     "Un agent folosește un API și o bază de date",
+     "Agentul ține minte contextul",
+     "Doi agenți colaborează"
+    ],
+    "job": "Automatizezi sarcini întregi, nu doar răspunsuri."
+   },
+   "MCP": {
+    "what": "Standardul prin care agenții se conectează la unelte și date.",
+    "ready": [
+     "Conectezi un agent la un server MCP",
+     "Setezi permisiuni și loguri"
+    ],
+    "job": "Integrări reutilizabile și sigure pentru agenți."
+   },
+   "LLMOps": {
+    "what": "Rulezi aplicații LLM în producție.",
+    "ready": [
+     "Urmărești prompturi, răspunsuri, cost și latență",
+     "Ai teste pentru RAG",
+     "Primești alertă când calitatea scade"
+    ],
+    "job": "Diferența dintre un demo și un produs pe care se poate baza o firmă."
+   },
+   "Build AI Portfolio Projects": {
+    "what": "Proiecte care arată că poți livra.",
+    "ready": [
+     "Cel puțin un proiect RAG publicat",
+     "README cu demo și arhitectură"
+    ],
+    "job": "Principala dovadă la interviu."
+   },
+   "Build LinkedIn Profile": {
+    "what": "Profilul pe care te găsesc recrutorii.",
+    "ready": [
+     "Headline cu AI Engineer",
+     "Proiectele în Featured",
+     "Certificările afișate"
+    ],
+    "job": "Mulți recrutori te contactează direct de aici."
+   },
+   "Get Certified": {
+    "what": "Certificări recunoscute de angajatori.",
+    "ready": [
+     "Alegi una potrivită cloud-ului vizat",
+     "O promovezi"
+    ],
+    "job": "Te ajută să treci de filtre, mai ales fără experiență directă."
+   }
+  }
+ },
+ "python": {
+  "phases": {
+   "Beginner Level": "Bazele limbajului: tipuri, condiții, bucle, colecții și funcții.",
+   "Intermediate Level": "Cod organizat: module, fișiere, date, erori, clase și teste.",
+   "Advanced Level": "Legătura cu lumea: API-uri, decoratori, expresii regulate, scraping."
+  },
+  "steps": {
+   "What is Python": {
+    "job": "Știi unde se folosește: analiză de date, automatizare, web, AI.",
+    "ready": [
+     "Explici ce este Python și la ce îl vei folosi"
+    ],
+    "what": "Ce este limbajul și la ce se folosește",
+    "contains": "interpretor, domenii de utilizare"
+   },
+   "Setup Your Environment": {
+    "job": "Primul lucru pe un laptop nou de la job: mediul de lucru.",
+    "ready": [
+     "Rulezi un script din editor"
+    ],
+    "what": "Instalezi și pregătești uneltele",
+    "contains": "Python, editor, primul script"
+   },
+   "Comments": {
+    "job": "Colegii, și tu peste o lună, înțeleg de ce ai scris codul.",
+    "ready": [
+     "Comentezi ce nu reiese din cod"
+    ],
+    "what": "Notițe în cod pe care calculatorul le ignoră",
+    "contains": "un rând, mai multe rânduri"
+   },
+   "Print": {
+    "job": "Verifici rapid valori când cauți o greșeală.",
+    "ready": [
+     "Afișezi text și variabile formatate"
+    ],
+    "what": "Afișezi rezultate pe ecran",
+    "contains": "text, variabile, formatare"
+   },
+   "Variables": {
+    "job": "Orice script începe cu valori numite clar.",
+    "ready": [
+     "Alegi nume clare și schimbi valori"
+    ],
+    "what": "Nume pentru valori",
+    "contains": "atribuire, reguli de denumire"
+   },
+   "Input": {
+    "job": "Scripturi mici care cer un fișier sau o dată.",
+    "ready": [
+     "Citești o valoare și o transformi în număr"
+    ],
+    "what": "Primești date de la utilizator",
+    "contains": "citire text, conversie"
+   },
+   "Intro to Data Types": {
+    "job": "Multe erori din date vin din tipuri greșite.",
+    "ready": [
+     "Verifici și schimbi tipul unei valori"
+    ],
+    "what": "Felurile de valori din Python",
+    "contains": "tip, verificare, conversie"
+   },
+   "Numbers": {
+    "job": "Calcule de prețuri, procente și medii.",
+    "ready": [
+     "Faci calcule cu întregi și zecimale"
+    ],
+    "what": "Lucrul cu numere",
+    "contains": "întregi, zecimale, operații"
+   },
+   "String": {
+    "job": "Cureți nume, coduri și text din fișiere.",
+    "ready": [
+     "Tai, cauți și înlocuiești în text"
+    ],
+    "what": "Lucrul cu text",
+    "contains": "indexare, tăiere, metode"
+   },
+   "Boolean Expressions": {
+    "job": "Filtrezi rânduri după condiții.",
+    "ready": [
+     "Combini condiții cu and, or, not"
+    ],
+    "what": "Condiții adevărat sau fals",
+    "contains": "comparații, and, or, not"
+   },
+   "If Conditional Statements": {
+    "job": "Reguli de business: dacă stocul e sub prag, trimite alertă.",
+    "ready": [
+     "Scrii decizii cu if, elif, else"
+    ],
+    "what": "Execuți cod doar în anumite cazuri",
+    "contains": "if, elif, else"
+   },
+   "Loops": {
+    "job": "Procesezi automat sute de fișiere sau rânduri.",
+    "ready": [
+     "Parcurgi o colecție și te oprești la nevoie"
+    ],
+    "what": "Repeți operații",
+    "contains": "for, while, break, continue"
+   },
+   "Lists": {
+    "job": "Liste de fișiere, rezultate sau ID-uri de procesat.",
+    "ready": [
+     "Adaugi, sortezi și parcurgi o listă"
+    ],
+    "what": "Colecție ordonată și modificabilă",
+    "contains": "adăugare, sortare, parcurgere"
+   },
+   "Tuples": {
+    "job": "Valori fixe, de exemplu perechi sau coordonate.",
+    "ready": [
+     "Creezi și despachetezi un tuplu"
+    ],
+    "what": "Colecție ordonată care nu se modifică",
+    "contains": "creare, despachetare"
+   },
+   "Dictionary": {
+    "job": "Setări și date JSON primite de la API-uri.",
+    "ready": [
+     "Citești și actualizezi valori după cheie"
+    ],
+    "what": "Perechi cheie–valoare",
+    "contains": "acces, actualizare, parcurgere"
+   },
+   "Sets": {
+    "job": "Găsești rapid duplicate sau diferențe între liste.",
+    "ready": [
+     "Faci reuniuni și intersecții"
+    ],
+    "what": "Colecție fără duplicate",
+    "contains": "reuniune, intersecție"
+   },
+   "Array": {
+    "job": "Șiruri numerice; în practică vei folosi NumPy.",
+    "ready": [
+     "Știi când alegi array în loc de listă"
+    ],
+    "what": "Șir de valori de același tip",
+    "contains": "modulul array, indexare"
+   },
+   "Functions": {
+    "job": "Cod reutilizabil în loc de copiat.",
+    "ready": [
+     "Scrii funcții cu parametri și return"
+    ],
+    "what": "Cod cu nume, refolosibil",
+    "contains": "parametri, return, scope"
+   },
+   "Modules & Packages": {
+    "job": "Folosești biblioteci ca pandas și requests.",
+    "ready": [
+     "Instalezi un pachet și îți imporți propriul modul"
+    ],
+    "what": "Organizezi și imporți cod",
+    "contains": "import, pip, pachete proprii"
+   },
+   "File Handling": {
+    "job": "Citești rapoarte și scrii rezultate.",
+    "ready": [
+     "Citești și scrii un fișier în siguranță"
+    ],
+    "what": "Citești și scrii fișiere",
+    "contains": "open, with, moduri"
+   },
+   "Data Handling": {
+    "job": "Transformi CSV și JSON în date curate.",
+    "ready": [
+     "Transformi un CSV în JSON și invers"
+    ],
+    "what": "Prelucrezi date din formate comune",
+    "contains": "CSV, JSON, transformări"
+   },
+   "Error Handling": {
+    "job": "Scripturile nu se opresc la prima problemă.",
+    "ready": [
+     "Prinzi o eroare și afișezi un mesaj util"
+    ],
+    "what": "Tratezi erorile fără să cadă programul",
+    "contains": "try, except, finally, raise"
+   },
+   "OOP / Classes": {
+    "job": "Înțelegi bibliotecile și organizezi proiecte mai mari.",
+    "ready": [
+     "Scrii o clasă cu metode"
+    ],
+    "what": "Obiecte cu date și comportament",
+    "contains": "clase, metode, moștenire"
+   },
+   "Standard Library": {
+    "job": "Date, căi de fișiere, numărări, fără instalări.",
+    "ready": [
+     "Folosești datetime, pathlib și collections"
+    ],
+    "what": "Module incluse cu Python",
+    "contains": "datetime, pathlib, collections"
+   },
+   "Basic Testing": {
+    "job": "Verifici automat că o modificare nu strică nimic.",
+    "ready": [
+     "Scrii și rulezi teste cu pytest"
+    ],
+    "what": "Verifici automat că funcționează",
+    "contains": "assert, unittest, pytest"
+   },
+   "Calling API": {
+    "job": "Iei date din servicii web: vreme, prețuri, CRM.",
+    "ready": [
+     "Ceri date de la un API și citești răspunsul"
+    ],
+    "what": "Ceri date de la un serviciu web",
+    "contains": "requests, JSON, coduri de stare"
+   },
+   "Decorators": {
+    "job": "Adaugi logare sau măsurarea timpului peste funcții.",
+    "ready": [
+     "Scrii un decorator simplu"
+    ],
+    "what": "Adaugi comportament unei funcții fără s-o rescrii",
+    "contains": "sintaxa @, funcții de ordin superior"
+   },
+   "Regular Expressions": {
+    "job": "Extragi coduri, emailuri sau date din text.",
+    "ready": [
+     "Găsești un tipar și extragi grupuri"
+    ],
+    "what": "Tipare pentru căutare în text",
+    "contains": "modulul re, grupuri"
+   },
+   "Web Scraping": {
+    "job": "Colectezi date publice când nu există un API.",
+    "ready": [
+     "Extragi un tabel dintr-o pagină, respectând regulile site-ului"
+    ],
+    "what": "Extragi date din pagini web",
+    "contains": "HTML, parsare, respectarea regulilor site-ului"
+   }
+  }
+ }
+}
