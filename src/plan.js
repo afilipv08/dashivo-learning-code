@@ -1,6 +1,6 @@
 // Milestone checklist and timeline: planned (start date + what was already known) vs forecast (real pace).
 const PKEY = 'dashivo-plan-v1';
-let plan = { checks: {}, start: {}, base: {}, weeks: {}, doneOn: {} };
+let plan = { checks: {}, start: {}, base: {}, hours: {}, rhythm: {}, doneOn: {} };
 try { const v = JSON.parse(localStorage.getItem(PKEY)); if (v && typeof v === 'object') plan = { ...plan, ...v }; } catch { storageFailed = true; }
 const savePlan = () => { try { localStorage.setItem(PKEY, JSON.stringify(plan)); } catch { storageFailed = true; } };
 
@@ -10,18 +10,20 @@ const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.g
 const fmt = (ms) => new Date(ms).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const wk = (n) => { const v = Math.round(n * 10) / 10; return `${v.toLocaleString('ro-RO')} ${v === 1 ? 'săptămână' : 'săptămâni'}`; };
 
-// Estimates in weeks for steps that have no duration in Notion. Editable in the page.
-const EST = {
-  'data-engineer': { 'Create Your CV': 1, 'Build LinkedIn Profile': 1, 'Build GIT Portfolio': 2, 'Apply for Jobs': 8, 'Cloud Platform: Azure / AWS / GCP': 4, 'CI/CD': 2, 'Apache Kafka': 3 },
-  'data-analyst': { Statistics: 3, SQL: 8, Excel: 3, 'Data Visualization': 6, 'Dashboard Project': 3, 'Exploratory Data Analysis (EDA) Project': 3, 'Create Your CV': 1, 'Build LinkedIn Profile': 1, 'Build Portfolios': 2, 'Apply for Jobs': 8, 'Python & Libraries': 8 },
-  'ai-engineer': { Python: 8, 'Prompt Engineering': 2, RAG: 3, 'AI Agents': 3, 'Build AI Portfolio Projects': 4, 'Build LinkedIn Profile': 1, 'Get Certified': 4 },
+// Estimated hours per step as [learning, practice]. Editable in the page.
+const HOURS = {
+  'data-engineer': { Python: [60, 60], SQL: [40, 60], 'Spark & PySpark': [40, 40], 'Git & GitHub': [10, 15], 'Data Pipelines': [30, 40], 'Data Platform': [30, 30], 'Data Engineering Project': [10, 60], 'Create Your CV': [3, 5], 'Build LinkedIn Profile': [2, 3], 'Build GIT Portfolio': [3, 15], 'Apply for Jobs': [5, 35], 'Cloud Platform: Azure / AWS / GCP': [30, 30], 'CI/CD': [12, 18], 'Apache Kafka': [20, 25], 'Data Architectures': [12, 8], 'Data Processing': [10, 10], 'Data Modeling': [15, 15], 'Data Partitioning': [6, 8], 'Logging and Monitoring': [8, 10] },
+  'data-analyst': { Statistics: [25, 20], SQL: [40, 60], Excel: [20, 25], 'Data Visualization': [35, 45], 'Dashboard Project': [8, 35], 'Exploratory Data Analysis (EDA) Project': [8, 30], 'Create Your CV': [3, 5], 'Build LinkedIn Profile': [2, 3], 'Build Portfolios': [3, 20], 'Apply for Jobs': [5, 35], 'Python & Libraries': [50, 60], 'Git & GitHub': [10, 15], 'AI Tools & Assistants': [15, 20], 'Business Domain Knowledge': [10, 15] },
+  python: { 'What is Python': [1, 0], 'Setup Your Environment': [1, 1], Comments: [0.5, 0.5], Print: [1, 1], Variables: [2, 2], Input: [1, 1], Loops: [4, 6], Functions: [5, 8], Lists: [3, 4], 'OOP / Classes': [8, 12], 'Basic Testing': [4, 6], 'Calling API': [3, 6], 'Regular Expressions': [3, 5], 'Web Scraping': [4, 8] },
+  'ai-engineer': { Python: [50, 60], 'Git & GitHub': [8, 12], 'Prompt Engineering': [10, 15], 'OpenAI API': [10, 20], 'Hugging Face': [15, 25], LangChain: [20, 30], RAG: [20, 30], 'AI Agents': [20, 35], MCP: [12, 18], LLMOps: [15, 25], 'Build AI Portfolio Projects': [5, 60], 'Build LinkedIn Profile': [2, 3], 'Get Certified': [30, 15] },
 };
-const defaultWeeks = (rid, s) => {
-  const months = /^(\d+)\s+lun/.exec(s.note || '');
-  if (months) return Math.round((months[1] * 52) / 12);
-  return EST[rid]?.[s.name] || (rid === 'python' ? 1 : 2);
-};
-const weeksOf = (rid, s) => (plan.weeks[s.id] > 0 ? plan.weeks[s.id] : defaultWeeks(rid, s));
+const hoursOf = (rid, s) => plan.hours[s.id] || HOURS[rid]?.[s.name] || [3, 4];
+const totalHours = (rid, s) => hoursOf(rid, s)[0] + hoursOf(rid, s)[1];
+// The learner's own schedule, per roadmap.
+const rhythm = (rid) => ({ h: 1, d: 7, ...plan.rhythm[rid] });
+const weekly = (rid) => rhythm(rid).h * rhythm(rid).d;
+const weeksOf = (rid, s) => totalHours(rid, s) / weekly(rid);
+const hrs = (n) => `${(Math.round(n * 10) / 10).toLocaleString('ro-RO')} h`;
 
 const COURSE = ['YouTube', 'Plătit', 'Carte'];
 const GROUPS = [['Cursuri (alege cel puțin unul)', (l) => COURSE.includes(l.type)], ['Practică și documentație', (l) => !COURSE.includes(l.type) && l.type !== 'Certificare'], ['Certificări', (l) => l.type === 'Certificare']];
@@ -90,11 +92,25 @@ const track = (label, percent, kind) => h('div', { class: `tl-row ${kind}` },
 
 const timelineCard = (r, rerender) => {
   const t = timeline(r);
+  const all = leaves(r);
+  const sum = (f) => all.reduce((a, s) => a + f(s), 0);
+  const learn = sum((s) => hoursOf(r.id, s)[0]);
+  const practice = sum((s) => hoursOf(r.id, s)[1]);
+  const left = sum((s) => totalHours(r.id, s) * (1 - fraction(s)));
+  const field = (id, label, key, max, step) => h('label', { class: 'tl-field' }, label, h('input', { type: 'number', id, min: step, max, step, inputmode: 'decimal', value: rhythm(r.id)[key], onchange: (e) => {
+    const v = Number(e.target.value);
+    if (v > 0 && v <= max) plan.rhythm[r.id] = { ...rhythm(r.id), [key]: v };
+    savePlan();
+    rerender(`#${id}`);
+  } }));
   const input = h('input', { type: 'date', id: 'start-date', value: plan.start[r.id] || '', onchange: (e) => { setStart(r, e.target.value); rerender('#start-date'); } });
-  const head = [h('h3', { class: 'phase-title' }, 'Cronologie'),
+  const head = [h('h3', { class: 'phase-title' }, 'Cronologie și ore'),
+    h('div', { class: 'tl-start' }, field('hours-day', 'Ore pe zi', 'h', 16, 0.5), field('days-week', 'Zile pe săptămână', 'd', 7, 1)),
     h('div', { class: 'tl-start' }, h('label', { for: 'start-date' }, 'Data de start'), input,
-      t ? null : h('button', { class: 'btn pri', onclick: () => { setStart(r, iso(today())); rerender('#start-date'); } }, 'Începe de azi'))];
-  if (!t) return h('section', { class: 'card mt' }, head, h('p', { class: 'progress-note' }, 'Alege data de start. Planul pleacă de la ce ai deja bifat sau „Gata” în acel moment.'));
+      t ? null : h('button', { class: 'btn pri', onclick: () => { setStart(r, iso(today())); rerender('#start-date'); } }, 'Începe de azi')),
+    h('p', { class: 'tl-left' }, `Total ${hrs(learn + practice)}: ${hrs(learn)} învățare + ${hrs(practice)} practică. Rămase: ${hrs(left)}.`),
+    h('p', { class: 'tl-deadline' }, !left ? 'Roadmap terminat.' : `Deadline: ${fmt(t ? t.plannedEnd : today() + (left / weekly(r.id)) * 7 * DAY)}`, t || !left ? '' : ' dacă începi azi')];
+  if (!t) return h('section', { class: 'card mt' }, head, h('p', { class: 'progress-note' }, 'Orele sunt estimări, le poți schimba la fiecare pas. Cu o dată de start apar planul și ritmul real.'));
   const verdict = !t.left ? 'Roadmap terminat.' : !t.measured ? 'Estimarea folosește ritmul din plan până ai cel puțin 2 săptămâni și ceva progres.' : t.delta > 7 ? `Ești în urmă: cu ${t.delta} zile peste plan.` : t.delta < -7 ? `Ești înaintea planului cu ${-t.delta} zile.` : 'Ești în grafic.';
   const phases = r.phases.map((p) => {
     const last = leaves(r, [p]).at(-1);
@@ -106,5 +122,5 @@ const timelineCard = (r, rerender) => {
     track(`Realizat · final estimat ${fmt(t.forecastEnd)}`, t.actual, 'real'),
     h('p', { class: 'tl-left' }, t.left ? `Mai sunt ${wk(t.left / t.pace)}${wk(t.left / t.pace) === wk(t.left) ? '' : ` (${wk(t.left)} de conținut)`}.` : '', ' ', verdict),
     h('table', { class: 'tl-table' }, h('thead', null, h('tr', null, h('th', null, 'Etapă'), h('th', null, 'Plan'), h('th', null, 'Estimat'))), h('tbody', null, phases)),
-    h('p', { class: 'progress-note' }, 'Procentele se raportează la ce mai era de învățat la data de start. Duratele sunt din Notion unde există, altfel estimări pe care le poți schimba la fiecare pas.'));
+    h('p', { class: 'progress-note' }, 'Deadline-ul vine din orele planificate; „final estimat” din ritmul bifelor. Procentele se raportează la ce mai era de învățat la start. Orele sunt estimări, le poți schimba la fiecare pas.'));
 };

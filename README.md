@@ -10,4 +10,4 @@ Construire: `npm ci && npm run build` (regenerează `index.html`).
 
 ## Milestone-uri și cronologie
 
-Fiecare pas are bife pe subiecte și resurse; devine „Gata” când toate subiectele și cel puțin un curs sunt bifate. După alegerea datei de start, pagina arată planul și estimarea după ritmul real. Duratele fără valoare în Notion sunt estimări editabile. Totul se salvează doar în browser.
+Fiecare pas are bife pe subiecte și resurse; devine „Gata” când toate subiectele și cel puțin un curs sunt bifate. După alegerea datei de start, pagina arată planul și estimarea după ritmul real. Fiecare pas are ore estimate de învățare și practică (editabile); deadline-ul rezultă din orele pe zi pe care le planifici. Totul se salvează doar în browser.

@@ -73,7 +73,7 @@ const App = {
     return h('div', { class: 'grid' }, ROADMAPS.map((r) => h('section', { class: 'card c6 course-card' },
       h('div', { class: 'course-copy' }, h('h2', null, r.title), h('p', null, r.summary)),
       bar(stats(leaves(r)), r.title),
-      timeline(r) ? h('p', { class: 'progress-note' }, `Final planificat ${fmt(timeline(r).plannedEnd)} · estimat ${fmt(timeline(r).forecastEnd)}`) : null,
+      timeline(r) ? h('p', { class: 'progress-note' }, `Deadline ${fmt(timeline(r).plannedEnd)} · estimat ${fmt(timeline(r).forecastEnd)}`) : null,
       this.link(['Deschide', icon('right', 15)], r.id, { class: 'btn pri' }))));
   },
   step(s, child = false, r = this.current, t = null) {
@@ -85,7 +85,7 @@ const App = {
     const ticked = (s.links || []).filter((l) => plan.checks[lKey(s, l)]).length;
     const row = h('button', { class: `step ${st}${child ? ' child' : ''}`, 'data-id': s.id, 'aria-label': `${s.name}: ${LABEL[st]}`, onclick: () => this.cycle(s) },
       h('span', { class: 'dot' }, st === 'done' ? icon('check', 14) : null),
-      h('span', { class: 'step-name' }, s.name, h('small', null, [wk(weeksOf(r.id, s)), m.need ? `${points(s).got}/${m.need} puncte` : '', ticked ? `${ticked}/${s.links.length} resurse` : '', when].filter(Boolean).join(' · ')),
+      h('span', { class: 'step-name' }, s.name, h('small', null, [`${hrs(totalHours(r.id, s))} (${hrs(hoursOf(r.id, s)[0])} învățare + ${hrs(hoursOf(r.id, s)[1])} practică)`, m.need ? `${points(s).got}/${m.need} puncte` : '', ticked ? `${ticked}/${s.links.length} resurse` : '', when].filter(Boolean).join(' · ')),
         m.need ? h('span', { class: 'mini', 'aria-hidden': 'true' }, h('span', { style: { width: `${fraction(s) * 100}%` } })) : null),
       h('span', { class: 'badge-st' }, LABEL[st]));
     return [row, this.details(s, r, m)];
@@ -116,7 +116,14 @@ const App = {
         return list.length ? [this.group(m.courses ? title : title.replace(' (alege cel puțin unul)', ''), list.map((l) => lKey(s, l))), h('ul', { class: 'checks' }, list.map((l) => box(lKey(s, l), l.title, h('span', null, h('span', { class: 'tag' }, l.type), h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title)))))] : null;
       }),
       m.need ? h('p', { class: 'progress-note' }, `Pasul devine „Gata” când bifezi toate subiectele${links.length ? (m.courses ? ' și cel puțin un curs' : ' și cel puțin o resursă') : ''}.`) : h('p', { class: 'progress-note' }, 'Pasul se marchează manual: atinge rândul lui.'),
-      h('label', { class: 'weeks' }, 'Durată planificată (săptămâni) ', h('input', { type: 'number', min: '0.5', step: '0.5', inputmode: 'decimal', id: `w-${s.id}`, value: weeksOf(r.id, s), onchange: (e) => { const v = Number(e.target.value); if (v > 0) plan.weeks[s.id] = v; else delete plan.weeks[s.id]; savePlan(); this.rerender(`#${CSS.escape(`w-${s.id}`)}`); } })));
+      h('div', { class: 'tl-start weeks' }, ['Ore învățare', 'Ore practică'].map((label, i) => h('label', { class: 'tl-field' }, label, h('input', { type: 'number', min: '0', step: '0.5', inputmode: 'decimal', id: `h${i}-${s.id}`, value: hoursOf(r.id, s)[i], onchange: (e) => {
+        const next = [...hoursOf(r.id, s)];
+        const v = Number(e.target.value);
+        if (e.target.value !== '' && v >= 0) next[i] = v;
+        plan.hours[s.id] = next;
+        savePlan();
+        this.rerender(`#${CSS.escape(`h${i}-${s.id}`)}`);
+      } })))));
   },
   setStatus(s, value) {
     if (status(s) === value) return;
