@@ -7,3 +7,7 @@ Roadmap-urile [Data With Baraa](https://www.youtube.com/@DataWithBaraa) (Data En
 - Progresul se salvează în browser (nu se sincronizează între dispozitive și nu modifică Notion).
 
 Construire: `npm ci && npm run build` (regenerează `index.html`).
+
+## Milestone-uri și cronologie
+
+Fiecare pas are bife pe subiecte și resurse; devine „Gata” când toate subiectele și cel puțin un curs sunt bifate. După alegerea datei de start, pagina arată planul și estimarea după ritmul real. Duratele fără valoare în Notion sunt estimări editabile. Totul se salvează doar în browser.

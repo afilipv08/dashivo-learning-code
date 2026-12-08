@@ -65,34 +65,71 @@ const App = {
     return h('div', { class: 'grid' }, ROADMAPS.map((r) => h('section', { class: 'card c6 course-card' },
       h('div', { class: 'course-copy' }, h('h2', null, r.title), h('p', null, r.summary)),
       bar(stats(leaves(r)), r.title),
+      timeline(r) ? h('p', { class: 'progress-note' }, `Final planificat ${fmt(timeline(r).plannedEnd)} · estimat ${fmt(timeline(r).forecastEnd)}`) : null,
       this.link(['Deschide', icon('right', 15)], r.id, { class: 'btn pri' }))));
   },
-  step(s, child = false) {
-    if (s.sub) return h('div', null, h('div', { class: 'step-group' }, s.name), s.sub.map((c) => this.step(c, true)));
+  step(s, child = false, r = this.current, t = null) {
+    if (s.sub) return h('div', null, h('div', { class: 'step-group' }, s.name), s.sub.map((c) => this.step(c, true, r, t)));
     const st = status(s);
+    const m = milestone(s);
+    const d = t?.dates[s.id];
+    const when = st === 'done' ? (plan.doneOn[s.id] ? `Gata pe ${fmt(Date.parse(plan.doneOn[s.id]))}` : '') : d ? `Plan ${d.planned ? fmt(d.planned) : '–'} · Estimat ${fmt(d.forecast)}` : '';
     const row = h('button', { class: `step ${st}${child ? ' child' : ''}`, 'data-id': s.id, 'aria-label': `${s.name}: ${LABEL[st]}`, onclick: () => this.cycle(s) },
       h('span', { class: 'dot' }, st === 'done' ? icon('check', 14) : null),
-      h('span', { class: 'step-name' }, s.name, s.note ? h('small', null, s.note) : null),
+      h('span', { class: 'step-name' }, s.name, h('small', null, [wk(weeksOf(r.id, s)), m.need && st !== 'done' ? `milestone ${m.got}/${m.need}` : '', when].filter(Boolean).join(' · '))),
       h('span', { class: 'badge-st' }, LABEL[st]));
-    return s.learn || s.links ? [row, this.details(s)] : row;
+    return [row, this.details(s, r, m)];
   },
   open: new Set(),
-  details(s) {
+  details(s, r, m) {
+    const box = (key, label, extra) => {
+      const id = `c-${key}`;
+      return h('li', null, h('input', { type: 'checkbox', id, checked: !!plan.checks[key], onchange: (e) => this.check(s, key, e.target.checked, id) }), extra || h('label', { for: id }, label), extra ? h('label', { for: id, class: 'sr' }, `Bifează: ${label}`) : null);
+    };
+    const links = s.links || [];
     return h('details', { class: 'info', open: this.open.has(s.id), ontoggle: (e) => { this.open[e.target.open ? 'add' : 'delete'](s.id); } },
-      h('summary', null, s.links ? `Resurse (${s.links.length})` : 'De învățat'),
-      s.learn ? [h('h4', null, 'De învățat'), h('ul', null, s.learn.map((t) => h('li', null, t)))] : null,
-      s.links ? [h('h4', null, 'Resurse'), h('ul', null, s.links.map((l) => h('li', null, h('span', { class: 'tag' }, l.type), h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))))] : null);
+      h('summary', null, links.length ? `Milestone și resurse (${links.length})` : s.learn ? 'Milestone' : 'Durată'),
+      s.learn ? [h('h4', null, 'De învățat'), h('ul', { class: 'checks' }, s.learn.map((x) => box(tKey(s, x), x)))] : null,
+      GROUPS.map(([title, test]) => {
+        const list = links.filter(test);
+        return list.length ? [h('h4', null, m.courses ? title : title.replace(' (alege cel puțin unul)', '')), h('ul', { class: 'checks' }, list.map((l) => box(lKey(s, l), l.title, h('span', null, h('span', { class: 'tag' }, l.type), h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title)))))] : null;
+      }),
+      m.need ? h('p', { class: 'progress-note' }, `Pasul devine „Gata” când bifezi toate subiectele${links.length ? (m.courses ? ' și cel puțin un curs' : ' și cel puțin o resursă') : ''}.`) : h('p', { class: 'progress-note' }, 'Pasul se marchează manual: atinge rândul lui.'),
+      h('label', { class: 'weeks' }, 'Durată planificată (săptămâni) ', h('input', { type: 'number', min: '0.5', step: '0.5', inputmode: 'decimal', id: `w-${s.id}`, value: weeksOf(r.id, s), onchange: (e) => { const v = Number(e.target.value); if (v > 0) plan.weeks[s.id] = v; else delete plan.weeks[s.id]; savePlan(); this.rerender(`#${CSS.escape(`w-${s.id}`)}`); } })));
+  },
+  setStatus(s, value) {
+    if (status(s) === value) return;
+    saved[s.id] = value;
+    if (value === 'done') plan.doneOn[s.id] = iso(today()); else delete plan.doneOn[s.id];
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { storageFailed = true; }
+  },
+  rerender(selector) {
+    const y = window.scrollY;
+    this.render();
+    document.querySelector(selector)?.focus({ preventScroll: true });
+    window.scrollTo(0, y);
+  },
+  check(s, key, on, id) {
+    const was = milestone(s).complete;
+    if (on) plan.checks[key] = 1; else delete plan.checks[key];
+    const m = milestone(s);
+    if (m.complete) this.setStatus(s, 'done');
+    else if (was) this.setStatus(s, m.any ? 'progress' : 'todo');
+    else if (on && status(s) === 'todo') this.setStatus(s, 'progress');
+    savePlan();
+    this.rerender(`#${CSS.escape(id)}`);
   },
   cycle(s) {
-    saved[s.id] = NEXT[status(s)];
-    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { storageFailed = true; }
-    this.render();
-    document.querySelector(`[data-id="${CSS.escape(s.id)}"]`)?.focus({ preventScroll: true });
+    this.setStatus(s, NEXT[status(s)]);
+    savePlan();
+    this.rerender(`[data-id="${CSS.escape(s.id)}"]`);
   },
   roadmap(r) {
+    const t = timeline(r);
     return h('div', null,
       h('section', { class: 'card' }, h('p', { class: 'muted' }, r.summary), bar(stats(leaves(r)), r.title), h('p', { class: 'progress-note' }, 'Atinge un pas: De făcut → În lucru → Gata. Se salvează doar în acest browser; nu modifică Notion.')),
-      r.phases.map((p) => h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, p.name), bar(stats(leaves(r, [p])), p.name), p.steps.map((s) => this.step(s)))),
+      timelineCard(r, (sel) => this.rerender(sel)),
+      r.phases.map((p) => h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, p.name), bar(stats(leaves(r, [p])), p.name), p.steps.map((s) => this.step(s, false, r, t)))),
       h('section', { class: 'card mt' }, h('h3', { class: 'phase-title' }, 'Resurse'), h('ul', { class: 'res' }, r.links.map((l) => h('li', null, h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.title))))));
   },
 };
