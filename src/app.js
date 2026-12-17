@@ -58,7 +58,7 @@ const App = {
       h('button', { class: 'ico-btn side-close', 'aria-label': 'Închide meniul', onclick: () => this.menu(false) }, icon('close')),
       h('div', { class: 'brand' }, h('div', { class: 'brand-logo' }, brandImg()), h('div', { class: 'brand-app' }, 'LEARNING CODE')),
       h('nav', { class: 'nav', 'aria-label': 'Roadmap-uri' }, item('Toate', '', 'library'), h('div', { class: 'nav-g' }, 'ROADMAP-URI'), ROADMAPS.map((x) => item(x.title, x.id, 'code'))),
-      h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'DRIVE PROGRESS · v3.0'));
+      h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'DRIVE PROGRESS · v3.1'));
     this.themePop = h('div', { class: 'pop' });
     document.getElementById('top').replaceChildren(
       h('button', { class: 'ico-btn burger', id: 'side-toggle', 'aria-label': 'Meniu', onclick: () => (innerWidth <= 960 ? this.menu(!document.body.classList.contains('side-open')) : document.body.classList.toggle('side-hidden')) }, icon('menu')),
@@ -67,7 +67,7 @@ const App = {
   },
   render() {
     const rt = this.route();
-    document.title = rt.s ? `${rt.s.name} · ${rt.r.title}` : rt.r ? `${rt.r.title} · Dashivo` : 'Dashivo Learning Code';
+    document.title = 'Learning Code';
     this.shell(rt.r);
     if (rt.r) logProgress(rt.r);
     const view = rt.view === 'home' ? this.home() : rt.view === 'chapter' ? this.chapter(rt.r, rt.s) : this.roadmap(rt.r, rt.tab);

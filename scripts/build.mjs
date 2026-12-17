@@ -30,13 +30,13 @@ for (const r of roadmaps) {
   for (const [, list] of jobs[r.id].skills) for (const n of list) if (!names.has(n)) throw new Error(`Unknown chapter in job skills: ${r.id} / ${n}`);
 }
 
-const css = fontRules.join('\n') + (await Promise.all(['src/dashivo/styles.css', 'src/dashivo/themes.css', 'src/dashivo/shell.css', 'src/app.css'].map(text))).join('\n');
+const css = fontRules.join('\n') + (await Promise.all(['src/dashivo/styles.css', 'src/dashivo/themes.css', 'src/dashivo/shell.css', 'src/app.css', 'src/dashivo/standard.css'].map(text))).join('\n');
 const serialize = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const code = await Promise.all(['src/ui.js', 'src/dashivo/themes.js', 'src/store.js', 'src/charts.js', 'src/app.js'].map(text));
 const js = `(() => {\n'use strict';\nconst ROADMAPS = ${serialize(roadmaps)};\nconst CONTENT = ${serialize({ topics, chapters, jobs })};\nconst LOGO_SRC = 'src/dashivo/assets/logo.png';\nconst LOGO_WHITE = 'src/dashivo/assets/logo-white.png';\n${code.join('\n')}\nApp.boot();\n})();`.replace(/<\/script/gi, '<\\/script');
 const preload = ['inter-latin-400-normal.woff2', 'inter-latin-600-normal.woff2'].map((f) => `<link rel="preload" href="assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('');
 const html = `<!doctype html>
-<html lang="ro" data-theme="dashivo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f0f12"><meta name="description" content="Dashivo Learning Code: roadmap-urile Data With Baraa, cu progres, plan și descrierea jobului."><title>Dashivo Learning Code</title><link rel="icon" href="src/dashivo/assets/mark.png">${preload}<style>${css}</style></head><body>
+<html lang="ro" data-theme="dashivo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f0f12"><meta name="description" content="Dashivo Learning Code: roadmap-urile Data With Baraa, cu progres, plan și descrierea jobului."><title>Learning Code</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNjODAwMGEiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAyMUwxMSAzMmwxMSAxMU00MiAyMWwxMSAxMS0xMSAxMU0zNiAxNmwtOCAzMiIvPjwvZz48L3N2Zz4=">${preload}<style>${css}</style></head><body>
 <a class="skip-link" href="#view">Sari la conținut</a>
 <div class="app"><div class="back" id="back"></div><aside class="side" id="side" aria-label="Navigare principală"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="view" tabindex="-1"></main></div></div>
 <noscript>Activează JavaScript pentru a vedea roadmap-urile.</noscript>

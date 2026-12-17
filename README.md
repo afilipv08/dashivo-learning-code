@@ -22,3 +22,7 @@ Procentul de progres ține cont de ore: un capitol de 120 h cântărește mai mu
 ## Milestone-uri și cronologie
 
 Fiecare pas are bife pe subiecte și resurse; devine „Gata” când toate subiectele și cel puțin un curs sunt bifate. După alegerea datei de start, pagina arată planul și estimarea după ritmul real. Fiecare pas are ore estimate de învățare și practică (editabile); deadline-ul rezultă din orele pe zi pe care le planifici. Un pas poate fi anulat (și readus): nu mai intră în progres, ore și termene. Totul se salvează doar în browser.
+
+## v3.1 (2026-12-17)
+
+Standard vizual Dashivo: logo fin în meniu, meniu îngust, iconițe mici, fără texte tăiate, favicon propriu și doar numele aplicației în tab (`standard.css`).

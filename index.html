@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ro" data-theme="dashivo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f0f12"><meta name="description" content="Dashivo Learning Code: roadmap-urile Data With Baraa, cu progres, plan și descrierea jobului."><title>Dashivo Learning Code</title><link rel="icon" href="src/dashivo/assets/mark.png"><link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face {
+<html lang="ro" data-theme="dashivo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f0f12"><meta name="description" content="Dashivo Learning Code: roadmap-urile Data With Baraa, cu progres, plan și descrierea jobului."><title>Learning Code</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNjODAwMGEiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAyMUwxMSAzMmwxMSAxMU00MiAyMWwxMSAxMS0xMSAxMU0zNiAxNmwtOCAzMiIvPjwvZz48L3N2Zz4="><link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><style>@font-face {
   font-family: 'Inter';
   font-style: normal;
   font-display: swap;
@@ -854,6 +854,56 @@ body{overflow-x:hidden;overscroll-behavior-x:none}
 @media(max-width:360px){.page{padding-left:10px;padding-right:10px}.lc-seg button{padding:8px 8px;font-size:12px}}
 @media(max-height:480px) and (orientation:landscape){.top{position:static}.lc-tabs{position:static}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== Dashivo UI standard v1 (2026-12-17) — loaded last, identical in every Dashivo app ===== */
+@media(min-width:961px){body:not(.side-hidden) .app{grid-template-columns:184px minmax(0,1fr)}}
+html .side{padding:16px 10px 12px}
+html .side .brand{gap:0;padding:6px 0 16px;align-items:center}
+html .side .brand .brand-logo{width:84px;margin:0 auto;padding:0;background:transparent;box-shadow:none;border-radius:0;opacity:.92}
+html[data-theme] .side .brand-logo img.logo-red{display:none}
+html[data-theme] .side .brand-logo img.logo-white{display:block;width:100%;height:auto}
+html .side .brand-app{display:none}
+html .side .nav-g{padding-left:8px}
+html .side .nav a{gap:8px;padding:8px;font-size:12.5px;white-space:normal;line-height:1.25}
+html .side .nav a.on::before{left:-10px;width:3px}
+html .side .nav .cnt{padding:0 6px;font-size:10px;flex:none}
+html .side .side-foot{letter-spacing:.1em}
+html .top{gap:4px;padding:8px 20px}
+html .top .search{display:none}
+html .ttl{margin-right:8px}
+html[data-theme] .ttl h1{font-size:18px;white-space:normal;overflow:visible;line-height:1.2}
+html .ttl h1::after,html .ttl p{display:none}
+html .top .ico-btn{width:32px;height:32px;min-width:32px;border:0;background:transparent;border-radius:8px}
+html .top .ico-btn:hover{background:var(--tint2)}
+html .top .ico-btn svg{width:17px;height:17px;stroke-width:1.5}
+html .top .ico-btn.lang-btn{width:32px;padding:0;justify-content:center}
+html .top .ico-btn.lang-btn svg{width:20px;height:14px;border-radius:3px;stroke:none}
+html .top .lang-btn span:not(.dot){display:none}
+html .top .ico-btn .dot{top:0;right:0;min-width:14px;height:14px;border-radius:7px;font-size:9px;line-height:14px;padding:0 3px}
+html .top .user-btn{height:32px;max-width:none;border:0;background:transparent;font-size:12.5px;padding:0 6px;border-radius:8px}
+html .top .user-btn .u-av{width:22px;height:22px;font-size:11px}
+html .top>.btn.pri{padding:7px 12px;font-size:12.5px;margin-left:6px}
+html #themePop{width:250px!important}html #langPop{width:210px!important}
+html #themePop .th-prev{width:40px;height:28px;border-radius:6px}html #themePop .sub,html #langPop .sub{display:none}
+html #langPop .ti span svg{width:22px;height:15px}
+html .pop .ti{padding-top:7px;padding-bottom:7px}
+html .page{padding:14px 20px 50px}
+/* nothing is cut off with "..." — text wraps instead */
+html .u-nm,html .u-nm2,html .lc-row-what,html .hb .r span,html .ti .nm,html .ti .nm .sub,html .qi .nm,html .pill span,html .g-c,html .th-l,html .cal .hn,html .legend .lg-l,html .mg b,html .st-co,html .sec-chip span:last-child,html .pc-id .small,html .eco-cell b,html .eco-bar-n,html .st-stats small,html .st-foot .rating-link,html .csel{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+@media(max-width:960px){html .side{width:210px}}
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+  html .top{gap:2px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+  html .top .ico-btn,html .top .ico-btn.lang-btn,html .top .user-btn{width:32px;min-width:0;height:32px}
+  html .top .user-btn{width:auto}
+  html .top>.btn.pri{margin-left:0}
+  html[data-theme] .ttl h1{font-size:17px}
+  html .page{padding-left:10px;padding-right:10px}
+}
+/* the menu button is always reachable below desktop width; the drawer's close button never shows on desktop */
+@media(max-width:960px){html .top>button.ico-btn.burger{display:grid}}
+html .side .side-close{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:transparent;color:#fff;border-radius:8px}
+@media(min-width:961px){html .side .side-close{display:none}}
+@media(max-width:960px){html .side{z-index:100}}
 </style></head><body>
 <a class="skip-link" href="#view">Sari la conținut</a>
 <div class="app"><div class="back" id="back"></div><aside class="side" id="side" aria-label="Navigare principală"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="view" tabindex="-1"></main></div></div>
@@ -1308,7 +1358,7 @@ const App = {
       h('button', { class: 'ico-btn side-close', 'aria-label': 'Închide meniul', onclick: () => this.menu(false) }, icon('close')),
       h('div', { class: 'brand' }, h('div', { class: 'brand-logo' }, brandImg()), h('div', { class: 'brand-app' }, 'LEARNING CODE')),
       h('nav', { class: 'nav', 'aria-label': 'Roadmap-uri' }, item('Toate', '', 'library'), h('div', { class: 'nav-g' }, 'ROADMAP-URI'), ROADMAPS.map((x) => item(x.title, x.id, 'code'))),
-      h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'DRIVE PROGRESS · v3.0'));
+      h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'DRIVE PROGRESS · v3.1'));
     this.themePop = h('div', { class: 'pop' });
     document.getElementById('top').replaceChildren(
       h('button', { class: 'ico-btn burger', id: 'side-toggle', 'aria-label': 'Meniu', onclick: () => (innerWidth <= 960 ? this.menu(!document.body.classList.contains('side-open')) : document.body.classList.toggle('side-hidden')) }, icon('menu')),
@@ -1317,7 +1367,7 @@ const App = {
   },
   render() {
     const rt = this.route();
-    document.title = rt.s ? `${rt.s.name} · ${rt.r.title}` : rt.r ? `${rt.r.title} · Dashivo` : 'Dashivo Learning Code';
+    document.title = 'Learning Code';
     this.shell(rt.r);
     if (rt.r) logProgress(rt.r);
     const view = rt.view === 'home' ? this.home() : rt.view === 'chapter' ? this.chapter(rt.r, rt.s) : this.roadmap(rt.r, rt.tab);
